@@ -1,0 +1,31 @@
+@startuml them_giuong
+
+actor "Quản trị viên" as actor
+boundary "View Thêm giường" as view
+control "Control Giuong" as control
+entity "Giuong" as entity
+database "CSDL" as db
+
+actor -> view : Chọn chức năng thêm giường
+view -> actor : Hiển thị biểu mẫu thông tin giường
+actor -> view : Nhập mã giường, chọn phòng, loại giường, giá, trạng thái và Lưu
+view -> control : Gửi dữ liệu giường mới
+control -> control : Kiểm tra trường bắt buộc
+control -> entity : Kiểm tra trùng mã giường và sức chứa phòng
+entity -> db : Truy vấn Giuong và Phong
+db -> entity : Kết quả kiểm tra
+entity -> control : Trạng thái hợp lệ
+
+alt Hợp lệ và phòng còn sức chứa
+    control -> entity : Tạo giường mới
+    entity -> db : Lưu Giuong vào CSDL
+    db -> entity : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo thêm giường thành công
+else Thiếu thông tin, trùng mã hoặc phòng đủ sức chứa
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo lỗi không thể thêm giường
+end
+
+@enduml

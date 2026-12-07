@@ -1,0 +1,33 @@
+@startuml lap_phieu_thu_tam_ung
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Thu ngân|
+start
+:Chọn chức năng "Quản lý phiếu thu tạm ứng";
+|Hệ thống|
+:Hiển thị danh sách phiếu
+và nút "Lập phiếu thu";
+|Thu ngân|
+:Chọn bệnh nhân hoặc đợt điều trị;
+|Hệ thống|
+:Hiển thị thông tin bệnh nhân,
+đối tượng thanh toán và đã tạm ứng;
+|Thu ngân|
+:Nhập số tiền, phương thức thanh toán
+và ghi chú, nhấn xác nhận thu;
+|Hệ thống|
+:Kiểm tra số tiền > 0, hạn mức
+và trạng thái đợt điều trị;
+if (Đợt đang mở & dữ liệu hợp lệ?) then (Có)
+  :Lưu phiếu thu và cập nhật
+tổng tiền tạm ứng;
+  :Ghi nhật ký hoạt động;
+  :Hiển thị phiếu thu và cho phép in;
+  stop
+else (Không)
+  :Thông báo lỗi (số tiền không hợp lệ,
+vượt hạn mức hoặc đợt đã đóng);
+  stop
+endif
+@enduml

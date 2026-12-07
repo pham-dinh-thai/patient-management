@@ -1,0 +1,28 @@
+@startuml them_phong
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Quản trị viên|
+start
+:Chọn chức năng "Thêm phòng";
+|Hệ thống|
+:Hiển thị giao diện "Thêm phòng";
+|Quản trị viên|
+:Nhập đầy đủ thông tin bắt buộc
+và chọn "Lưu";
+|Hệ thống|
+:Kiểm tra tính hợp lệ và
+tính duy nhất của mã/tên phòng;
+if (Hợp lệ & chưa tồn tại?) then (Có)
+  :Tạo bản ghi phòng mới
+ở trạng thái hoạt động;
+  :Ghi nhật ký hoạt động;
+  :Thông báo "Thêm phòng thành công"
+và quay về danh sách phòng;
+  stop
+else (Không)
+  :Thông báo lỗi (thiếu trường
+hoặc mã/tên phòng đã tồn tại);
+  stop
+endif
+@enduml

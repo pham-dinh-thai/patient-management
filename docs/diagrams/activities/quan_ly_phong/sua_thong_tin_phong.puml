@@ -1,0 +1,29 @@
+@startuml sua_thong_tin_phong
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Quản trị viên|
+start
+:Tìm phòng cần sửa và chọn
+chức năng "Sửa thông tin";
+|Hệ thống|
+:Hiển thị giao diện "Sửa thông tin phòng"
+với dữ liệu hiện tại;
+|Quản trị viên|
+:Chỉnh sửa thông tin cần thiết
+và chọn "Lưu";
+|Hệ thống|
+:Kiểm tra tính hợp lệ, trùng mã/tên
+và sức chứa >= số bệnh nhân đang nằm;
+if (Dữ liệu hợp lệ?) then (Có)
+  :Cập nhật thông tin phòng vào CSDL;
+  :Ghi nhật ký hoạt động;
+  :Thông báo "Cập nhật thông tin phòng
+thành công" và quay về danh sách;
+  stop
+else (Không)
+  :Thông báo lỗi (thiếu trường,
+trùng tên hoặc sức chứa không hợp lệ);
+  stop
+endif
+@enduml

@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>660</x>
+      <y>310</y>
+      <w>649</w>
+      <h>345</h>
+    </coordinates>
+    <panel_attributes>Hệ thống quản lý bệnh nhân
+halign=left</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLActor</id>
+    <coordinates>
+      <x>380</x>
+      <y>430</y>
+      <w>155</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>Bác sĩ</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates>
+      <x>700</x>
+      <y>460</y>
+      <w>208</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>Quản lý phiếu xuất viện</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates>
+      <x>700</x>
+      <y>345</y>
+      <w>145</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>Đăng nhập</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates>
+      <x>1098</x>
+      <y>340</y>
+      <w>176</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>Lập phiếu xuất viện</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates>
+      <x>1098</x>
+      <y>460</y>
+      <w>176</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>Xem phiếu xuất viện</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates>
+      <x>1098</x>
+      <y>580</y>
+      <w>176</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>Huỷ phiếu xuất viện</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>535</x>
+      <y>480</y>
+      <w>165</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>165.0;10.0;0.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>772</x>
+      <y>385</y>
+      <w>32</w>
+      <h>75</h>
+    </coordinates>
+    <panel_attributes>lt=.&gt;
+&lt;&lt;include&gt;&gt;</panel_attributes>
+    <additional_attributes>32.0;75.0;0.0;0.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>908</x>
+      <y>360</y>
+      <w>190</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>lt=.&gt;
+&lt;&lt;extend&gt;&gt;</panel_attributes>
+    <additional_attributes>0.0;120.0;190.0;0.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>908</x>
+      <y>480</y>
+      <w>190</w>
+      <h>1</h>
+    </coordinates>
+    <panel_attributes>lt=.&gt;
+&lt;&lt;extend&gt;&gt;</panel_attributes>
+    <additional_attributes>0.0;0.0;190.0;0.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>908</x>
+      <y>480</y>
+      <w>190</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>lt=.&gt;
+&lt;&lt;extend&gt;&gt;</panel_attributes>
+    <additional_attributes>0.0;0.0;190.0;120.0</additional_attributes>
+  </element>
+</diagram>

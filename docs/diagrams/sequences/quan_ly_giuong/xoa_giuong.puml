@@ -1,0 +1,32 @@
+@startuml xoa_giuong
+
+actor "Quản trị viên" as actor
+boundary "View Xoá giường" as view
+control "Control Giuong" as control
+entity "Giuong" as entity
+database "CSDL" as db
+
+actor -> view : Tìm và chọn giường cần xoá
+view -> control : Yêu cầu kiểm tra điều kiện xoá giường
+control -> entity : Kiểm tra giường đang trống và lịch sử phân giường
+entity -> db : Truy vấn Giuong và PhanGiuong
+db -> entity : Kết quả kiểm tra
+entity -> control : Trạng thái giường
+
+alt Giường đang trống
+    control -> view : Yêu cầu xác nhận xoá
+    view -> actor : Hiển thị hộp thoại xác nhận xoá
+    actor -> view : Xác nhận xoá
+    view -> control : Gửi xác nhận xoá
+    control -> entity : Xoá hoặc chuyển trạng thái ngừng sử dụng
+    entity -> db : Cập nhật / xoá Giuong trong CSDL
+    db -> entity : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo xoá giường thành công
+else Giường đang có bệnh nhân hoặc huỷ thao tác
+    control -> view : Trả về thông báo
+    view -> actor : Thông báo không thể xoá hoặc giữ nguyên giường
+end
+
+@enduml

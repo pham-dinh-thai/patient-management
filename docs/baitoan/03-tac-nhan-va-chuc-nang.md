@@ -4,7 +4,6 @@
 
 - Nhân viên tiếp nhận
 - Bác sĩ
-- Điều dưỡng
 - Thu ngân
 - Ban quản lý
 - Quản trị viên
@@ -23,8 +22,6 @@
 - Phân giường cho bệnh nhân
 - Quản lý khoa
 - Quản lý phòng
-- Quyết định Chỉ định điều trị
-- Tiếp nhận chỉ định điều trị
 - Quản lý dịch vụ và bảng giá
 - Quản lý bảng kê chi phí
 - Quản lý phiếu xuất viện

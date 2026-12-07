@@ -1,0 +1,37 @@
+@startuml lap_bao_cao_thong_ke
+
+actor "Ban quản lý" as actor
+boundary "View Lập báo cáo thống kê" as view
+control "Control BaoCaoThongKe" as control
+entity "DotDieuTri" as dot
+entity "HoaDonVienPhi" as hoadon
+database "CSDL" as db
+
+actor -> view : Chọn chức năng lập báo cáo thống kê
+view -> actor : Hiển thị giao diện chọn loại báo cáo và kỳ báo cáo
+actor -> view : Chọn loại báo cáo và kỳ báo cáo (ngày/tháng/năm)
+view -> control : Gửi yêu cầu tổng hợp báo cáo
+control -> control : Kiểm tra quyền xem báo cáo và tính hợp lệ của kỳ báo cáo
+
+alt Kỳ báo cáo hợp lệ và có quyền truy cập
+    control -> dot : Tổng hợp số liệu nhập viện, xuất viện
+    dot -> db : Truy vấn PhieuNhapVien, PhieuXuatVien
+    db -> dot : Số liệu nhập/xuất viện
+    dot -> control : Kết quả thống kê điều trị
+    control -> hoadon : Tổng hợp số liệu thu viện phí, bảng kê
+    hoadon -> db : Truy vấn BangKeChiPhi, HoaDonVienPhi, PhieuThuTamUng
+    db -> hoadon : Số liệu tài chính
+    hoadon -> control : Kết quả thống kê viện phí
+    control -> view : Trả về dữ liệu bảng và biểu đồ
+    view -> actor : Hiển thị báo cáo (cho phép in hoặc xuất PDF/Excel)
+    actor -> view : Chọn xuất báo cáo (nếu cần)
+    view -> control : Yêu cầu kết xuất file
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về file PDF/Excel
+    view -> actor : Tải xuống / in báo cáo
+else Kỳ báo cáo không hợp lệ hoặc không có quyền
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo lỗi hoặc không có dữ liệu
+end
+
+@enduml

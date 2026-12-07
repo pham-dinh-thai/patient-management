@@ -1,0 +1,30 @@
+@startuml them_loai_doi_tuong_thanh_toan
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Quản trị viên|
+start
+:Chọn chức năng "Thêm loại
+đối tượng thanh toán";
+|Hệ thống|
+:Hiển thị giao diện thêm
+loại đối tượng thanh toán;
+|Quản trị viên|
+:Nhập đầy đủ thông tin bắt buộc
+và chọn "Lưu";
+|Hệ thống|
+:Kiểm tra trường bắt buộc, tỷ lệ 0%–100%
+và tính duy nhất của mã/tên đối tượng;
+if (Hợp lệ & chưa tồn tại?) then (Có)
+  :Tạo bản ghi loại đối tượng mới
+ở trạng thái hoạt động;
+  :Ghi nhật ký hoạt động;
+  :Thông báo thêm thành công
+và quay về danh sách;
+  stop
+else (Không)
+  :Thông báo lỗi (thiếu trường, tỷ lệ
+không hợp lệ hoặc mã/tên đã tồn tại);
+  stop
+endif
+@enduml

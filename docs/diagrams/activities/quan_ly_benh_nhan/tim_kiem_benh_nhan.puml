@@ -1,0 +1,37 @@
+@startuml tim_kiem_benh_nhan
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Nhân viên tiếp nhận|
+start
+:Chọn chức năng "Quản lý bệnh nhân";
+|Hệ thống|
+:Hiển thị giao diện quản lý
+và thanh tìm kiếm;
+|Nhân viên tiếp nhận|
+:Chọn chức năng "Tìm kiếm bệnh nhân";
+|Hệ thống|
+:Hiển thị giao diện nhập
+tiêu chí tìm kiếm;
+|Nhân viên tiếp nhận|
+:Nhập tiêu chí (mã BN, họ tên,
+số CCCD hoặc SĐT) và nhấn "Tìm kiếm";
+|Hệ thống|
+:Kiểm tra tính hợp lệ của tiêu chí;
+if (Tiêu chí hợp lệ?) then (Có)
+  :Truy vấn thông tin bệnh nhân trong CSDL;
+  if (Tìm thấy kết quả?) then (Có)
+    :Tổng hợp và hiển thị danh sách
+bệnh nhân phù hợp;
+    stop
+  else (Không)
+    :Thông báo "Không tìm thấy bệnh nhân"
+và hiển thị danh sách trống;
+    stop
+  endif
+else (Không)
+  :Thông báo tiêu chí không hợp lệ
+và yêu cầu nhập lại;
+  stop
+endif
+@enduml

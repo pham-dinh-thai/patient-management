@@ -1,0 +1,32 @@
+@startuml huy_bang_ke
+
+actor "Thu ngân" as actor
+boundary "View Huỷ bảng kê chi phí" as view
+control "Control BangKeChiPhi" as control
+entity "BangKeChiPhi" as bangke
+database "CSDL" as db
+
+actor -> view : Chọn bảng kê đã chốt cần huỷ
+view -> control : Yêu cầu kiểm tra điều kiện huỷ bảng kê
+control -> bangke : Kiểm tra trạng thái bảng kê và việc lập hoá đơn
+bangke -> db : Truy vấn BangKeChiPhi và HoaDonVienPhi
+db -> bangke : Trạng thái ràng buộc
+bangke -> control : Kết quả kiểm tra
+
+alt Đã chốt và chưa lập hoá đơn
+    control -> view : Yêu cầu nhập lý do và xác nhận huỷ
+    view -> actor : Hiển thị hộp thoại xác nhận huỷ
+    actor -> view : Nhập lý do và xác nhận huỷ
+    view -> control : Gửi xác nhận và lý do huỷ
+    control -> bangke : Cập nhật trạng thái Đã huỷ và mở lại tổng hợp chi phí
+    bangke -> db : Cập nhật BangKeChiPhi
+    db -> bangke : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo huỷ bảng kê thành công
+else Đã lập hoá đơn, chưa chốt hoặc thiếu lý do
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo không thể huỷ bảng kê
+end
+
+@enduml

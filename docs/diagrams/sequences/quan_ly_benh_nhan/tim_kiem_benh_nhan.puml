@@ -1,0 +1,27 @@
+@startuml tim_kiem_benh_nhan
+
+actor "Nhân viên tiếp nhận" as actor
+boundary "View Tìm kiếm bệnh nhân" as view
+control "Control BenhNhan" as control
+entity "BenhNhan" as entity
+database "CSDL" as db
+
+actor -> view : Chọn chức năng tìm kiếm bệnh nhân
+view -> actor : Hiển thị giao diện tìm kiếm
+actor -> view : Nhập tiêu chí tìm kiếm\n(mã BN / họ tên / CCCD / SĐT)
+view -> control : Gửi tiêu chí tìm kiếm
+control -> control : Kiểm tra tiêu chí
+
+alt Tiêu chí hợp lệ
+    control -> entity : Tìm bệnh nhân theo tiêu chí
+    entity -> db : Truy vấn CSDL
+    db -> entity : Danh sách kết quả
+    entity -> control : Danh sách bệnh nhân
+    control -> view : Kết quả tìm kiếm
+    view -> actor : Hiển thị danh sách bệnh nhân
+else Không hợp lệ hoặc không có kết quả
+    control -> view : Trả về thông báo
+    view -> actor : Thông báo không tìm thấy bệnh nhân
+end
+
+@enduml

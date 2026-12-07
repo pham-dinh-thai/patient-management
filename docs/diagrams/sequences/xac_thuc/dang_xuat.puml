@@ -1,0 +1,26 @@
+@startuml dang_xuat
+
+actor "Người dùng" as actor
+boundary "View Đăng xuất" as view
+control "Control TaiKhoan" as control
+entity "TaiKhoan" as entity
+database "CSDL" as db
+
+actor -> view : Chọn chức năng đăng xuất
+view -> actor : Hiển thị hộp thoại xác nhận
+
+alt Đồng ý đăng xuất
+    actor -> view : Xác nhận đăng xuất
+    view -> control : Yêu cầu đăng xuất
+    control -> control : Ghi nhật ký đăng xuất
+    control -> entity : Kết thúc phiên đăng nhập
+    entity -> db : Cập nhật trạng thái phiên
+    db -> entity : Trả về kết quả
+    entity -> control : Trả về kết quả
+    control -> view : Trả về kết quả
+    view -> actor : Quay về màn hình đăng nhập
+else Huỷ
+    view -> actor : Ở lại hệ thống
+end
+
+@enduml

@@ -1,0 +1,31 @@
+@startuml them_loai_doi_tuong_thanh_toan
+
+actor "Quản trị viên" as actor
+boundary "View Thêm loại đối tượng thanh toán" as view
+control "Control LoaiDoiTuongThanhToan" as control
+entity "LoaiDoiTuongThanhToan" as entity
+database "CSDL" as db
+
+actor -> view : Chọn chức năng thêm loại đối tượng thanh toán
+view -> actor : Hiển thị biểu mẫu thông tin loại đối tượng
+actor -> view : Nhập mã loại, tên loại, tỷ lệ hưởng, LaBHYT, mô tả và Lưu
+view -> control : Gửi dữ liệu mới
+control -> control : Kiểm tra trường bắt buộc và tỷ lệ hưởng (0% - 100%)
+control -> entity : Kiểm tra trùng mã/tên loại đối tượng
+entity -> db : Truy vấn LoaiDoiTuongThanhToan
+db -> entity : Kết quả kiểm tra
+entity -> control : Trạng thái hợp lệ
+
+alt Dữ liệu hợp lệ và chưa tồn tại
+    control -> entity : Lưu loại đối tượng thanh toán mới
+    entity -> db : Lưu LoaiDoiTuongThanhToan vào CSDL
+    db -> entity : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo thêm loại đối tượng thành công
+else Thiếu thông tin, tỷ lệ sai hoặc trùng mã/tên
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo lỗi và yêu cầu nhập lại
+end
+
+@enduml

@@ -1,0 +1,28 @@
+@startuml them_khoa
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Quản trị viên|
+start
+:Chọn chức năng "Thêm khoa";
+|Hệ thống|
+:Hiển thị giao diện "Thêm khoa";
+|Quản trị viên|
+:Nhập đầy đủ thông tin bắt buộc
+và chọn "Lưu";
+|Hệ thống|
+:Kiểm tra tính hợp lệ và
+tính duy nhất của mã khoa, tên khoa;
+if (Hợp lệ & chưa tồn tại?) then (Có)
+  :Tạo bản ghi khoa mới
+ở trạng thái hoạt động;
+  :Ghi nhật ký hoạt động;
+  :Thông báo "Thêm khoa thành công"
+và quay về danh sách khoa;
+  stop
+else (Không)
+  :Thông báo lỗi (thiếu trường
+hoặc mã/tên khoa đã tồn tại);
+  stop
+endif
+@enduml

@@ -1,0 +1,34 @@
+@startuml xoa_phong
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Quản trị viên|
+start
+:Tìm phòng cần xoá và chọn
+chức năng "Xóa phòng";
+|Hệ thống|
+:Hiển thị hộp thoại xác nhận xoá phòng;
+|Quản trị viên|
+if (Nhấn chọn "Xác nhận" xoá?) then (Có)
+  |Hệ thống|
+  :Kiểm tra điều kiện ràng buộc
+(bệnh nhân đang điều trị trong phòng);
+  if (Không còn bệnh nhân ràng buộc?) then (Có)
+    :Xoá phòng (hoặc chuyển ngừng hoạt động)
+trong CSDL;
+    :Ghi nhật ký hoạt động;
+    :Thông báo "Xóa phòng thành công"
+và cập nhật danh sách;
+    stop
+  else (Còn ràng buộc)
+    :Thông báo "Không thể xóa phòng
+vì đang có bệnh nhân điều trị";
+    stop
+  endif
+else (Nhấn "Hủy")
+  |Hệ thống|
+  :Đóng hộp thoại, huỷ thao tác
+và giữ nguyên dữ liệu;
+  stop
+endif
+@enduml

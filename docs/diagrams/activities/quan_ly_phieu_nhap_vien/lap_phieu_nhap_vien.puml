@@ -1,0 +1,37 @@
+@startuml lap_phieu_nhap_vien
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Nhân viên tiếp nhận|
+start
+:Chọn chức năng "Quản lý phiếu nhập viện";
+|Hệ thống|
+:Hiển thị danh sách phiếu
+và nút "Lập phiếu nhập viện";
+|Nhân viên tiếp nhận|
+:Chọn "Lập phiếu nhập viện"
+và tìm bệnh nhân;
+|Hệ thống|
+:Hiển thị thông tin bệnh nhân và
+danh sách khoa, phòng, giường trống;
+|Nhân viên tiếp nhận|
+:Chọn khoa, phòng, giường,
+bác sĩ phụ trách và nhập ghi chú;
+:Nhấn "Lưu";
+|Hệ thống|
+:Kiểm tra chỉ định nhập viện,
+trạng thái giường và trường bắt buộc;
+if (Đủ điều kiện & giường trống?) then (Có)
+  :Tạo phiếu nhập viện và
+đợt điều trị tương ứng;
+  :Cập nhật trạng thái giường
+và hồ sơ bệnh nhân;
+  :Thông báo lập phiếu thành công
+và hiển thị phiếu vừa tạo;
+  stop
+else (Không)
+  :Thông báo lỗi (chưa có chỉ định,
+giường đã dùng hoặc thiếu thông tin);
+  stop
+endif
+@enduml

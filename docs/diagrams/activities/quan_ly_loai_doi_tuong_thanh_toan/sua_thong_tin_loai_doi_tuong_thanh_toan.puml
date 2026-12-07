@@ -1,0 +1,29 @@
+@startuml sua_thong_tin_loai_doi_tuong_thanh_toan
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Quản trị viên|
+start
+:Tìm loại đối tượng cần sửa
+và chọn "Sửa thông tin";
+|Hệ thống|
+:Hiển thị giao diện sửa cùng
+dữ liệu hiện tại của đối tượng;
+|Quản trị viên|
+:Chỉnh sửa thông tin cần thiết
+và chọn "Lưu";
+|Hệ thống|
+:Kiểm tra trường bắt buộc, tỷ lệ 0%–100%
+và tính duy nhất của mã/tên đối tượng;
+if (Dữ liệu hợp lệ?) then (Có)
+  :Cập nhật thông tin mới vào CSDL;
+  :Ghi nhật ký hoạt động;
+  :Thông báo "Cập nhật thông tin thành công"
+và quay về danh sách;
+  stop
+else (Không)
+  :Thông báo lỗi (thiếu trường, trùng mã/tên
+hoặc tỷ lệ ngoài khoảng 0%–100%);
+  stop
+endif
+@enduml

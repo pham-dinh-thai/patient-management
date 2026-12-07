@@ -1,0 +1,28 @@
+@startuml xem_phieu_xuat_vien
+
+actor "Bác sĩ" as actor
+boundary "View Xem phiếu xuất viện" as view
+control "Control PhieuXuatVien" as control
+entity "PhieuXuatVien" as entity
+database "CSDL" as db
+
+actor -> view : Chọn chức năng xem phiếu xuất viện
+view -> actor : Hiển thị danh sách phiếu và bộ lọc tìm kiếm
+actor -> view : Nhập điều kiện lọc và chọn phiếu cần xem
+view -> control : Yêu cầu chi tiết phiếu xuất viện
+control -> control : Kiểm tra quyền và điều kiện lọc
+
+alt Hợp lệ và tìm thấy phiếu
+    control -> entity : Lấy thông tin chi tiết phiếu xuất viện
+    entity -> db : Truy vấn PhieuXuatVien và DotDieuTri
+    db -> entity : Dữ liệu phiếu xuất viện
+    entity -> control : Chi tiết phiếu xuất viện
+    control -> control : Ghi nhật ký truy cập (nếu cấu hình)
+    control -> view : Trả về nội dung chi tiết phiếu
+    view -> actor : Hiển thị phiếu xuất viện (cho phép in)
+else Không tìm thấy hoặc điều kiện không hợp lệ
+    control -> view : Trả về thông báo
+    view -> actor : Thông báo không tìm thấy phiếu xuất viện
+end
+
+@enduml

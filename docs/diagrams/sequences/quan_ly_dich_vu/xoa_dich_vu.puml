@@ -1,0 +1,32 @@
+@startuml xoa_dich_vu
+
+actor "Quản trị viên" as actor
+boundary "View Xoá dịch vụ" as view
+control "Control DichVu" as control
+entity "DichVu" as entity
+database "CSDL" as db
+
+actor -> view : Chọn dịch vụ cần xoá
+view -> control : Yêu cầu kiểm tra ràng buộc dịch vụ
+control -> entity : Kiểm tra dịch vụ đã phát sinh chi tiết bảng kê hay chưa
+entity -> db : Truy vấn ChiTietBangKe
+db -> entity : Kết quả ràng buộc
+entity -> control : Trạng thái ràng buộc
+
+alt Có thể xoá hoặc ngừng sử dụng
+    control -> view : Yêu cầu xác nhận xoá
+    view -> actor : Hiển thị hộp thoại xác nhận xoá
+    actor -> view : Xác nhận xoá
+    view -> control : Gửi xác nhận xoá
+    control -> entity : Xoá hoặc ngừng áp dụng dịch vụ
+    entity -> db : Cập nhật / xoá DichVu khỏi CSDL
+    db -> entity : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo xoá dịch vụ thành công
+else Huỷ thao tác hoặc còn ràng buộc dữ liệu
+    control -> view : Trả về thông báo
+    view -> actor : Giữ nguyên dữ liệu hoặc thông báo không thể xoá
+end
+
+@enduml

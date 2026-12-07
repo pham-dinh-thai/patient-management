@@ -1,0 +1,37 @@
+@startuml sua_thong_tin_nguoi_dung
+
+actor "Quản trị viên" as actor
+boundary "View Sửa thông tin người dùng" as view
+control "Control NguoiDung" as control
+entity "NguoiDung" as nguoidung
+entity "TaiKhoan" as taikhoan
+database "CSDL" as db
+
+actor -> view : Tìm và chọn người dùng cần sửa
+view -> control : Yêu cầu thông tin người dùng
+control -> nguoidung : Lấy thông tin người dùng và tài khoản
+nguoidung -> db : Truy vấn NguoiDung, TaiKhoan, VaiTro
+db -> nguoidung : Dữ liệu người dùng
+nguoidung -> control : Thông tin người dùng
+control -> view : Hiển thị biểu mẫu cập nhật
+view -> actor : Hiển thị thông tin hiện tại
+actor -> view : Chỉnh sửa thông tin, vai trò, trạng thái và nhấn Lưu
+view -> control : Gửi dữ liệu cập nhật
+control -> control : Kiểm tra hợp lệ và quy tắc không tự khoá tài khoản đang đăng nhập
+
+alt Dữ liệu hợp lệ
+    control -> nguoidung : Cập nhật thông tin người dùng
+    nguoidung -> db : Cập nhật NguoiDung
+    db -> nguoidung : Trả về kết quả
+    control -> taikhoan : Cập nhật trạng thái tài khoản và vai trò
+    taikhoan -> db : Cập nhật TaiKhoan, NguoiDungVaiTro
+    db -> taikhoan : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo cập nhật người dùng thành công
+else Dữ liệu không hợp lệ hoặc vi phạm quy tắc
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo lỗi không thể cập nhật
+end
+
+@enduml

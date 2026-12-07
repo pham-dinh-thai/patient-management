@@ -1,0 +1,32 @@
+@startuml xoa_phong
+
+actor "Quản trị viên" as actor
+boundary "View Xoá phòng" as view
+control "Control Phong" as control
+entity "Phong" as entity
+database "CSDL" as db
+
+actor -> view : Chọn phòng cần xoá
+view -> control : Yêu cầu kiểm tra điều kiện xoá phòng
+control -> entity : Kiểm tra phòng còn giường hoặc bệnh nhân đang điều trị không
+entity -> db : Truy vấn Giuong trong phòng
+db -> entity : Kết quả kiểm tra
+entity -> control : Trạng thái ràng buộc
+
+alt Phòng không còn ràng buộc
+    control -> view : Yêu cầu xác nhận xoá
+    view -> actor : Hiển thị hộp thoại xác nhận xoá
+    actor -> view : Xác nhận xoá
+    view -> control : Gửi xác nhận xoá
+    control -> entity : Xoá phòng khỏi CSDL
+    entity -> db : Xoá Phong
+    db -> entity : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo xoá phòng thành công
+else Còn giường/bệnh nhân hoặc nhấn Huỷ
+    control -> view : Trả về thông báo
+    view -> actor : Thông báo không thể xoá hoặc giữ nguyên phòng
+end
+
+@enduml

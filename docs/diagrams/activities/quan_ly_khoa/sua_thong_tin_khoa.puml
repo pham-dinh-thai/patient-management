@@ -1,0 +1,29 @@
+@startuml sua_thong_tin_khoa
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Quản trị viên|
+start
+:Tìm khoa cần sửa và chọn
+chức năng "Sửa thông tin";
+|Hệ thống|
+:Hiển thị giao diện "Sửa thông tin khoa"
+với dữ liệu hiện tại;
+|Quản trị viên|
+:Chỉnh sửa thông tin cần thiết
+và chọn "Lưu";
+|Hệ thống|
+:Kiểm tra tính hợp lệ và
+ràng buộc không trùng mã/tên khoa;
+if (Dữ liệu hợp lệ?) then (Có)
+  :Cập nhật thông tin khoa vào CSDL;
+  :Ghi nhật ký hoạt động;
+  :Thông báo "Cập nhật thông tin khoa
+thành công" và quay về danh sách;
+  stop
+else (Không)
+  :Thông báo lỗi (thiếu trường
+hoặc mã/tên khoa đã tồn tại);
+  stop
+endif
+@enduml

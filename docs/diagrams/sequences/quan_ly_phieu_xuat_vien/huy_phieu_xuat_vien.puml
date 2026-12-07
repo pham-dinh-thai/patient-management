@@ -1,0 +1,36 @@
+@startuml huy_phieu_xuat_vien
+
+actor "Bác sĩ" as actor
+boundary "View Huỷ phiếu xuất viện" as view
+control "Control PhieuXuatVien" as control
+entity "PhieuXuatVien" as entity
+entity "DotDieuTri" as dot
+database "CSDL" as db
+
+actor -> view : Chọn phiếu xuất viện cần huỷ
+view -> control : Yêu cầu kiểm tra điều kiện huỷ
+control -> dot : Kiểm tra trạng thái bảng kê và hoá đơn
+dot -> db : Truy vấn BangKeChiPhi, HoaDonVienPhi
+db -> dot : Dữ liệu ràng buộc
+dot -> control : Kết quả kiểm tra
+
+alt Chưa chốt bảng kê và chưa lập hoá đơn
+    control -> view : Yêu cầu nhập lý do và xác nhận huỷ
+    view -> actor : Hiển thị hộp thoại xác nhận huỷ
+    actor -> view : Nhập lý do và xác nhận huỷ
+    view -> control : Gửi xác nhận và lý do
+    control -> entity : Cập nhật trạng thái phiếu Đã huỷ
+    entity -> db : Cập nhật PhieuXuatVien
+    db -> entity : Trả về kết quả
+    control -> dot : Mở lại trạng thái Đang điều trị
+    dot -> db : Cập nhật DotDieuTri
+    db -> dot : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo huỷ phiếu xuất viện thành công
+else Đã chốt bảng kê/hoá đơn hoặc thiếu lý do
+    control -> view : Trả về lỗi
+    view -> actor : Thông báo không thể huỷ phiếu xuất viện
+end
+
+@enduml

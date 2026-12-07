@@ -1,0 +1,31 @@
+@startuml sua_thong_tin_nguoi_dung
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Quản trị viên|
+start
+:Chọn chức năng "Quản lý người dùng";
+|Hệ thống|
+:Hiển thị danh sách người dùng;
+|Quản trị viên|
+:Tìm và chọn người dùng cần sửa;
+|Hệ thống|
+:Hiển thị thông tin tài khoản
+và nút "Sửa";
+|Quản trị viên|
+:Chọn "Sửa", chỉnh sửa thông tin,
+vai trò, trạng thái và nhấn "Lưu";
+|Hệ thống|
+:Kiểm tra dữ liệu và quy tắc
+(không tự khoá tài khoản đang đăng nhập);
+if (Dữ liệu hợp lệ?) then (Có)
+  :Cập nhật tài khoản trong CSDL;
+  :Ghi nhật ký hoạt động;
+  :Thông báo cập nhật thành công;
+  stop
+else (Không)
+  :Thông báo lỗi (thiếu trường,
+trùng tên đăng nhập hoặc vi phạm quy tắc);
+  stop
+endif
+@enduml

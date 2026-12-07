@@ -1,0 +1,29 @@
+@startuml xoa_benh_nhan
+
+actor "Nhân viên tiếp nhận" as actor
+boundary "View Xoá bệnh nhân" as view
+control "Control BenhNhan" as control
+entity "BenhNhan" as entity
+database "CSDL" as db
+
+actor -> view : Chọn bệnh nhân cần xoá
+view -> control : Yêu cầu xoá bệnh nhân
+control -> control : Kiểm tra điều kiện xoá
+
+alt Đủ điều kiện xoá
+    control -> view : Yêu cầu xác nhận xoá
+    view -> actor : Hiển thị hộp thoại xác nhận
+    actor -> view : Xác nhận xoá
+    view -> control : Xác nhận xoá
+    control -> entity : Xoá bệnh nhân
+    entity -> db : Xoá khỏi CSDL
+    db -> entity : Trả về kết quả
+    entity -> control : Trả về kết quả
+    control -> view : Trả về kết quả
+    view -> actor : Thông báo xoá thành công
+else Không đủ điều kiện
+    control -> view : Trả về lỗi
+    view -> actor : Thông báo không thể xoá\n(bệnh nhân còn hồ sơ nhập viện)
+end
+
+@enduml

@@ -1,0 +1,31 @@
+@startuml lap_phieu_thu_tam_ung
+
+actor "Thu ngân" as actor
+boundary "View Lập phiếu thu tạm ứng" as view
+control "Control PhieuThuTamUng" as control
+entity "PhieuThuTamUng" as entity
+database "CSDL" as db
+
+actor -> view : Chọn chức năng lập phiếu thu tạm ứng
+view -> actor : Hiển thị giao diện lập phiếu thu
+actor -> view : Chọn bệnh nhân/đợt điều trị, nhập số tiền và phương thức thanh toán
+view -> control : Gửi dữ liệu phiếu thu tạm ứng
+control -> control : Kiểm tra số tiền > 0, hạn mức và phương thức thanh toán
+control -> entity : Kiểm tra trạng thái đợt điều trị
+entity -> db : Truy vấn DotDieuTri và tổng tạm ứng hiện tại
+db -> entity : Dữ liệu đợt điều trị
+entity -> control : Kết quả kiểm tra
+
+alt Đợt điều trị đang mở và dữ liệu hợp lệ
+    control -> entity : Lưu phiếu thu tạm ứng
+    entity -> db : Lưu PhieuThuTamUng và cập nhật tổng tạm ứng
+    db -> entity : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về phiếu thu đã lưu
+    view -> actor : Hiển thị phiếu thu và cho phép in
+else Đợt điều trị đã đóng hoặc số tiền không hợp lệ
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo không thể lập phiếu thu tạm ứng
+end
+
+@enduml

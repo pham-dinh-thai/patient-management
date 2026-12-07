@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>7</zoom_level>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>462</x>
+      <y>434</y>
+      <w>147</w>
+      <h>175</h>
+    </coordinates>
+    <panel_attributes>NguoiDung
+--
+- MaNguoiDung
+- HoNguoiDung
+- TenNguoiDung
+- Email
+- MatKhau
+- TrangThaiHoatDong
+- DoiMatKhauLanDau
+- MaVaiTro
+--
++ LayThongTinNguoiDung()
++ ThemNguoiDung()
++ SuaThongTinNguoiDung()
++ PhanQuyenNguoiDung()
++ XoaNguoiDung()</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1260</x>
+      <y>35</y>
+      <w>182</w>
+      <h>133</h>
+    </coordinates>
+    <panel_attributes>LoaiDoiTuongThanhToan
+--
+- MaLoai: String
+- TenLoai: String
+- TyLeHuong: Float
+- LaBHYT: Boolean
+- MoTa: String
+--
++ LayThongTinDoiTuongThanhToan()
++ ThemDoiTuongThanhToan()
++ SuaThongTinDoiTuongThanhToan()
++ XoaDoiTuongThanhToan()</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1134</x>
+      <y>301</y>
+      <w>161</w>
+      <h>161</h>
+    </coordinates>
+    <panel_attributes>PhieuNhapVien
+--
+- MaNhapVien: String
+- MaBenhNhan: String
+- MaPhieuThuTamUng: String
+- NgayNhapVien: DateTime
+- LyDoNhapVien: String
+- DaBiXoa: Boolean
+- NgayLapPhieu: DateTime
+- NguoiLapPhieu: String
+--
++ LayThongTinPhieuNhapVien()
++ ThemPhieuNhapVien()
++ SuaPhieuNhapVien()
++ XoaPhieuNhapVien()</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>693</x>
+      <y>182</y>
+      <w>154</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>PhieuXuatVien
+--
+- MaPhieuXuatVien: String
+- MaBenhNhan: String
+- MaBacSiQuyetDinhRaVien: String
+- NgayXuatVien: DateTime
+- GhiChu: String
+- NgayTaoPhieu: DateTime
+--
++ LayThongTinPhieuXuatVien()
++ LapPhieuXuatVien()
++ HuyPhieuXuatVien()</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>882</x>
+      <y>315</y>
+      <w>147</w>
+      <h>126</h>
+    </coordinates>
+    <panel_attributes>PhieuThuTamUng
+--
+- MaPhieuThu: String
+- NgayThu: DateTime
+- SoTien: Integer
+- HinhThucThanhToan: String
+- NguoiThu: String
+--
++ LayThongTinPhieuThuTamUng()
++ LapPhieuThuTamUng()
++ HuyPhieuThuTamUng()</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>735</x>
+      <y>0</y>
+      <w>147</w>
+      <h>126</h>
+    </coordinates>
+    <panel_attributes>Giuong
+--
+- MaGiuong: String
+- MaPhong: String
+- MaBenhNhan: String
+- ConTrong: Boolean
+--
++ LayThongTinGiuong()
++ ThemGiuong()
++ SuaThongTinGiuong()
++ XoaGiuong()</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>252</x>
+      <y>21</y>
+      <w>147</w>
+      <h>126</h>
+    </coordinates>
+    <panel_attributes>Khoa
+--
+- MaKhoa
+- TenKhoa
+- MoTa
+- TrangThaiHoatDong
+--
++ LayThongTinKhoa()
++ ThemKhoa()
++ SuaThongTinKhoa()
++ XoaKhoa()</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>497</x>
+      <y>14</y>
+      <w>154</w>
+      <h>126</h>
+    </coordinates>
+    <panel_attributes>Phong
+--
+- MaPhong: String
+- MaKhoa: String
+- TenPhong: String
+- TrangThaiHoatDong: Boolean
+--
++ LayThongTinPhong()
++ ThemPhong()
++ SuaThongTinPhong()
++ XoaPhong()</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1421</x>
+      <y>336</y>
+      <w>147</w>
+      <h>175</h>
+    </coordinates>
+    <panel_attributes>DichVu
+--
+- MaDichVu: String
+- TenDichVu: String
+- GiaDichVu: Integer
++ DaXoa: Boolean
+--
++ LayThongTinDichVu()
++ ThemDichVu()
++ SuaThongTinDichVu()
++ XoaDichVu()</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>735</x>
+      <y>623</y>
+      <w>147</w>
+      <h>147</h>
+    </coordinates>
+    <panel_attributes>HoaDonVienPhi
+--
+- MaHoaDonVienPhi: String
+- MaBenhNhan: String
+- MaBangKeChiPhi: String
+- NguoiLapHoaDon: String
+- TrangThai: Boolean
+- NgayLapHoaDon: DateTime
+--
++ LayThongTinHoaDon()
++ LapHoaDon()
++ HuyHoaDon()
++ TinhThanhTien()</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>952</x>
+      <y>784</y>
+      <w>147</w>
+      <h>175</h>
+    </coordinates>
+    <panel_attributes>NhatKyHoatDong
+--
+- MaNhatKy: String
+- ThoiDiemXayRa: DateTime
+- HanhDong: String
+- DoiTuongTacDong: String
+- GiaTriTruoc: String
+- giaTriSau: String
+- diaChiIP: String
+--
++ XemLichSuNhatKy()
++ GhiNhatKy()</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>987</x>
+      <y>14</y>
+      <w>161</w>
+      <h>217</h>
+    </coordinates>
+    <panel_attributes>BenhNhan
+--
+- MaBenhNhan: String
+- MaLoaiDoiTuongThanhToan: String
+- HoTen: String
+- NgaySinh: DateTime
+- GioiTinh: String
+- SoCCCD: String
+- SoBHYT: String
+- DiaChi: String
+- NgheNghiep: String
+- DanToc: String
+- NguoiThanLienHe: String
+- SoDienThoai: String
+--
++ LayThongTinBenhNhan()
++ ThemBenhNhan()
++ SuaThongTinBenhNhan()
++ XoaBenhNhan()</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1141</x>
+      <y>133</y>
+      <w>98</w>
+      <h>182</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10.0;10.0;120.0;10.0;120.0;240.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>875</x>
+      <y>35</y>
+      <w>126</w>
+      <h>21</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10.0;10.0;160.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>644</x>
+      <y>35</y>
+      <w>105</w>
+      <h>21</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10.0;10.0;130.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>392</x>
+      <y>42</y>
+      <w>119</w>
+      <h>21</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10.0;10.0;150.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>602</x>
+      <y>378</y>
+      <w>294</w>
+      <h>168</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10.0;220.0;400.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1141</x>
+      <y>49</y>
+      <w>133</w>
+      <h>21</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10.0;10.0;170.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>847</x>
+      <y>140</y>
+      <w>154</w>
+      <h>98</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>200.0;10.0;10.0;120.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>602</x>
+      <y>434</y>
+      <w>546</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10.0;180.0;760.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>595</x>
+      <y>315</y>
+      <w>161</w>
+      <h>238</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10.0;320.0;210.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1120</x>
+      <y>602</y>
+      <w>147</w>
+      <h>119</h>
+    </coordinates>
+    <panel_attributes>BangKeChiPhi
+--
+- MaBangKeChiPhi: String
+- MaDichVu: String[]
+- NguoiLap: String
+--
++ LayThongTinBangKeVienPhi
++ LapBangKeChiPhi()
++ HuyBangKeChiPhi()
++ TinhTongTien()</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1022</x>
+      <y>343</y>
+      <w>126</w>
+      <h>21</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10.0;10.0;160.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1260</x>
+      <y>413</y>
+      <w>175</w>
+      <h>238</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10.0;320.0;230.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>875</x>
+      <y>224</y>
+      <w>210</w>
+      <h>455</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10.0;630.0;280.0;630.0;270.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>602</x>
+      <y>567</y>
+      <w>147</w>
+      <h>126</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10.0;10.0;190.0;160.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>875</x>
+      <y>686</y>
+      <w>266</w>
+      <h>21</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10.0;10.0;360.0;10.0</additional_attributes>
+  </element>
+</diagram>

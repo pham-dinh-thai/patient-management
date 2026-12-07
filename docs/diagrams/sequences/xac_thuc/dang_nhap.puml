@@ -1,0 +1,38 @@
+@startuml dang_nhap
+
+actor "Người dùng" as actor
+boundary "View Đăng nhập" as view
+control "Control TaiKhoan" as control
+entity "TaiKhoan" as entity
+database "CSDL" as db
+
+actor -> view : Nhập tên đăng nhập và mật khẩu
+view -> control : Gửi thông tin đăng nhập
+control -> control : Kiểm tra dữ liệu nhập
+
+alt Thông tin hợp lệ
+    control -> entity : Xác thực tài khoản
+    entity -> db : Truy vấn tài khoản theo tên đăng nhập
+    db -> entity : MatKhauHash, Salt, TrangThai
+    entity -> control : Kết quả xác thực
+
+    alt Đúng mật khẩu và tài khoản hoạt động
+        control -> entity : Lấy vai trò và quyền
+        entity -> db : Truy vấn vai trò/quyền
+        db -> entity : Danh sách quyền
+        entity -> control : Tập quyền người dùng
+        control -> control : Ghi nhật ký đăng nhập
+        control -> view : Đăng nhập thành công
+        view -> actor : Mở giao diện chính theo quyền
+    else Sai mật khẩu hoặc tài khoản bị khoá
+        control -> control : Ghi nhật ký đăng nhập thất bại
+        control -> view : Thông báo lỗi
+        view -> actor : Hiển thị lỗi đăng nhập
+    end
+
+else Thiếu thông tin
+    control -> view : Trả về lỗi
+    view -> actor : Thông báo nhập thiếu thông tin
+end
+
+@enduml

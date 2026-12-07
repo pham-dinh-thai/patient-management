@@ -1,0 +1,97 @@
+@startuml bieu-do-trien-khai
+' ============================================================
+' BIỂU ĐỒ TRIỂN KHAI - Quản lý xuất nhập viện và viện phí
+' Kiến trúc 3 lớp (3-tier):
+'   Client (5 loại) --> Máy chủ ứng dụng --> Máy chủ dữ liệu
+' ============================================================
+
+title Biểu đồ triển khai\nHệ thống Quản lý xuất nhập viện và viện phí
+
+skinparam {
+  shadowing false
+  arrowColor #555555
+  defaultFontSize 12
+  nodeBackgroundColor #F7F9FC
+  nodeBorderColor #5B6B82
+  componentBackgroundColor #FFFFFF
+  componentBorderColor #333333
+  databaseBackgroundColor #EEF7EE
+  databaseBorderColor #2F6B3A
+  artifactBackgroundColor #FFFDF5
+  artifactBorderColor #8A6D1D
+  noteBackgroundColor #FFF8DC
+  noteBorderColor #C9A227
+  componentStyle rectangle
+}
+
+' ================= TẦNG CLIENT =================
+node "Client Bác sĩ" as ClientBacSi {
+  component "Ứng dụng C#\n(WinForms/WPF)" as AppBacSi
+  artifact "Cấu hình kết nối\n(app.config)" as CfgBacSi
+}
+
+node "Client Nhân viên tiếp nhận" as ClientTiepNhan {
+  component "Ứng dụng C#\n(WinForms/WPF)" as AppTiepNhan
+  artifact "Cấu hình kết nối\n(app.config)" as CfgTiepNhan
+}
+
+node "Client Thu ngân" as ClientThuNgan {
+  component "Ứng dụng C#\n(WinForms/WPF)" as AppThuNgan
+  artifact "Cấu hình kết nối\n(app.config)" as CfgThuNgan
+}
+
+node "Client Ban quản lý" as ClientBanQuanLy {
+  component "Ứng dụng C#\n(WinForms/WPF)" as AppBanQuanLy
+  artifact "Cấu hình kết nối\n(app.config)" as CfgBanQuanLy
+}
+
+node "Client Quản trị viên" as ClientQuanTri {
+  component "Ứng dụng C#\n(WinForms/WPF)" as AppQuanTri
+  artifact "Cấu hình kết nối\n(app.config)" as CfgQuanTri
+}
+
+' ================= TẦNG ỨNG DỤNG =================
+node "Máy chủ ứng dụng (Application Server)" as AppServer {
+  component "Dịch vụ ứng dụng\n(WCF / REST API)" as AppService
+  component "Xử lý nghiệp vụ\n+ Kiểm tra phân quyền" as BizLogic
+  component "Truy cập dữ liệu\n(ADO.NET / Repository)" as DataAccess
+  artifact "Cấu hình kết nối CSDL" as AppCfg
+}
+
+' ================= TẦNG DỮ LIỆU =================
+node "Máy chủ dữ liệu (Database Server)" as DbServer {
+  database "SQL Server\nCSDL QuanLyVienPhi" as DB
+  component "SQL Server Agent\n(Job sao lưu định kỳ)" as Agent
+}
+
+node "Máy in" as Printer {
+  artifact "Máy in hóa đơn /\nbảng kê viện phí" as PrintDevice
+}
+
+node "Thiết bị sao lưu\n(NAS / ổ đĩa ngoài)" as Backup {
+  artifact "Bản sao lưu CSDL" as BackupStore
+}
+
+' ================= KẾT NỐI =================
+ClientBacSi --> AppServer : WCF/REST\n(TCP 8080 / HTTPS)
+ClientTiepNhan --> AppServer : WCF/REST\n(TCP 8080 / HTTPS)
+ClientThuNgan --> AppServer : WCF/REST\n(TCP 8080 / HTTPS)
+ClientBanQuanLy --> AppServer : WCF/REST\n(TCP 8080 / HTTPS)
+ClientQuanTri --> AppServer : WCF/REST\n(TCP 8080 / HTTPS)
+
+AppServer --> DbServer : ADO.NET\n(TCP 1433)
+DbServer --> Backup : sao lưu định kỳ
+ClientThuNgan --> Printer : in hóa đơn
+
+note right of AppServer
+  Toàn bộ client không kết nối trực tiếp tới CSDL.
+  Máy chủ ứng dụng kiểm tra đăng nhập, phân quyền
+  và ghi nhật ký hoạt động trước khi truy cập dữ liệu.
+end note
+
+note bottom of DbServer
+  SQL Server lưu dữ liệu tập trung.
+  Chỉ Máy chủ ứng dụng được phép mở kết nối (TCP 1433).
+end note
+
+@enduml

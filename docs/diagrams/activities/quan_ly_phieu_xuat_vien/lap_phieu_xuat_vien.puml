@@ -1,0 +1,37 @@
+@startuml lap_phieu_xuat_vien
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Bác sĩ|
+start
+:Chọn chức năng "Quản lý phiếu xuất viện";
+|Hệ thống|
+:Hiển thị danh sách phiếu
+và nút "Lập phiếu xuất viện";
+|Bác sĩ|
+:Chọn "Lập phiếu xuất viện"
+và tìm chọn bệnh nhân;
+|Hệ thống|
+:Hiển thị thông tin bệnh nhân,
+phiếu nhập viện và đợt điều trị;
+|Bác sĩ|
+:Nhập ngày xuất, chẩn đoán ra viện,
+tình trạng, hình thức ra viện, lời dặn;
+:Nhấn "Lưu";
+|Hệ thống|
+:Kiểm tra điều kiện xuất viện,
+ngày xuất viện và trường bắt buộc;
+if (Đủ điều kiện & dữ liệu hợp lệ?) then (Có)
+  :Tạo mã và lưu phiếu xuất viện
+vào CSDL;
+  :Cập nhật đợt điều trị
+và ghi nhật ký hoạt động;
+  :Thông báo lập phiếu thành công
+và hiển thị phiếu vừa tạo;
+  stop
+else (Không)
+  :Thông báo lỗi (chưa đủ điều kiện,
+ngày không hợp lệ hoặc thiếu thông tin);
+  stop
+endif
+@enduml

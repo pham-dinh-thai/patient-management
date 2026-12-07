@@ -1,0 +1,34 @@
+@startuml huy_phieu_thu_tam_ung
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Thu ngân|
+start
+:Chọn chức năng "Quản lý phiếu thu tạm ứng";
+|Hệ thống|
+:Hiển thị danh sách phiếu thu;
+|Thu ngân|
+:Tìm và chọn phiếu cần huỷ;
+|Hệ thống|
+:Hiển thị chi tiết phiếu
+và nút "Huỷ phiếu";
+|Thu ngân|
+:Chọn "Huỷ phiếu", nhập lý do
+và xác nhận huỷ;
+|Hệ thống|
+:Kiểm tra lý do, trạng thái phiếu
+và việc đã đối trừ hoá đơn chưa;
+if (Chưa đối trừ & chưa huỷ?) then (Có)
+  :Cập nhật trạng thái phiếu
+thành "Đã huỷ";
+  :Giảm tổng tiền tạm ứng
+của đợt điều trị;
+  :Ghi nhật ký và thông báo
+huỷ thành công;
+  stop
+else (Không)
+  :Thông báo không thể huỷ
+(đã đối trừ hoặc thiếu lý do);
+  stop
+endif
+@enduml

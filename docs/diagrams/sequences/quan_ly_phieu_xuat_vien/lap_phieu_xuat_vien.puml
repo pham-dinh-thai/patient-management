@@ -1,0 +1,35 @@
+@startuml lap_phieu_xuat_vien
+
+actor "Bác sĩ" as actor
+boundary "View Lập phiếu xuất viện" as view
+control "Control PhieuXuatVien" as control
+entity "PhieuXuatVien" as entity
+entity "DotDieuTri" as dot
+database "CSDL" as db
+
+actor -> view : Chọn chức năng lập phiếu xuất viện
+view -> actor : Hiển thị biểu mẫu lập phiếu xuất viện
+actor -> view : Chọn bệnh nhân, nhập ngày xuất, chẩn đoán, tình trạng, hình thức ra viện
+view -> control : Gửi thông tin phiếu xuất viện
+control -> control : Kiểm tra điều kiện xuất viện và ngày hợp lệ
+control -> dot : Kiểm tra đợt điều trị đang mở
+dot -> db : Truy vấn DotDieuTri và PhieuXuatVien
+db -> dot : Dữ liệu đợt điều trị
+dot -> control : Kết quả kiểm tra
+
+alt Đủ điều kiện xuất viện và dữ liệu hợp lệ
+    control -> entity : Tạo phiếu xuất viện
+    entity -> db : Lưu PhieuXuatVien vào CSDL
+    db -> entity : Trả về kết quả
+    control -> dot : Cập nhật thông tin xuất viện cho đợt điều trị
+    dot -> db : Cập nhật DotDieuTri
+    db -> dot : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo lập phiếu xuất viện thành công
+else Chưa đủ điều kiện hoặc dữ liệu không hợp lệ
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo không thể lập phiếu xuất viện
+end
+
+@enduml

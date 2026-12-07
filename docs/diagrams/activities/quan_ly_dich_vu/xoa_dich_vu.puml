@@ -1,0 +1,23 @@
+@startuml xoa_dich_vu
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Quản trị viên|
+start
+:Chọn dịch vụ cần xoá và
+chức năng "Xóa dịch vụ";
+|Hệ thống|
+:Hiển thị hộp thoại xác nhận xoá;
+|Quản trị viên|
+if (Nhấn "OK" xác nhận xoá?) then (Có)
+  |Hệ thống|
+  :Xoá dịch vụ khỏi CSDL;
+  :Thông báo xoá thành công;
+  stop
+else (Nhấn "Hủy")
+  |Hệ thống|
+  :Đóng hộp thoại và giữ nguyên
+thông tin dịch vụ trong CSDL;
+  stop
+endif
+@enduml

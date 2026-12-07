@@ -1,0 +1,33 @@
+@startuml sua_thong_tin_loai_doi_tuong_thanh_toan
+
+actor "Quản trị viên" as actor
+boundary "View Sửa thông tin loại đối tượng thanh toán" as view
+control "Control LoaiDoiTuongThanhToan" as control
+entity "LoaiDoiTuongThanhToan" as entity
+database "CSDL" as db
+
+actor -> view : Chọn loại đối tượng thanh toán cần sửa
+view -> control : Yêu cầu thông tin loại đối tượng
+control -> entity : Lấy thông tin loại đối tượng
+entity -> db : Truy vấn LoaiDoiTuongThanhToan
+db -> entity : Dữ liệu loại đối tượng
+entity -> control : Thông tin loại đối tượng
+control -> view : Hiển thị biểu mẫu chỉnh sửa
+view -> actor : Hiển thị thông tin hiện tại
+actor -> view : Chỉnh sửa tỷ lệ hưởng, mô tả và nhấn Lưu
+view -> control : Gửi dữ liệu cập nhật
+control -> control : Kiểm tra hợp lệ và tỷ lệ hưởng (0% - 100%)
+
+alt Dữ liệu hợp lệ
+    control -> entity : Cập nhật thông tin loại đối tượng
+    entity -> db : Cập nhật LoaiDoiTuongThanhToan trong CSDL
+    db -> entity : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo cập nhật thành công
+else Dữ liệu không hợp lệ hoặc trùng tên
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo lỗi không thể cập nhật
+end
+
+@enduml

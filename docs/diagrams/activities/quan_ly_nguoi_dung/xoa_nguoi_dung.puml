@@ -1,0 +1,40 @@
+@startuml xoa_nguoi_dung
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Quản trị viên|
+start
+:Chọn chức năng "Quản lý người dùng";
+|Hệ thống|
+:Hiển thị danh sách người dùng;
+|Quản trị viên|
+:Tìm và chọn người dùng cần xoá;
+|Hệ thống|
+:Hiển thị chi tiết tài khoản
+và nút "Xoá";
+|Quản trị viên|
+:Chọn "Xoá";
+|Hệ thống|
+:Kiểm tra ràng buộc dữ liệu
+và trạng thái đăng nhập hiện tại;
+if (Không phải tài khoản đang đăng nhập?) then (Đúng)
+  :Hiển thị hộp thoại xác nhận xoá;
+  |Quản trị viên|
+  if (Xác nhận xoá?) then (Có)
+    |Hệ thống|
+    :Xoá hoặc chuyển trạng thái
+vô hiệu hoá tài khoản;
+    :Ghi nhật ký hoạt động;
+    :Thông báo xoá thành công;
+    stop
+  else (Huỷ)
+    |Hệ thống|
+    :Đóng hộp thoại và giữ nguyên tài khoản;
+    stop
+  endif
+else (Sai)
+  :Thông báo không thể xoá tài khoản
+đang đăng nhập;
+  stop
+endif
+@enduml

@@ -1,0 +1,34 @@
+@startuml huy_phieu_nhap_vien
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Nhân viên tiếp nhận|
+start
+:Chọn chức năng "Quản lý phiếu nhập viện";
+|Hệ thống|
+:Hiển thị danh sách phiếu nhập viện;
+|Nhân viên tiếp nhận|
+:Tìm và chọn phiếu cần huỷ;
+|Hệ thống|
+:Hiển thị chi tiết phiếu
+và nút "Huỷ phiếu";
+|Nhân viên tiếp nhận|
+:Chọn "Huỷ phiếu" và nhập lý do;
+:Xác nhận huỷ;
+|Hệ thống|
+:Kiểm tra lý do, trạng thái phiếu
+và ràng buộc điều trị, thanh toán;
+if (Đủ điều kiện huỷ?) then (Có)
+  :Cập nhật trạng thái phiếu
+thành "Đã huỷ";
+  :Giải phóng giường và đóng
+đợt điều trị liên quan;
+  :Ghi nhật ký và thông báo
+huỷ thành công;
+  stop
+else (Không)
+  :Thông báo không thể huỷ
+(đã phát sinh dịch vụ/thanh toán hoặc thiếu lý do);
+  stop
+endif
+@enduml

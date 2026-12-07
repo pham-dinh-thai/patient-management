@@ -1,0 +1,32 @@
+@startuml xoa_khoa
+
+actor "Quản trị viên" as actor
+boundary "View Xoá khoa" as view
+control "Control Khoa" as control
+entity "Khoa" as entity
+database "CSDL" as db
+
+actor -> view : Chọn khoa cần xoá
+view -> control : Yêu cầu kiểm tra điều kiện xoá khoa
+control -> entity : Kiểm tra khoa còn phòng hoặc hồ sơ liên quan không
+entity -> db : Truy vấn Phong thuộc Khoa
+db -> entity : Kết quả ràng buộc
+entity -> control : Trạng thái ràng buộc
+
+alt Khoa không còn phòng/dữ liệu ràng buộc
+    control -> view : Yêu cầu xác nhận xoá
+    view -> actor : Hiển thị hộp thoại xác nhận xoá
+    actor -> view : Xác nhận xoá
+    view -> control : Gửi xác nhận xoá
+    control -> entity : Xoá khoa khỏi CSDL
+    entity -> db : Xoá Khoa
+    db -> entity : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo xoá khoa thành công
+else Còn dữ liệu ràng buộc hoặc nhấn Huỷ
+    control -> view : Trả về thông báo
+    view -> actor : Thông báo không thể xoá hoặc giữ nguyên khoa
+end
+
+@enduml

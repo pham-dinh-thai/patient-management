@@ -1,0 +1,35 @@
+@startuml lap_phieu_nhap_vien
+
+actor "Nhân viên tiếp nhận" as actor
+boundary "View Lập phiếu nhập viện" as view
+control "Control PhieuNhapVien" as control
+entity "PhieuNhapVien" as entity
+entity "Giuong" as giuong
+database "CSDL" as db
+
+actor -> view : Chọn chức năng lập phiếu nhập viện
+view -> actor : Hiển thị giao diện lập phiếu và danh sách giường trống
+actor -> view : Chọn bệnh nhân, khoa/phòng/giường, bác sĩ phụ trách
+view -> control : Gửi dữ liệu phiếu nhập viện
+control -> control : Kiểm tra thông tin bắt buộc và chỉ định nhập viện
+control -> giuong : Kiểm tra trạng thái giường
+giuong -> db : Truy vấn trạng thái giường và phiếu đang mở
+db -> giuong : Kết quả kiểm tra
+giuong -> control : Trạng thái hợp lệ / không hợp lệ
+
+alt Đủ điều kiện lập phiếu và giường trống
+    control -> entity : Tạo phiếu nhập viện và đợt điều trị
+    entity -> db : Lưu PhieuNhapVien, DotDieuTri
+    db -> entity : Trả về kết quả
+    control -> giuong : Cập nhật trạng thái giường đang sử dụng
+    giuong -> db : Cập nhật Giuong và PhanGiuong
+    db -> giuong : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo lập phiếu nhập viện thành công
+else Không đủ điều kiện hoặc giường đã sử dụng
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo lỗi và yêu cầu kiểm tra lại
+end
+
+@enduml

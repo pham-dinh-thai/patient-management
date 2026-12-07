@@ -1,0 +1,37 @@
+@startuml xoa_giuong
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Quản trị viên|
+start
+:Chọn chức năng "Quản lý giường";
+|Hệ thống|
+:Hiển thị danh sách giường;
+|Quản trị viên|
+:Tìm và chọn giường cần xoá;
+|Hệ thống|
+:Hiển thị chi tiết giường và nút "Xoá";
+|Quản trị viên|
+:Chọn "Xoá";
+|Hệ thống|
+:Kiểm tra giường đang trống
+và lịch sử điều trị;
+if (Giường đang trống?) then (Có)
+  :Hiển thị hộp thoại xác nhận xoá;
+  |Quản trị viên|
+  if (Xác nhận xoá?) then (Có)
+    |Hệ thống|
+    :Xoá hoặc chuyển trạng thái
+ngừng sử dụng giường;
+    :Ghi nhật ký và thông báo xoá thành công;
+    stop
+  else (Huỷ)
+    |Hệ thống|
+    :Đóng hộp thoại và giữ nguyên giường;
+    stop
+  endif
+else (Đang có bệnh nhân)
+  :Thông báo không thể xoá giường;
+  stop
+endif
+@enduml

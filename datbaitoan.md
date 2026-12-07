@@ -21,20 +21,10 @@ Lập hồ sơ bệnh án
 Tạo mã đợt điều trị nội trú (số vào viện, mã bệnh án).
 Ghi các mục đầu bệnh án: lý do vào viện, ngày giờ vào viện, chẩn đoán lúc vào, tiền sử.
 In hoặc tạo các giấy tờ: bìa bệnh án, giấy cam đoan/đồng ý điều trị, phiếu chăm sóc, thẻ bệnh nhân/vòng tay.
-Phân giường và bàn giao khoa
-Chọn khoa, phòng, giường (kiểm tra giường trống, loại giường, phòng thường hay dịch vụ).
-Bàn giao bệnh nhân và hồ sơ cho khoa, điều dưỡng khoa nhận bệnh nhân và bắt đầu theo dõi.
-
+Phân giường: Nhân viên tiếp nhận chọn khoa, phòng, giường cho bệnh nhân.
 1.1.2. Quản lý quá trình nằm viện và bảng kê chi phí
-Ghi nhận chỉ định điều trị
-Bác sĩ khám hằng ngày, ghi diễn biến bệnh và chỉ định thuốc, xét nghiệm, chẩn đoán hình ảnh, thủ thuật, phẫu thuật. 
-Mỗi chỉ định gắn với mã đợt điều trị, ngày giờ và người chỉ định.
-Thực hiện và ghi nhận dịch vụ. 
-Điều dưỡng thực hiện chỉ định và xác nhận. 
-Hệ thống ghi dịch vụ, số lượng, đơn giá, và đánh dấu khoản đó thuộc hay không thuộc danh mục BHYT.
 Tính tiền giường: Hệ thống tự tính theo loại giường và số ngày nằm.
 Chuyển khoa, chuyển giường: Khi bệnh nhân chuyển, hệ thống giải phóng giường cũ, gán giường mới và lưu lịch sử.
-Tạm ứng bổ sung: Khi chi phí vượt số đã tạm ứng, thu ngân thu thêm và phát hành phiếu thu.
 Lập bảng kê chi phí: Hệ thống tổng hợp theo ngày và theo đợt, phân nhóm (thuốc, xét nghiệm, giường, thủ thuật...), tách phần trong và ngoài phạm vi BHYT.
 1.1.3. Lập thủ tục xuất viện và tính tiền viện phí
 Quyết định xuất viện: Bác sĩ điều trị xác định bệnh nhân đủ điều kiện ra viện, ghi chẩn đoán ra viện, tình trạng khi ra và hình thức ra viện (ra viện, chuyển viện, xin về, tử vong).
@@ -52,13 +42,13 @@ Hoàn tất xuất viện.
 Hệ thống ghi ngày giờ ra viện, giải phóng giường, đóng đợt điều trị và khóa hồ sơ. 
 Bệnh nhân nhận phiếu xuất viện. 
 Hóa đơn viện phí lưu số tiền BHYT chi trả để làm căn cứ đề nghị quỹ BHYT thanh toán
-1.1.4. Quản trị hệ thống và phân quyền người dùng
+1.1.4. Quản trị người dùng, phân quyền người dùng và nhật ký hoạt động
 Quản trị người dùng
 Quản trị viên tạo tài khoản cho nhân viên mới (họ tên, mã nhân viên, khoa/phòng, chức danh, tên đăng nhập, mật khẩu ban đầu).
 Cập nhật thông tin tài khoản khi nhân viên chuyển khoa hoặc đổi chức danh.
 Khóa tài khoản khi nhân viên nghỉ việc hoặc tạm dừng công tác, mở khóa khi quay lại. Không xóa hẳn tài khoản vì còn cần truy vết lịch sử thao tác.
 Phân quyền người dùng
-Quản trị viên định nghĩa các vai trò: nhân viên tiếp nhận, bác sĩ, điều dưỡng, thu ngân, quản trị, ban quản lý.
+Quản trị viên định nghĩa các vai trò: nhân viên tiếp nhận, bác sĩ, thu ngân, quản trị, ban quản lý.
 Mỗi vai trò được gán một tập quyền theo chức năng (xem, thêm, sửa, xóa, duyệt, in). 
 Gán vai trò cho từng tài khoản người dùng.
 Khi đăng nhập, hệ thống kiểm tra quyền và chỉ hiển thị chức năng người dùng được phép dùng.
@@ -76,7 +66,6 @@ Xây dựng phần mềm trên nền tảng Client/Server với ngôn ngữ C# v
 1.2.1. Các tác nhân
 Nhân viên tiếp nhận
 Bác sĩ
-Điều dưỡng
 Thu ngân
 Ban quản lý
 Quản trị viên
@@ -91,7 +80,6 @@ Quản lý giường
 Phân giường cho bệnh nhân
 Quản lý khoa
 Quản lý phòng
-Quản lý Chỉ định điều trị
 Quản lý dịch vụ và bảng giá
 Quản lý bảng kê chi phí
 Quản lý phiếu xuất viện
@@ -110,7 +98,6 @@ Phiếu thu tạm ứng
 Giường
 Khoa 
 Phòng
-Chỉ định điều trị
 Dịch vụ
 Bảng kê chi phí
 Phiếu xuất viện

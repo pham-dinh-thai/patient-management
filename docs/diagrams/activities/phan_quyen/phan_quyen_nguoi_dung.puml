@@ -1,0 +1,32 @@
+@startuml phan_quyen_nguoi_dung
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Quản trị viên|
+start
+:Chọn chức năng "Phân quyền người dùng";
+|Hệ thống|
+:Hiển thị danh sách tài khoản
+và vai trò hiện có;
+|Quản trị viên|
+:Chọn tài khoản cần phân quyền;
+|Hệ thống|
+:Hiển thị vai trò hiện tại
+và tập quyền của tài khoản;
+|Quản trị viên|
+:Gán hoặc bỏ gán vai trò,
+điều chỉnh quyền và nhấn "Lưu";
+|Hệ thống|
+:Kiểm tra hợp lệ (ít nhất 1 vai trò,
+không tự bỏ quyền quản trị của mình);
+if (Phân quyền hợp lệ?) then (Có)
+  :Cập nhật phân quyền vào CSDL;
+  :Ghi nhật ký hoạt động
+và thông báo thành công;
+  stop
+else (Không)
+  :Thông báo lỗi (chưa chọn vai trò
+hoặc tự bỏ quyền quản trị);
+  stop
+endif
+@enduml

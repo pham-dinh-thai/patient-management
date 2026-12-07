@@ -1,0 +1,305 @@
+@startuml lop-phan-tich
+' ============================================================
+' Biểu đồ lớp PHÂN TÍCH - Quản lý xuất nhập viện và viện phí
+' Mức khái niệm:
+'   - Thuộc tính chưa gắn kiểu dữ liệu
+'   - Phương thức nghiệp vụ, chưa gắn kiểu trả về / tham số chi tiết
+'   - Tập trung vào thực thể nghiệp vụ và quan hệ giữa chúng
+' ============================================================
+
+title Biểu đồ lớp phân tích\nQuản lý xuất nhập viện và viện phí
+
+skinparam {
+  shadowing false
+  classAttributeIconSize 0
+  classFontSize 13
+  defaultFontSize 13
+  packageStyle rectangle
+  arrowColor #555555
+  classBackgroundColor #FFFDF5
+  classBorderColor #333333
+  packageBackgroundColor #F7F9FC
+  packageBorderColor #8A94A6
+  noteBackgroundColor #FFF8DC
+  noteBorderColor #C9A227
+}
+
+hide empty members
+' Phân tích: có thuộc tính + phương thức, nhưng chưa chi tiết kiểu dữ liệu.
+
+' ---------- Nhóm 1: Tiếp nhận và nhập viện ----------
+package "Tiếp nhận và nhập viện" {
+  class "Bệnh nhân" as BenhNhan {
+    maBenhNhan
+    hoTen
+    ngaySinh
+    gioiTinh
+    soCCCD
+    soBHYT
+    diaChi
+    ngheNghiep
+    danToc
+    nguoiThanLienHe
+    soDienThoai
+    --
+    +themBenhNhan()
+    +capNhatBenhNhan()
+    +timBenhNhan()
+    +kiemTraTrungHoSo()
+  }
+
+  class "Loại đối tượng thanh toán" as LoaiDoiTuongThanhToan {
+    maLoai
+    tenLoai
+    tyLeHuong
+    laBHYT
+    moTa
+    --
+    +layTyLeHuong()
+    +kiemTraBHYT()
+  }
+
+  class "Phiếu nhập viện" as PhieuNhapVien {
+    maPhieuNhap
+    maBenhNhan
+    ngayNhap
+    lyDoVaoVien
+    chanDoanSoBo
+    tinhTrangLucVao
+    soBenhAn
+    trangThai
+    --
+    +lapPhieuNhap()
+    +capNhatPhieuNhap()
+    +xacDinhDoiTuongThanhToan()
+    +phanGiuong()
+    +chuyenGiuong()
+    +xuatVien()
+  }
+
+  class "Đợt điều trị" as DotDieuTri {
+    maDotDieuTri
+    maBenhNhan
+    maPhieuNhap
+    maPhieuXuat
+    maBangKe
+    ngayVao
+    ngayRa
+    trangThai
+    --
+    +moDotDieuTri()
+    +dongDotDieuTri()
+    +layThongTinDotDieuTri()
+  }
+
+  class "Phiếu thu tạm ứng" as PhieuThuTamUng {
+    maPhieuThu
+    ngayThu
+    soTien
+    hinhThucThanhToan
+    nguoiThu
+    --
+    +lapPhieuThu()
+    +huyPhieuThu()
+    +tinhTongTamUng()
+  }
+
+  class "Phiếu xuất viện" as PhieuXuatVien {
+    maPhieuXuat
+    ngayXuat
+    chanDoanRaVien
+    tinhTrangRa
+    hinhThucRaVien
+    ghiChu
+    --
+    +lapPhieuXuatVien()
+    +kiemTraDieuKien()
+  }
+
+  class "Phân giường" as PhanGiuong {
+    ngayBatDau
+    ngayKetThuc
+    --
+    +ketThuc()
+    +tinhSoNgay()
+  }
+}
+
+' ---------- Nhóm 2: Danh mục ----------
+package "Danh mục" {
+  class "Khoa" as Khoa {
+    maKhoa
+    tenKhoa
+    truongKhoa
+    soDienThoai
+    --
+    +themKhoa()
+    +capNhatKhoa()
+    +xoaKhoa()
+  }
+
+  class "Phòng" as Phong {
+    maPhong
+    tenPhong
+    loaiPhong
+    soGiuong
+    --
+    +themPhong()
+    +capNhatPhong()
+    +xoaPhong()
+  }
+
+  class "Giường" as Giuong {
+    maGiuong
+    tenGiuong
+    loaiGiuong
+    giaGiuong
+    trangThai
+    --
+    +kiemTraTrong()
+    +danhDauDangDung()
+    +giaiPhong()
+  }
+
+  class "Dịch vụ" as DichVu {
+    maDichVu
+    tenDichVu
+    nhomDichVu
+    donViTinh
+    donGia
+    trongPhamViBHYT
+    --
+    +capNhatGia()
+    +kiemTraBHYT()
+  }
+}
+
+' ---------- Nhóm 3: Chi phí và thanh toán ----------
+package "Chi phí và thanh toán" {
+  class "Bảng kê chi phí" as BangKeChiPhi {
+    maBangKe
+    ngayLap
+    tongChiPhi
+    chiPhiBHYT
+    chiPhiBenhNhan
+    trangThai
+    --
+    +lapBangKe()
+    +themChiTiet()
+    +tinhTong()
+    +chotBangKe()
+  }
+
+  class "Chi tiết bảng kê" as ChiTietBangKe {
+    maChiTiet
+    soLuong
+    donGia
+    thanhTien
+    trongPhamViBHYT
+    --
+    +tinhThanhTien()
+  }
+
+  class "Hóa đơn viện phí" as HoaDonVienPhi {
+    maHoaDon
+    ngayLap
+    tongChiPhi
+    tienBHYTTra
+    tienBenhNhanTra
+    tienTamUng
+    tienConLai
+    trangThai
+    --
+    +tinhVienPhi()
+    +doiTruTamUng()
+    +thanhToan()
+    +inHoaDon()
+  }
+
+}
+
+' ---------- Nhóm 4: Quản trị và bảo mật ----------
+package "Quản trị và bảo mật" {
+  class "Người dùng" as NguoiDung {
+    maNguoiDung
+    hoTen
+    maNhanVien
+    khoaPhong
+    chucDanh
+    trangThai
+    --
+    +themNguoiDung()
+    +capNhatNguoiDung()
+    +khoaNguoiDung()
+    +moKhoaNguoiDung()
+  }
+
+  class "Vai trò" as VaiTro {
+    maVaiTro
+    tenVaiTro
+    moTa
+    --
+    +themVaiTro()
+    +ganQuyen()
+    +boQuyen()
+  }
+
+  class "Quyền" as Quyen {
+    maQuyen
+    tenQuyen
+    maChucNang
+    hanhDong
+    --
+    +kiemTraQuyen()
+  }
+
+  class "Nhật ký hoạt động" as NhatKyHoatDong {
+    maNhatKy
+    thoiDiem
+    loaiThaoTac
+    doiTuongTacDong
+    giaTriTruoc
+    giaTriSau
+    diaChiIP
+    --
+    +ghiNhatKy()
+    +traCuuNhatKy()
+  }
+}
+
+' ---------- Quan hệ nghiệp vụ ----------
+BenhNhan "1" -- "0..*" DotDieuTri : có >
+DotDieuTri "1" -- "1" PhieuNhapVien : bắt đầu bằng >
+DotDieuTri "1" -- "0..1" PhieuXuatVien : kết thúc bằng >
+DotDieuTri "1" -- "0..*" PhieuThuTamUng : phát sinh >
+DotDieuTri "1" -- "0..1" BangKeChiPhi : tổng hợp >
+DotDieuTri "1" -- "0..1" HoaDonVienPhi : thanh toán qua >
+PhieuNhapVien "0..*" -- "1" LoaiDoiTuongThanhToan : được áp >
+
+BangKeChiPhi "1" *-- "1..*" ChiTietBangKe : gồm >
+ChiTietBangKe "0..*" -- "1" DichVu : tham chiếu >
+
+Khoa "1" -- "1..*" Phong : gồm >
+Phong "1" -- "1..*" Giuong : gồm >
+
+(DotDieuTri, Giuong) . PhanGiuong : lịch sử phân >
+
+NguoiDung "1" -- "0..*" NhatKyHoatDong : tạo >
+NguoiDung "0..*" -- "0..*" VaiTro : được gán >
+VaiTro "0..*" -- "0..*" Quyen : bao gồm >
+
+note bottom of PhanGiuong
+  Lớp liên kết cho quan hệ nhiều-nhiều:
+  mỗi đợt điều trị được phân 0..* giường,
+  mỗi giường phục vụ 0..* đợt điều trị.
+  Khi chuyển khoa/giường: đóng bản ghi cũ
+  (ngayKetThuc) và tạo bản ghi mới.
+end note
+
+note bottom of HoaDonVienPhi
+  TienBHYTTra = ChiPhiBHYT × TyLeHuong
+  TienBenhNhanTra = TongChiPhi − TienBHYTTra
+  TienConLai = TienBenhNhanTra − TienTamUng
+end note
+
+@enduml

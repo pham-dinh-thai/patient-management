@@ -1,0 +1,36 @@
+@startuml huy_hoa_don
+
+actor "Thu ngân" as actor
+boundary "View Huỷ hoá đơn" as view
+control "Control HoaDonVienPhi" as control
+entity "HoaDonVienPhi" as hoadon
+entity "DotDieuTri" as dot
+database "CSDL" as db
+
+actor -> view : Chọn hoá đơn cần huỷ
+view -> control : Yêu cầu kiểm tra điều kiện huỷ hoá đơn
+control -> hoadon : Kiểm tra trạng thái hoá đơn và khoá sổ quyết toán
+hoadon -> db : Truy vấn HoaDonVienPhi
+db -> hoadon : Trạng thái hoá đơn
+hoadon -> control : Kết quả kiểm tra
+
+alt Chưa quyết toán/khoá sổ và chưa bị huỷ
+    control -> view : Yêu cầu nhập lý do và xác nhận huỷ
+    view -> actor : Hiển thị hộp thoại xác nhận huỷ
+    actor -> view : Nhập lý do và xác nhận huỷ
+    view -> control : Gửi xác nhận và lý do huỷ
+    control -> hoadon : Cập nhật trạng thái hoá đơn Đã huỷ
+    hoadon -> db : Cập nhật HoaDonVienPhi
+    db -> hoadon : Trả về kết quả
+    control -> dot : Mở lại trạng thái thanh toán đợt điều trị
+    dot -> db : Cập nhật DotDieuTri
+    db -> dot : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo huỷ hoá đơn thành công
+else Đã quyết toán/đã huỷ hoặc thiếu lý do
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo không thể huỷ hoá đơn
+end
+
+@enduml

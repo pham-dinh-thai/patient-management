@@ -1,0 +1,26 @@
+@startuml them_dich_vu
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Quản trị viên|
+start
+:Chọn chức năng "Thêm dịch vụ";
+|Hệ thống|
+:Hiển thị giao diện Thêm dịch vụ;
+|Quản trị viên|
+:Nhập thông tin dịch vụ mới
+và nhấn "OK";
+|Hệ thống|
+:Kiểm tra tính đầy đủ và hợp lệ
+của thông tin nhập vào;
+if (Thông tin đầy đủ & hợp lệ?) then (Có)
+  :Lưu thông tin dịch vụ mới
+vào CSDL;
+  :Thông báo thêm dịch vụ thành công;
+  stop
+else (Không)
+  :Thông báo lỗi thiếu hoặc sai thông tin,
+yêu cầu nhập lại;
+  stop
+endif
+@enduml

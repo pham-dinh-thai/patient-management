@@ -1,0 +1,34 @@
+@startuml lap_hoa_don_vien_phi
+
+actor "Thu ngân" as actor
+boundary "View Lập hoá đơn viện phí" as view
+control "Control HoaDonVienPhi" as control
+entity "BangKeChiPhi" as bangke
+entity "HoaDonVienPhi" as hoadon
+database "CSDL" as db
+
+actor -> view : Chọn đợt điều trị cần lập hoá đơn
+view -> control : Yêu cầu thông tin chi phí và tạm ứng
+control -> bangke : Kiểm tra bảng kê đã chốt và phiếu xuất viện
+bangke -> db : Truy vấn BangKeChiPhi, PhieuThuTamUng, LoaiDoiTuongThanhToan
+db -> bangke : Dữ liệu chi phí và tạm ứng
+bangke -> control : Tổng chi phí, BHYT chi trả, tạm ứng, còn phải trả
+control -> view : Hiển thị thông tin tính viện phí
+view -> actor : Hiển thị số tiền cần thanh toán
+actor -> view : Nhập số tiền thu, phương thức thanh toán và xác nhận
+view -> control : Gửi thông tin thanh toán
+control -> control : Kiểm tra tính hợp lệ và số tiền thu
+
+alt Đủ điều kiện và thu đủ số tiền
+    control -> hoadon : Tạo và lưu hoá đơn viện phí
+    hoadon -> db : Lưu HoaDonVienPhi và cập nhật trạng thái thanh toán
+    db -> hoadon : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về hoá đơn đã phát hành
+    view -> actor : Hiển thị hoá đơn và cho phép in
+else Chưa đủ điều kiện hoặc thiếu tiền
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo lỗi lập hoá đơn
+end
+
+@enduml

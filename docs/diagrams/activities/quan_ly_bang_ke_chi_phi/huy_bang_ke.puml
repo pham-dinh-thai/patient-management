@@ -1,0 +1,34 @@
+@startuml huy_bang_ke
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Thu ngân|
+start
+:Chọn chức năng "Quản lý bảng kê chi phí";
+|Hệ thống|
+:Hiển thị danh sách bảng kê;
+|Thu ngân|
+:Chọn bảng kê cần huỷ;
+|Hệ thống|
+:Hiển thị chi tiết bảng kê
+và nút "Huỷ bảng kê";
+|Thu ngân|
+:Chọn "Huỷ bảng kê", nhập lý do
+và xác nhận huỷ;
+|Hệ thống|
+:Kiểm tra lý do, trạng thái đã chốt
+và việc lập hoá đơn;
+if (Đã chốt & chưa lập hoá đơn?) then (Có)
+  :Cập nhật trạng thái bảng kê
+thành "Đã huỷ";
+  :Mở lại trạng thái tổng hợp
+chi phí cho đợt điều trị;
+  :Ghi nhật ký và thông báo
+huỷ thành công;
+  stop
+else (Không)
+  :Thông báo không thể huỷ
+(đã lập hoá đơn, chưa chốt hoặc thiếu lý do);
+  stop
+endif
+@enduml

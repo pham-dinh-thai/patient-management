@@ -1,0 +1,32 @@
+@startuml huy_phieu_thu_tam_ung
+
+actor "Thu ngân" as actor
+boundary "View Huỷ phiếu thu tạm ứng" as view
+control "Control PhieuThuTamUng" as control
+entity "PhieuThuTamUng" as entity
+database "CSDL" as db
+
+actor -> view : Chọn phiếu thu tạm ứng cần huỷ
+view -> control : Yêu cầu kiểm tra điều kiện huỷ phiếu
+control -> entity : Kiểm tra phiếu đã đối trừ hoá đơn hay chưa
+entity -> db : Truy vấn PhieuThuTamUng và HoaDonVienPhi
+db -> entity : Trạng thái phiếu thu
+entity -> control : Kết quả kiểm tra
+
+alt Chưa đối trừ và chưa ở trạng thái Đã huỷ
+    control -> view : Yêu cầu nhập lý do và xác nhận huỷ
+    view -> actor : Hiển thị hộp thoại xác nhận huỷ
+    actor -> view : Nhập lý do và xác nhận huỷ
+    view -> control : Gửi xác nhận và lý do huỷ
+    control -> entity : Cập nhật trạng thái Đã huỷ và giảm tổng tạm ứng
+    entity -> db : Cập nhật PhieuThuTamUng
+    db -> entity : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo huỷ phiếu thu tạm ứng thành công
+else Đã đối trừ hoặc thiếu lý do
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo không thể huỷ phiếu thu tạm ứng
+end
+
+@enduml

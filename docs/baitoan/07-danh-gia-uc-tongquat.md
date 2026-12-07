@@ -2,8 +2,10 @@
 
 ## 7.1. Nguồn đối chiếu
 
-- `datbaitoan.md` (mục **1.2.1 Tác nhân**, **1.2.2 Chức năng**, **1.2.3 Đối tượng**)
-- Sơ đồ: `docs/diagrams/use-cases/bieudotongquat/uc_tongquat.uxf` (và ảnh `uc_tongquat.png`)
+- `datbaitoan.md` (bản rút gọn): **1.2.1 Tác nhân**, **1.2.2 Chức năng**, **1.2.3 Đối tượng**.
+- Sơ đồ: `docs/diagrams/use-cases/bieudotongquat/uc_tongquat.uxf` (và ảnh `uc_tongquat.png`).
+
+> Bản rút gọn đã bỏ tác nhân **Điều dưỡng**, bỏ đối tượng **Chỉ định điều trị** và rút gọn tiến trình 1.1; nội dung dưới đây phản ánh đúng bản hiện tại.
 
 ## 7.2. Tác nhân (Actors)
 
@@ -11,58 +13,67 @@
 |---|---|---|
 | Nhân viên tiếp nhận | Nhân viên tiếp nhận | Khớp |
 | Bác sĩ | Bác sĩ | Khớp |
-| Điều dưỡng | Điều dưỡng | Khớp |
 | Thu ngân | Thu ngân | Khớp |
-| Quản trị viên | Quản trị viên | Khớp |
 | Ban quản lý | Ban quản lý | Khớp |
+| Quản trị viên | Quản trị viên | Khớp |
 
-**Kết luận:** Danh sách tác nhân **khớp** 1.2.1.
+**Kết luận:** 5/5 tác nhân **khớp**. Sơ đồ không còn Điều dưỡng, đúng với bản rút gọn.
 
 ## 7.3. Chức năng / Use cases (so với 1.2.2)
 
-### 7.3.1. Các UC có trong sơ đồ và tương ứng tốt
+### 7.3.1. Có trong sơ đồ và khớp tên
 
 - Đăng nhập, Đăng xuất
-- Quản lý bệnh nhân (Nhân viên tiếp nhận)
-- Quản lý loại đối tượng thanh toán (liên kết từ Quản trị viên trong sơ đồ; cần kiểm tra nghiệp vụ ai được phép — nhưng tên UC khớp ý “Quản lý loại đối tượng thanh toán” 1.2.2)
-- Quản lý phiếu nhập viện (Nhân viên tiếp nhận)
-- Phân giường cho bệnh nhân (Nhân viên tiếp nhận) — liên quan “Phân giường…” 1.2.2
-- Quản lý phiếu thu tạm ứng (Thu ngân)
-- Quản lý giường, Quản lý khoa, Quản lý phòng (liên kết từ Quản trị viên)
-- Quản lý dịch vụ và bảng giá (Quản trị viên)
-- Quản lý bảng kê chi phí (Thu ngân)
-- Quản lý phiếu xuất viện (Bác sĩ)
-- Tính viện phí (Thu ngân)
-- Quản lý người dùng, Quản lý vai trò, Quản lý quyền (Quản trị viên)
-- Theo dõi lịch sử nhật ký hoạt động (Quản trị viên)
-- Lập báo cáo thống kê (Ban quản lý)
+- Quản lý bệnh nhân
+- Quản lý loại đối tượng thanh toán
+- Quản lý phiếu nhập viện
+- Quản lý phiếu thu tạm ứng
+- Quản lý giường
+- Phân giường cho bệnh nhân
+- Quản lý khoa
+- Quản lý phòng
+- Quản lý dịch vụ và bảng giá
+- Quản lý bảng kê chi phí
+- Quản lý phiếu xuất viện
+- Tính viện phí
+- Quản lý người dùng
+- Quản lý vai trò
+- Quản lý quyền
+- Theo dõi lịch sử nhật ký hoạt động
+- Lập báo cáo thống kê
 
-### 7.3.2. Khác tên / khác cách tách so với 1.2.2
+→ **19/20 chức năng** có mặt trong sơ đồ.
 
-| 1.2.2 (datbaitoan) | Trong sơ đồ | Nhận xét |
-|---|---|---|
-| Quản lý Chỉ định điều trị | “Quyết định chỉ định điều trị” (Bác sĩ), “Tiếp nhận chỉ định điều trị” (Điều dưỡng) | **Cùng miền nghiệp vụ** nhưng **không dùng đúng tên** 1.2.2 và bị tách thành 2 UC. Cần quyết định: giữ tách (chi tiết hơn) và bổ sung chú thích, hoặc đổi tên/gộp cho khớp danh mục 1.2.2. |
+### 7.3.2. Thiếu so với 1.2.2
 
-### 7.3.3. Thiếu so với 1.2.2 (chưa thấy UC trùng tên)
+- **Phân quyền người dùng** — chưa có UC riêng trong sơ đồ. Sơ đồ có **Quản lý vai trò** và **Quản lý quyền**, nhưng chưa thể hiện nghiệp vụ **gán vai trò/quyền cho tài khoản**. Nên bổ sung UC dưới Quản trị viên, hoặc ghi chú rõ nó nằm trong "Quản lý người dùng".
 
-- **Phân quyền người dùng** — 1.2.2 liệt kê riêng. Trong sơ đồ có **Quản lý vai trò**, **Quản lý quyền** (và Quản trị viên liên kết), nhưng **chưa có** use case tên **“Phân quyền người dùng”** (gán vai trò/quyền cho tài khoản theo cách diễn đạt 1.2.2). Có thể đã “ẩn” trong Quản lý người dùng, nhưng nên **bổ sung UC rõ ràng** hoặc ghi chú để khỏi sót khi thiết kế.
+### 7.3.3. Các điểm đã được xử lý ở bản rút gọn
 
-### 7.3.4. Điểm cần lưu ý khác (để kiểm tra chéo)
+- **Điều dưỡng**: đã bỏ khỏi 1.2.1 và sơ đồ → không còn là thiếu sót.
+- **Quản lý Chỉ định điều trị / Chỉ định điều trị**: đã bỏ khỏi 1.2.2 và 1.2.3; sơ đồ cũng không còn "Quyết định chỉ định điều trị"/"Tiếp nhận chỉ định điều trị" → không còn lệch tên.
+- **Phân giường**: sơ đồ có UC "Phân giường cho bệnh nhân"; tiến trình 2.1.6 đã rút gọn còn thao tác của Nhân viên tiếp nhận.
 
-- **`include` sang “Đăng nhập”** từ nhiều UC: hợp lý về hình thức, nhưng cần thống nhất quy ước (mọi UC đều cần đăng nhập hay chỉ một số). Không mâu thuẫn trực tiếp với 1.2.2.
-- **“Quản lý loại đối tượng thanh toán”** nằm dưới liên kết của **Quản trị viên** trong sơ đồ: so với tiến trình (xác định đối tượng thanh toán ở tiếp nhận, kiểm tra BHYT…), cần xác nhận **ai được cấu hình danh mục** vs **ai được chọn khi tiếp nhận** — có thể cần tách “cấu hình loại đối tượng thanh toán” (quản trị) và “chọn/xác định đối tượng khi lập phiếu nhập viện” nếu muốn sát nghiệp vụ hơn (hiện sơ đồ thể hiện 1 UC quản lý).
-- **“Tính viện phí”** là UC của **Thu ngân**: khớp ý “tính/đối soát tại quầy” trong tiến trình; quy trình chi tiết vẫn nằm ở 2.3.
+### 7.3.4. Điểm cần lưu ý
+
+- **Đăng nhập/Đăng xuất**: các UC nghiệp vụ đều `<<include>>` "Đăng nhập" (nhất quán). Tuy nhiên:
+  - "Đăng xuất" **chưa nối với tác nhân nào**.
+  - Trong .uxf vẫn có `Đăng xuất --include--> Đăng nhập`, không hợp lý về ngữ nghĩa.
+  - Nên bỏ include này và nối "Đăng xuất" với tác nhân (hoặc ghi chú mọi tác nhân đều có thể đăng xuất).
+- **Lập báo cáo thống kê**: sơ đồ chỉ nối **Ban quản lý**; tiến trình 1.1.5 nói **Thu ngân** cũng chọn/xem báo cáo. Nếu muốn khớp tiến trình, thêm liên kết Thu ngân → UC này.
+- **Quản lý loại đối tượng thanh toán**: sơ đồ nối **Quản trị viên** (quản lý danh mục). Bước **"Xác định đối tượng thanh toán"** của Nhân viên tiếp nhận (1.1.1) không có UC riêng; có thể coi là nằm trong "Quản lý phiếu nhập viện" và ghi chú.
+- **Hóa đơn viện phí**: là đối tượng 1.2.3 nhưng không có UC riêng; cần đảm bảo "Tính viện phí"/"Quản lý phiếu xuất viện" bao phủ phát hành hóa đơn.
 
 ## 7.4. Đối tượng (1.2.3) trong sơ đồ
 
-Sơ đồ **Use Case tổng quát** thường **không liệt kê entity** như danh sách 1.2.3; 1.2.3 phù hợp hơn với **lược đồ dữ liệu / class/entity**. Vì vậy **không coi là thiếu UC** nếu 1.2.3 chưa vẽ trong `.uxf` này — nhưng nên đảm bảo các UC trên **bao phủ** các nghiệp vụ quanh các đối tượng đó (đã có nhiều UC tương ứng tên).
+Sơ đồ Use Case không cần vẽ entity. Bản rút gọn 1.2.3 hiện có 15 đối tượng, **không còn "Chỉ định điều trị"**; sơ đồ không cần bổ sung entity. Chỉ cần đảm bảo các UC bao phủ nghiệp vụ quanh các đối tượng (đặc biệt "Hóa đơn viện phí").
 
 ## 7.5. Kết luận ngắn gọn
 
-- **Khớp tương đối tốt:** tác nhân, phần lớn nhóm chức năng quản lý và các bước chính (nhập viện, tạm ứng, bảng kê, xuất viện, tính viện phí, báo cáo, quản trị/người dùng/vai trò/quyền/nhật ký).
-- **Cần chỉnh/bổ sung khi hoàn thiện UC tổng quát:**
-  1. Đồng nhất tên với **1.2.2**: thay/ bổ sung để có **“Quản lý Chỉ định điều trị”** (hoặc ghi chú mapping rõ ràng giữa “Quyết định…” và “Tiếp nhận…” với tên trong 1.2.2).
-  2. Bổ sung **“Phân quyền người dùng”** (UC) hoặc làm rõ nó nằm trong UC nào trên sơ đồ.
-  3. (Tuỳ chọn) Rà soát lại phân công actor cho **“Quản lý loại đối tượng thanh toán”** so với thao tác nghiệp vụ thực tế (cấu hình vs sử dụng).
+- **Đã khớp:** 5/5 tác nhân; 19/20 chức năng; bố cục có khung hệ thống "Hệ thống quản lý bệnh nhân"; các UC chính đều có tác nhân.
+- **Còn lại:**
+  1. Bổ sung **"Phân quyền người dùng"** (hoặc ghi chú mapping).
+  2. Sửa **"Đăng xuất"**: thêm tác nhân, bỏ include sang "Đăng nhập".
+  3. (Tùy chọn) Thêm **Thu ngân** vào "Lập báo cáo thống kê"; ghi chú "Xác định đối tượng thanh toán" và "Hóa đơn viện phí".
 
-Nếu bạn muốn, bước tiếp theo mình có thể **sửa trực tiếp `uc_tongquat.uxf`** theo các mục trên (đổi tên UC, thêm UC “Phân quyền người dùng”) rồi bạn mở lại bằng Umlet để căn chỉnh bố cục.
+Nếu bạn muốn, bước tiếp theo mình có thể sửa trực tiếp `uc_tongquat.uxf` theo các mục trên rồi export lại ảnh.

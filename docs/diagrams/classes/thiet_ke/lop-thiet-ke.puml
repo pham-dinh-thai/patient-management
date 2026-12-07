@@ -1,0 +1,377 @@
+@startuml lop-thiet-ke
+' ============================================================
+' Biểu đồ lớp THIẾT KẾ - Quản lý xuất nhập viện và viện phí
+' Nền tảng: C# / SQL Server (Client-Server)
+' Bổ sung so với biểu đồ phân tích:
+'   - Lớp TaiKhoan (Account) quản lý đăng nhập của Người dùng
+'   - Kiểu dữ liệu C# cho thuộc tính, đầy đủ phương thức
+'   - Các kiểu liệt kê (enum) dùng trong nghiệp vụ
+'   - Lớp liên kết Phân giường, Chi tiết bảng kê
+' ============================================================
+
+title Biểu đồ lớp thiết kế\nQuản lý xuất nhập viện và viện phí (C# / SQL Server)
+
+skinparam {
+  shadowing false
+  classAttributeIconSize 0
+  classFontSize 12
+  defaultFontSize 12
+  packageStyle rectangle
+  arrowColor #555555
+  classBackgroundColor #FFFDF5
+  classBorderColor #333333
+  enumBackgroundColor #EEF7EE
+  packageBackgroundColor #F7F9FC
+  packageBorderColor #8A94A6
+  noteBackgroundColor #FFF8DC
+  noteBorderColor #C9A227
+}
+
+hide empty members
+
+' ================= KIỂU LIỆT KÊ =================
+package "Kiểu liệt kê (enum)" {
+  enum "LoaiPhong" as LoaiPhong {
+    Thuong
+    DichVu
+  }
+
+  enum "TrangThaiGiuong" as TrangThaiGiuong {
+    Trong
+    DangSuDung
+    BaoTri
+  }
+
+  enum "HinhThucRaVien" as HinhThucRaVien {
+    RaVien
+    ChuyenVien
+    XinVe
+    TuVong
+  }
+
+  enum "TrangThaiDotDieuTri" as TrangThaiDotDieuTri {
+    DangDieuTri
+    DaRaVien
+    DaDong
+  }
+
+  enum "TrangThaiBangKe" as TrangThaiBangKe {
+    ChuaChot
+    DaChot
+  }
+
+  enum "TrangThaiHoaDon" as TrangThaiHoaDon {
+    ChuaThanhToan
+    DaThanhToan
+    DaHuy
+  }
+
+  enum "HanhDongQuyen" as HanhDongQuyen {
+    Xem
+    Them
+    Sua
+    Xoa
+    Duyet
+    In
+  }
+
+  enum "TrangThaiTaiKhoan" as TrangThaiTaiKhoan {
+    HoatDong
+    BiKhoa
+  }
+}
+
+' ================= TIẾP NHẬN VÀ NHẬP VIỆN =================
+package "Tiếp nhận và nhập viện" {
+  class "BenhNhan" as BenhNhan {
+    - MaBenhNhan : string
+    - HoTen : string
+    - NgaySinh : DateTime
+    - GioiTinh : string
+    - SoCCCD : string
+    - SoBHYT : string
+    - DiaChi : string
+    - NgheNghiep : string
+    - DanToc : string
+    - NguoiThanLienHe : string
+    - SoDienThoai : string
+    + ThemBenhNhan() : bool
+    + CapNhatBenhNhan() : bool
+    + TimBenhNhan(string) : BenhNhan
+    + KiemTraTrungHoSo() : bool
+  }
+
+  class "LoaiDoiTuongThanhToan" as LoaiDoiTuongThanhToan {
+    - MaLoai : string
+    - TenLoai : string
+    - TyLeHuong : decimal
+    - LaBHYT : bool
+    - MoTa : string
+    + LayTyLeHuong() : decimal
+    + KiemTraBHYT() : bool
+  }
+
+  class "PhieuNhapVien" as PhieuNhapVien {
+    - MaPhieuNhap : string
+    - MaBenhNhan : string
+    - MaDoiTuongThanhToan : string
+    - NgayNhap : DateTime
+    - LyDoVaoVien : string
+    - ChanDoanSoBo : string
+    - TinhTrangLucVao : string
+    - SoBenhAn : string
+    - TrangThai : string
+    + LapPhieuNhap() : bool
+    + CapNhatPhieuNhap() : bool
+    + XacDinhDoiTuongThanhToan(LoaiDoiTuongThanhToan) : void
+    + PhanGiuong(Giuong) : bool
+    + ChuyenGiuong(Giuong, Giuong) : bool
+    + XuatVien() : bool
+  }
+
+  class "DotDieuTri" as DotDieuTri {
+    - MaDotDieuTri : string
+    - MaBenhNhan : string
+    - MaPhieuNhap : string
+    - MaPhieuXuat : string
+    - MaBangKe : string
+    - NgayVao : DateTime
+    - NgayRa : DateTime?
+    - TrangThai : TrangThaiDotDieuTri
+    + MoDotDieuTri() : bool
+    + DongDotDieuTri() : bool
+    + LayThongTinDotDieuTri() : DotDieuTri
+  }
+
+  class "PhieuThuTamUng" as PhieuThuTamUng {
+    - MaPhieuThu : string
+    - NgayThu : DateTime
+    - SoTien : decimal
+    - HinhThucThanhToan : string
+    - NguoiThu : string
+    + LapPhieuThu() : bool
+    + HuyPhieuThu() : bool
+    + TinhTongTamUng() : decimal
+  }
+
+  class "PhieuXuatVien" as PhieuXuatVien {
+    - MaPhieuXuat : string
+    - NgayXuat : DateTime
+    - ChanDoanRaVien : string
+    - TinhTrangRa : string
+    - HinhThucRaVien : HinhThucRaVien
+    - GhiChu : string
+    + LapPhieuXuatVien() : bool
+    + KiemTraDieuKien() : bool
+  }
+}
+
+' ================= DANH MỤC =================
+package "Danh mục" {
+  class "Khoa" as Khoa {
+    - MaKhoa : string
+    - TenKhoa : string
+    - TruongKhoa : string
+    - SoDienThoai : string
+    + ThemKhoa() : bool
+    + CapNhatKhoa() : bool
+    + XoaKhoa() : bool
+  }
+
+  class "Phong" as Phong {
+    - MaPhong : string
+    - MaKhoa : string
+    - TenPhong : string
+    - LoaiPhong : LoaiPhong
+    - SoGiuong : int
+    + ThemPhong() : bool
+    + CapNhatPhong() : bool
+    + XoaPhong() : bool
+  }
+
+  class "Giuong" as Giuong {
+    - MaGiuong : string
+    - MaPhong : string
+    - TenGiuong : string
+    - LoaiGiuong : string
+    - GiaGiuong : decimal
+    - TrangThai : TrangThaiGiuong
+    + KiemTraTrong() : bool
+    + DanhDauDangDung() : void
+    + GiaiPhong() : void
+  }
+
+  class "DichVu" as DichVu {
+    - MaDichVu : string
+    - TenDichVu : string
+    - NhomDichVu : string
+    - DonViTinh : string
+    - DonGia : decimal
+    - TrongPhamViBHYT : bool
+    + CapNhatGia(decimal) : bool
+    + KiemTraBHYT() : bool
+  }
+}
+
+' ================= CHI PHÍ VÀ THANH TOÁN =================
+package "Chi phí và thanh toán" {
+  class "BangKeChiPhi" as BangKeChiPhi {
+    - MaBangKe : string
+    - NgayLap : DateTime
+    - TongChiPhi : decimal
+    - ChiPhiBHYT : decimal
+    - ChiPhiBenhNhan : decimal
+    - TrangThai : TrangThaiBangKe
+    + LapBangKe() : bool
+    + ThemChiTiet(ChiTietBangKe) : bool
+    + TinhTong() : void
+    + ChotBangKe() : bool
+  }
+
+  class "ChiTietBangKe" as ChiTietBangKe {
+    - MaChiTiet : string
+    - MaBangKe : string
+    - MaDichVu : string
+    - SoLuong : int
+    - DonGia : decimal
+    - ThanhTien : decimal
+    - TrongPhamViBHYT : bool
+    + TinhThanhTien() : decimal
+  }
+
+  class "HoaDonVienPhi" as HoaDonVienPhi {
+    - MaHoaDon : string
+    - MaDotDieuTri : string
+    - NgayLap : DateTime
+    - TongChiPhi : decimal
+    - TienBHYTTra : decimal
+    - TienBenhNhanTra : decimal
+    - TienTamUng : decimal
+    - TienConLai : decimal
+    - TrangThai : TrangThaiHoaDon
+    + TinhVienPhi() : void
+    + DoiTruTamUng() : void
+    + ThanhToan() : bool
+    + InHoaDon() : void
+  }
+
+  class "PhanGiuong" as PhanGiuong {
+    - MaPhanGiuong : string
+    - NgayBatDau : DateTime
+    - NgayKetThuc : DateTime?
+    + KetThuc() : void
+    + TinhSoNgay() : int
+  }
+}
+
+' ================= QUẢN TRỊ VÀ BẢO MẬT =================
+package "Quản trị và bảo mật" {
+  class "NguoiDung" as NguoiDung {
+    - MaNguoiDung : string
+    - HoTen : string
+    - MaNhanVien : string
+    - KhoaPhong : string
+    - ChucDanh : string
+    - DienThoai : string
+    - TrangThai : string
+    + ThemNguoiDung() : bool
+    + CapNhatNguoiDung() : bool
+    + KhoaNguoiDung() : void
+    + MoKhoaNguoiDung() : void
+  }
+
+  class "TaiKhoan" as TaiKhoan {
+    - MaTaiKhoan : string
+    - TenDangNhap : string
+    - MatKhauHash : string
+    - Salt : string
+    - NgayTao : DateTime
+    - LanDangNhapCuoi : DateTime?
+    - TrangThai : TrangThaiTaiKhoan
+    + DangNhap(string, string) : bool
+    + DangXuat() : void
+    + DoiMatKhau(string, string) : bool
+    + KhoaTaiKhoan() : void
+    + MoKhoaTaiKhoan() : void
+  }
+
+  class "VaiTro" as VaiTro {
+    - MaVaiTro : string
+    - TenVaiTro : string
+    - MoTa : string
+    + ThemVaiTro() : bool
+    + GanQuyen(Quyen) : bool
+    + BoQuyen(Quyen) : bool
+  }
+
+  class "Quyen" as Quyen {
+    - MaQuyen : string
+    - TenQuyen : string
+    - MaChucNang : string
+    - HanhDong : HanhDongQuyen
+    + KiemTraQuyen(NguoiDung) : bool
+  }
+
+  class "NhatKyHoatDong" as NhatKyHoatDong {
+    - MaNhatKy : long
+    - ThoiDiem : DateTime
+    - LoaiThaoTac : string
+    - DoiTuongTacDong : string
+    - GiaTriTruoc : string
+    - GiaTriSau : string
+    - DiaChiIP : string
+    + GhiNhatKy() : void
+    + TraCuuNhatKy(string, DateTime?, DateTime?) : List<NhatKyHoatDong>
+  }
+}
+
+' ================= QUAN HỆ =================
+BenhNhan "1" -- "0..*" DotDieuTri : có >
+DotDieuTri "1" -- "1" PhieuNhapVien : bắt đầu bằng >
+DotDieuTri "1" -- "0..1" PhieuXuatVien : kết thúc bằng >
+DotDieuTri "1" -- "0..*" PhieuThuTamUng : phát sinh >
+DotDieuTri "1" -- "0..1" BangKeChiPhi : tổng hợp >
+DotDieuTri "1" -- "0..1" HoaDonVienPhi : thanh toán qua >
+PhieuNhapVien "0..*" -- "1" LoaiDoiTuongThanhToan : được áp >
+
+BangKeChiPhi "1" *-- "1..*" ChiTietBangKe : gồm >
+ChiTietBangKe "0..*" -- "1" DichVu : tham chiếu >
+
+Khoa "1" -- "1..*" Phong : gồm >
+Phong "1" -- "1..*" Giuong : gồm >
+
+(DotDieuTri, Giuong) . PhanGiuong : lịch sử phân >
+
+NguoiDung "1" -- "1" TaiKhoan : sở hữu >
+NguoiDung "0..*" -- "0..*" VaiTro : được gán >
+VaiTro "0..*" -- "0..*" Quyen : bao gồm >
+NguoiDung "1" -- "0..*" NhatKyHoatDong : tạo >
+
+note bottom of PhanGiuong
+  Quan hệ nhiều-nhiều (0..* — 0..*):
+  một đợt điều trị được phân nhiều giường,
+  một giường phục vụ nhiều đợt điều trị.
+  Chuyển giường: đóng bản ghi cũ (NgayKetThuc),
+  tạo bản ghi mới.
+end note
+
+note bottom of DotDieuTri
+  Đợt điều trị là trung tâm của một lần nằm viện:
+  gắn phiếu nhập viện, phiếu xuất viện, bảng kê
+  chi phí và hóa đơn viện phí. Đóng đợt khi
+  hoàn tất xuất viện (NgayRa + TrangThai).
+end note
+
+note bottom of TaiKhoan
+  Lớp bổ sung ở bước thiết kế (Account).
+  Mật khẩu chỉ lưu dạng băm (MatKhauHash + Salt),
+  không lưu mật khẩu thô.
+end note
+
+note bottom of HoaDonVienPhi
+  TienBHYTTra = ChiPhiBHYT × TyLeHuong
+  TienBenhNhanTra = TongChiPhi − TienBHYTTra
+  TienConLai = TienBenhNhanTra − TienTamUng
+end note
+
+@enduml

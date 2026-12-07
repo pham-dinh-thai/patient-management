@@ -1,0 +1,32 @@
+@startuml xoa_loai_doi_tuong_thanh_toan
+
+actor "Quản trị viên" as actor
+boundary "View Xoá loại đối tượng thanh toán" as view
+control "Control LoaiDoiTuongThanhToan" as control
+entity "LoaiDoiTuongThanhToan" as entity
+database "CSDL" as db
+
+actor -> view : Chọn loại đối tượng thanh toán cần xoá
+view -> control : Yêu cầu kiểm tra điều kiện xoá
+control -> entity : Kiểm tra loại đối tượng đã áp dụng cho phiếu nhập viện chưa
+entity -> db : Truy vấn PhieuNhapVien
+db -> entity : Kết quả ràng buộc
+entity -> control : Trạng thái ràng buộc
+
+alt Có thể xoá hoặc ngừng áp dụng
+    control -> view : Yêu cầu xác nhận xoá
+    view -> actor : Hiển thị hộp thoại xác nhận xoá
+    actor -> view : Xác nhận xoá
+    view -> control : Gửi xác nhận xoá
+    control -> entity : Xoá loại đối tượng khỏi CSDL
+    entity -> db : Xoá LoaiDoiTuongThanhToan
+    db -> entity : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo xoá loại đối tượng thành công
+else Đã phát sinh hồ sơ liên quan hoặc nhấn Huỷ
+    control -> view : Trả về thông báo
+    view -> actor : Thông báo không thể xoá hoặc giữ nguyên dữ liệu
+end
+
+@enduml

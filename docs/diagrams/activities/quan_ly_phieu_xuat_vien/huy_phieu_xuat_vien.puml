@@ -1,0 +1,33 @@
+@startuml huy_phieu_xuat_vien
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Bác sĩ|
+start
+:Chọn chức năng "Quản lý phiếu xuất viện";
+|Hệ thống|
+:Hiển thị danh sách phiếu xuất viện;
+|Bác sĩ|
+:Tìm và chọn phiếu cần huỷ;
+|Hệ thống|
+:Hiển thị chi tiết phiếu
+và nút "Huỷ phiếu";
+|Bác sĩ|
+:Chọn "Huỷ phiếu", nhập lý do
+và xác nhận huỷ;
+|Hệ thống|
+:Kiểm tra lý do, trạng thái phiếu
+và ràng buộc bảng kê, hoá đơn;
+if (Chưa chốt bảng kê/hoá đơn & có lý do?) then (Có)
+  :Cập nhật trạng thái phiếu
+thành "Đã huỷ";
+  :Mở lại trạng thái đang điều trị
+và ghi nhật ký hoạt động;
+  :Thông báo huỷ phiếu thành công;
+  stop
+else (Không)
+  :Thông báo không thể huỷ phiếu
+(đã thanh toán/chốt bảng kê hoặc thiếu lý do);
+  stop
+endif
+@enduml

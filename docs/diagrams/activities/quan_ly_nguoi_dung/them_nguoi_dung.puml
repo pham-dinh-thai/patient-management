@@ -1,0 +1,33 @@
+@startuml them_nguoi_dung
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Quản trị viên|
+start
+:Chọn chức năng "Quản lý người dùng";
+|Hệ thống|
+:Hiển thị danh sách người dùng
+và nút "Thêm người dùng";
+|Quản trị viên|
+:Chọn "Thêm người dùng";
+|Hệ thống|
+:Hiển thị biểu mẫu thông tin người dùng;
+|Quản trị viên|
+:Nhập họ tên, tên đăng nhập,
+mật khẩu, vai trò và nhấn "Lưu";
+|Hệ thống|
+:Kiểm tra trường bắt buộc, độ mạnh mật khẩu
+và tính duy nhất của tên đăng nhập;
+if (Dữ liệu hợp lệ & tên đăng nhập duy nhất?) then (Có)
+  :Băm mật khẩu và tạo tài khoản;
+  :Lưu tài khoản vào CSDL
+và gán vai trò;
+  :Thông báo thêm thành công
+và cập nhật danh sách;
+  stop
+else (Không)
+  :Thông báo lỗi (thiếu trường,
+trùng tên đăng nhập hoặc mật khẩu yếu);
+  stop
+endif
+@enduml

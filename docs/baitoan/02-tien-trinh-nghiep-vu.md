@@ -31,28 +31,25 @@
 - Ghi các mục đầu bệnh án: lý do vào viện, ngày giờ vào viện, chẩn đoán lúc vào, tiền sử.
 - In hoặc tạo giấy tờ: bìa bệnh án, giấy cam đoan/đồng ý điều trị, phiếu chăm sóc, thẻ bệnh nhân/vòng tay.
 
-### 2.1.6. Phân giường và bàn giao khoa
+### 2.1.6. Phân giường
 
-- Chọn **khoa**, **phòng**, **giường** (kiểm tra giường trống, loại giường, phòng thường hay dịch vụ).
-- Bàn giao bệnh nhân và hồ sơ cho khoa; điều dưỡng khoa nhận bệnh nhân và bắt đầu theo dõi.
+- Nhân viên tiếp nhận chọn **khoa**, **phòng**, **giường** cho bệnh nhân (kiểm tra giường trống, loại giường, phòng thường hay dịch vụ).
 
 ---
 
 ## 2.2. Quản lý quá trình nằm viện và bảng kê chi phí
 
-### 2.2.1. Ghi nhận chỉ định điều trị
+### 2.2.1. Tính tiền giường
 
-- Bác sĩ khám hằng ngày, ghi diễn biến bệnh và chỉ định: thuốc, xét nghiệm, chẩn đoán hình ảnh, thủ thuật, phẫu thuật.
-- Mỗi chỉ định gắn với **mã đợt điều trị**, **ngày giờ** và **người chỉ định**.
+- Hệ thống tự tính theo **loại giường** và **số ngày nằm**.
 
-### 2.2.2. Thực hiện và ghi nhận dịch vụ
+### 2.2.2. Chuyển khoa, chuyển giường
 
-- Điều dưỡng thực hiện chỉ định và xác nhận.
-- Hệ thống ghi: dịch vụ, số lượng, đơn giá, và đánh dấu khoản đó **thuộc hay không thuộc** danh mục BHYT.
-- **Tính tiền giường**: hệ thống tự tính theo loại giường và số ngày nằm.
-- **Chuyển khoa, chuyển giường**: khi bệnh nhân chuyển, giải phóng giường cũ, gán giường mới và lưu lịch sử.
-- **Tạm ứng bổ sung**: khi chi phí vượt số đã tạm ứng, thu ngân thu thêm và phát hành phiếu thu.
-- **Lập bảng kê chi phí**: tổng hợp theo ngày và theo đợt, phân nhóm (thuốc, xét nghiệm, giường, thủ thuật…), tách phần **trong** và **ngoài** phạm vi BHYT.
+- Khi bệnh nhân chuyển, hệ thống giải phóng giường cũ, gán giường mới và lưu lịch sử.
+
+### 2.2.3. Lập bảng kê chi phí
+
+- Hệ thống tổng hợp theo ngày và theo đợt, phân nhóm (thuốc, xét nghiệm, giường, thủ thuật…), tách phần **trong** và **ngoài** phạm vi BHYT.
 
 ---
 
@@ -86,9 +83,9 @@ Công thức (theo tài liệu):
 
 ---
 
-## 2.4. Quản trị hệ thống và phân quyền người dùng (theo tiến trình)
+## 2.4. Quản trị người dùng, phân quyền người dùng và nhật ký hoạt động (theo tiến trình)
 
-Xem chi tiết tại: [05 — Quản trị, phân quyền và nhật ký hoạt động](05-quan-tri-phan-quyen-nhat-ky.md).
+Xem chi tiết tại: [05 — Quản trị người dùng, phân quyền và nhật ký hoạt động](05-quan-tri-phan-quyen-nhat-ky.md).
 
 ---
 

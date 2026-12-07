@@ -1,0 +1,30 @@
+@startuml them_giuong
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Quản trị viên|
+start
+:Chọn chức năng "Quản lý giường";
+|Hệ thống|
+:Hiển thị danh sách giường
+và nút "Thêm giường";
+|Quản trị viên|
+:Chọn "Thêm giường";
+|Hệ thống|
+:Hiển thị biểu mẫu thông tin giường;
+|Quản trị viên|
+:Nhập mã giường, chọn phòng,
+loại giường, trạng thái và nhấn "Lưu";
+|Hệ thống|
+:Kiểm tra trường bắt buộc,
+trùng mã giường và sức chứa phòng;
+if (Hợp lệ & phòng còn sức chứa?) then (Có)
+  :Tạo và lưu giường mới vào CSDL;
+  :Thông báo thêm thành công;
+  stop
+else (Không)
+  :Thông báo lỗi (thiếu trường,
+trùng mã hoặc phòng đủ sức chứa);
+  stop
+endif
+@enduml

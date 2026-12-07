@@ -1,0 +1,40 @@
+@startuml dang_nhap
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Người dùng|
+start
+:Truy cập vào hệ thống;
+|Hệ thống|
+:Hiển thị giao diện đăng nhập;
+|Người dùng|
+:Nhập tên đăng nhập và mật khẩu;
+:Nhấn nút "Đăng nhập";
+|Hệ thống|
+:Kiểm tra tính hợp lệ của thông tin;
+if (Thông tin đầy đủ?) then (Có)
+  :Đối chiếu tài khoản với CSDL;
+  if (Đúng tài khoản & mật khẩu?) then (Đúng)
+    if (Tài khoản đang hoạt động?) then (Có)
+      :Xác định vai trò và quyền hạn;
+      :Tạo phiên đăng nhập &
+ghi nhận lịch sử đăng nhập;
+      :Thông báo thành công và chuyển đến
+giao diện chính theo vai trò;
+      stop
+    else (Bị khoá)
+      :Từ chối đăng nhập và yêu cầu
+liên hệ quản trị viên;
+      stop
+    endif
+  else (Sai)
+    :Thông báo "Tên đăng nhập hoặc
+mật khẩu không chính xác";
+    stop
+  endif
+else (Không)
+  :Thông báo yêu cầu nhập
+đầy đủ thông tin;
+  stop
+endif
+@enduml

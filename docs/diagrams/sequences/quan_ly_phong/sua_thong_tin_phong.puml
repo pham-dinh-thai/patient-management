@@ -1,0 +1,33 @@
+@startuml sua_thong_tin_phong
+
+actor "Quản trị viên" as actor
+boundary "View Sửa thông tin phòng" as view
+control "Control Phong" as control
+entity "Phong" as entity
+database "CSDL" as db
+
+actor -> view : Chọn phòng cần sửa
+view -> control : Yêu cầu thông tin phòng
+control -> entity : Lấy thông tin phòng
+entity -> db : Truy vấn Phong
+db -> entity : Dữ liệu phòng
+entity -> control : Thông tin phòng
+control -> view : Hiển thị biểu mẫu sửa thông tin phòng
+view -> actor : Hiển thị thông tin hiện tại
+actor -> view : Chỉnh sửa thông tin phòng và nhấn Lưu
+view -> control : Gửi dữ liệu cập nhật
+control -> control : Kiểm tra hợp lệ và trùng lặp tên/mã phòng
+
+alt Dữ liệu hợp lệ
+    control -> entity : Cập nhật thông tin phòng
+    entity -> db : Cập nhật Phong trong CSDL
+    db -> entity : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo cập nhật phòng thành công
+else Thiếu thông tin hoặc trùng dữ liệu
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo lỗi không thể cập nhật
+end
+
+@enduml

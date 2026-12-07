@@ -1,0 +1,33 @@
+@startuml xoa_nguoi_dung
+
+actor "Quản trị viên" as actor
+boundary "View Xoá người dùng" as view
+control "Control NguoiDung" as control
+entity "NguoiDung" as nguoidung
+entity "TaiKhoan" as taikhoan
+database "CSDL" as db
+
+actor -> view : Tìm và chọn người dùng cần xoá
+view -> control : Yêu cầu kiểm tra điều kiện xoá
+control -> taikhoan : Kiểm tra không phải tài khoản đang đăng nhập và ràng buộc dữ liệu
+taikhoan -> db : Truy vấn dữ liệu phát sinh nghiệp vụ
+db -> taikhoan : Kết quả kiểm tra
+taikhoan -> control : Trạng thái đủ điều kiện / có ràng buộc
+
+alt Đủ điều kiện xoá hoặc vô hiệu hoá
+    control -> view : Yêu cầu xác nhận xoá
+    view -> actor : Hiển thị hộp thoại xác nhận
+    actor -> view : Xác nhận xoá
+    view -> control : Gửi xác nhận xoá
+    control -> nguoidung : Xoá hoặc vô hiệu hoá tài khoản
+    nguoidung -> db : Cập nhật / xoá NguoiDung và TaiKhoan
+    db -> nguoidung : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo xoá người dùng thành công
+else Tài khoản đang đăng nhập hoặc có ràng buộc không hợp lệ
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo không thể xoá người dùng
+end
+
+@enduml

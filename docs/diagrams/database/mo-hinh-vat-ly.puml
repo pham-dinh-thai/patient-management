@@ -1,0 +1,280 @@
+@startuml mo-hinh-vat-ly
+' ============================================================
+' MÔ HÌNH DỮ LIỆU VẬT LÝ - Quản lý xuất nhập viện và viện phí
+' Hệ quản trị: SQL Server
+' Quy ước:
+'   - Tên bảng/cột: PascalCase, không dấu
+'   - <<PK>> khoá chính, <<FK>> khoá ngoại, <<UQ>> unique
+'   - * : bắt buộc (NOT NULL)
+' ============================================================
+
+title Mô hình dữ liệu vật lý\nQuản lý xuất nhập viện và viện phí (SQL Server)
+
+skinparam {
+  shadowing false
+  arrowColor #555555
+  classBackgroundColor #FFFDF5
+  classBorderColor #333333
+  classFontSize 11
+  defaultFontSize 12
+  linetype ortho
+}
+
+hide circle
+hide empty members
+
+' ================= DANH MỤC =================
+entity "Khoa" as Khoa {
+  * MaKhoa : NVARCHAR(20) <<PK>>
+  --
+  * TenKhoa : NVARCHAR(100)
+  TruongKhoa : NVARCHAR(20)
+  SoDienThoai : NVARCHAR(20)
+}
+
+entity "Phong" as Phong {
+  * MaPhong : NVARCHAR(20) <<PK>>
+  * MaKhoa : NVARCHAR(20) <<FK>>
+  --
+  * TenPhong : NVARCHAR(100)
+  LoaiPhong : NVARCHAR(20)
+  SoGiuong : INT
+}
+
+entity "Giuong" as Giuong {
+  * MaGiuong : NVARCHAR(20) <<PK>>
+  * MaPhong : NVARCHAR(20) <<FK>>
+  --
+  * TenGiuong : NVARCHAR(20)
+  LoaiGiuong : NVARCHAR(50)
+  GiaGiuong : DECIMAL(18,2)
+  TrangThai : NVARCHAR(20)
+}
+
+entity "DichVu" as DichVu {
+  * MaDichVu : NVARCHAR(20) <<PK>>
+  --
+  * TenDichVu : NVARCHAR(100)
+  NhomDichVu : NVARCHAR(50)
+  DonViTinh : NVARCHAR(20)
+  DonGia : DECIMAL(18,2)
+  TrongPhamViBHYT : BIT
+}
+
+' ================= TIẾP NHẬN VÀ ĐIỀU TRỊ =================
+entity "BenhNhan" as BenhNhan {
+  * MaBenhNhan : NVARCHAR(20) <<PK>>
+  --
+  * HoTen : NVARCHAR(100)
+  NgaySinh : DATE
+  GioiTinh : NVARCHAR(10)
+  SoCCCD : NVARCHAR(20) <<UQ>>
+  SoBHYT : NVARCHAR(20)
+  DiaChi : NVARCHAR(200)
+  NgheNghiep : NVARCHAR(100)
+  DanToc : NVARCHAR(50)
+  NguoiThanLienHe : NVARCHAR(100)
+  SoDienThoai : NVARCHAR(20)
+}
+
+entity "LoaiDoiTuongThanhToan" as LoaiDoiTuongThanhToan {
+  * MaLoai : NVARCHAR(20) <<PK>>
+  --
+  * TenLoai : NVARCHAR(100)
+  TyLeHuong : DECIMAL(5,2)
+  LaBHYT : BIT
+  MoTa : NVARCHAR(200)
+}
+
+entity "DotDieuTri" as DotDieuTri {
+  * MaDotDieuTri : NVARCHAR(20) <<PK>>
+  * MaBenhNhan : NVARCHAR(20) <<FK>>
+  MaPhieuNhap : NVARCHAR(20) <<FK>> <<UQ>>
+  MaPhieuXuat : NVARCHAR(20) <<FK>> <<UQ>>
+  MaBangKe : NVARCHAR(20) <<FK>> <<UQ>>
+  --
+  * NgayVao : DATETIME2
+  NgayRa : DATETIME2
+  TrangThai : NVARCHAR(20)
+}
+
+entity "PhieuNhapVien" as PhieuNhapVien {
+  * MaPhieuNhap : NVARCHAR(20) <<PK>>
+  * MaBenhNhan : NVARCHAR(20) <<FK>>
+  * MaDoiTuongThanhToan : NVARCHAR(20) <<FK>>
+  --
+  * NgayNhap : DATETIME2
+  LyDoVaoVien : NVARCHAR(200)
+  ChanDoanSoBo : NVARCHAR(200)
+  TinhTrangLucVao : NVARCHAR(200)
+  SoBenhAn : NVARCHAR(20)
+  TrangThai : NVARCHAR(20)
+}
+
+entity "PhieuXuatVien" as PhieuXuatVien {
+  * MaPhieuXuat : NVARCHAR(20) <<PK>>
+  --
+  * NgayXuat : DATETIME2
+  ChanDoanRaVien : NVARCHAR(200)
+  TinhTrangRa : NVARCHAR(200)
+  HinhThucRaVien : NVARCHAR(20)
+  GhiChu : NVARCHAR(200)
+}
+
+entity "PhieuThuTamUng" as PhieuThuTamUng {
+  * MaPhieuThu : NVARCHAR(20) <<PK>>
+  * MaDotDieuTri : NVARCHAR(20) <<FK>>
+  --
+  * NgayThu : DATETIME2
+  * SoTien : DECIMAL(18,2)
+  HinhThucThanhToan : NVARCHAR(20)
+  NguoiThu : NVARCHAR(20)
+}
+
+entity "PhanGiuong" as PhanGiuong {
+  * MaPhanGiuong : NVARCHAR(20) <<PK>>
+  * MaDotDieuTri : NVARCHAR(20) <<FK>>
+  * MaGiuong : NVARCHAR(20) <<FK>>
+  --
+  * NgayBatDau : DATETIME2
+  NgayKetThuc : DATETIME2
+}
+
+' ================= CHI PHÍ VÀ THANH TOÁN =================
+entity "BangKeChiPhi" as BangKeChiPhi {
+  * MaBangKe : NVARCHAR(20) <<PK>>
+  --
+  * NgayLap : DATETIME2
+  TongChiPhi : DECIMAL(18,2)
+  ChiPhiBHYT : DECIMAL(18,2)
+  ChiPhiBenhNhan : DECIMAL(18,2)
+  TrangThai : NVARCHAR(20)
+}
+
+entity "ChiTietBangKe" as ChiTietBangKe {
+  * MaChiTiet : NVARCHAR(20) <<PK>>
+  * MaBangKe : NVARCHAR(20) <<FK>>
+  * MaDichVu : NVARCHAR(20) <<FK>>
+  --
+  * SoLuong : INT
+  * DonGia : DECIMAL(18,2)
+  ThanhTien : DECIMAL(18,2)
+  TrongPhamViBHYT : BIT
+}
+
+entity "HoaDonVienPhi" as HoaDonVienPhi {
+  * MaHoaDon : NVARCHAR(20) <<PK>>
+  * MaDotDieuTri : NVARCHAR(20) <<FK>>
+  --
+  * NgayLap : DATETIME2
+  TongChiPhi : DECIMAL(18,2)
+  TienBHYTTra : DECIMAL(18,2)
+  TienBenhNhanTra : DECIMAL(18,2)
+  TienTamUng : DECIMAL(18,2)
+  TienConLai : DECIMAL(18,2)
+  TrangThai : NVARCHAR(20)
+}
+
+' ================= QUẢN TRỊ VÀ BẢO MẬT =================
+entity "NguoiDung" as NguoiDung {
+  * MaNguoiDung : NVARCHAR(20) <<PK>>
+  --
+  * HoTen : NVARCHAR(100)
+  MaNhanVien : NVARCHAR(20)
+  KhoaPhong : NVARCHAR(100)
+  ChucDanh : NVARCHAR(50)
+  DienThoai : NVARCHAR(20)
+  TrangThai : NVARCHAR(20)
+}
+
+entity "TaiKhoan" as TaiKhoan {
+  * MaTaiKhoan : NVARCHAR(20) <<PK>>
+  * MaNguoiDung : NVARCHAR(20) <<FK>> <<UQ>>
+  --
+  * TenDangNhap : NVARCHAR(50) <<UQ>>
+  * MatKhauHash : NVARCHAR(256)
+  Salt : NVARCHAR(64)
+  NgayTao : DATETIME2
+  LanDangNhapCuoi : DATETIME2
+  TrangThai : NVARCHAR(20)
+}
+
+entity "VaiTro" as VaiTro {
+  * MaVaiTro : NVARCHAR(20) <<PK>>
+  --
+  * TenVaiTro : NVARCHAR(50)
+  MoTa : NVARCHAR(200)
+}
+
+entity "Quyen" as Quyen {
+  * MaQuyen : NVARCHAR(20) <<PK>>
+  --
+  * TenQuyen : NVARCHAR(100)
+  MaChucNang : NVARCHAR(50)
+  HanhDong : NVARCHAR(20)
+}
+
+entity "NguoiDungVaiTro" as NguoiDungVaiTro {
+  * MaNguoiDung : NVARCHAR(20) <<PK>> <<FK>>
+  * MaVaiTro : NVARCHAR(20) <<PK>> <<FK>>
+}
+
+entity "VaiTroQuyen" as VaiTroQuyen {
+  * MaVaiTro : NVARCHAR(20) <<PK>> <<FK>>
+  * MaQuyen : NVARCHAR(20) <<PK>> <<FK>>
+}
+
+entity "NhatKyHoatDong" as NhatKyHoatDong {
+  * MaNhatKy : BIGINT <<PK>>
+  * MaNguoiDung : NVARCHAR(20) <<FK>>
+  --
+  * ThoiDiem : DATETIME2
+  LoaiThaoTac : NVARCHAR(50)
+  DoiTuongTacDong : NVARCHAR(100)
+  GiaTriTruoc : NVARCHAR(MAX)
+  GiaTriSau : NVARCHAR(MAX)
+  DiaChiIP : NVARCHAR(45)
+}
+
+' ================= QUAN HỆ =================
+Khoa ||--|{ Phong : chứa >
+Phong ||--|{ Giuong : chứa >
+
+BenhNhan ||--o{ DotDieuTri : có >
+DotDieuTri ||--|| PhieuNhapVien : bắt đầu bằng >
+DotDieuTri ||--o| PhieuXuatVien : kết thúc bằng >
+DotDieuTri ||--o{ PhieuThuTamUng : phát sinh >
+DotDieuTri ||--o| BangKeChiPhi : tổng hợp >
+DotDieuTri ||--o| HoaDonVienPhi : thanh toán qua >
+DotDieuTri ||--o{ PhanGiuong : phân >
+Giuong ||--o{ PhanGiuong : được phân >
+
+PhieuNhapVien }o--|| LoaiDoiTuongThanhToan : áp dụng >
+BangKeChiPhi ||--|{ ChiTietBangKe : gồm >
+ChiTietBangKe }o--|| DichVu : tham chiếu >
+
+NguoiDung ||--|| TaiKhoan : sở hữu >
+NguoiDung ||--o{ NguoiDungVaiTro : được gán >
+VaiTro ||--o{ NguoiDungVaiTro : gán cho >
+VaiTro ||--o{ VaiTroQuyen : bao gồm >
+Quyen ||--o{ VaiTroQuyen : thuộc >
+NguoiDung ||--o{ NhatKyHoatDong : tạo >
+
+note bottom of DotDieuTri
+  Một đợt điều trị gắn với đúng một phiếu nhập viện,
+  tối đa một phiếu xuất viện, một bảng kê và một hóa đơn.
+  NgayRa + TrangThai dùng để đóng đợt khi hoàn tất xuất viện.
+end note
+
+note bottom of ChiTietBangKe
+  Mỗi dòng là một dịch vụ trong bảng kê.
+  ThanhTien = SoLuong × DonGia.
+  TrongPhamViBHYT quyết định phần BHYT chi trả.
+end note
+
+note bottom of TaiKhoan
+  Không lưu mật khẩu thô.
+  MatKhauHash + Salt dùng để kiểm tra đăng nhập.
+end note
+
+@enduml

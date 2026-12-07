@@ -1,0 +1,28 @@
+@startuml sua_thong_tin_dich_vu
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Quản trị viên|
+start
+:Chọn dịch vụ cần sửa và
+chức năng "Sửa thông tin dịch vụ";
+|Hệ thống|
+:Hiển thị giao diện Sửa cùng
+thông tin hiện tại của dịch vụ;
+|Quản trị viên|
+:Chỉnh sửa thông tin dịch vụ
+và nhấn "OK";
+|Hệ thống|
+:Kiểm tra tính đầy đủ và hợp lệ
+của thông tin đã chỉnh sửa;
+if (Thông tin hợp lệ?) then (Có)
+  :Cập nhật thông tin dịch vụ
+vào CSDL;
+  :Thông báo cập nhật thành công;
+  stop
+else (Không)
+  :Thông báo lỗi thiếu trường bắt buộc,
+yêu cầu nhập lại;
+  stop
+endif
+@enduml

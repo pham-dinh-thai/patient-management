@@ -1,0 +1,44 @@
+@startuml theo_doi_nhat_ky_hoat_dong
+
+actor "Quản trị viên" as actor
+boundary "View Nhật ký hoạt động" as view
+control "Control NhatKyHoatDong" as control
+entity "NhatKyHoatDong" as entity
+database "CSDL" as db
+
+actor -> view : Chọn chức năng Nhật ký hoạt động
+view -> control : Yêu cầu danh sách nhật ký
+control -> control : Kiểm tra quyền xem nhật ký
+control -> entity : Lấy danh sách nhật ký mới nhất (phân trang)
+entity -> db : Truy vấn NhatKyHoatDong
+db -> entity : Danh sách nhật ký
+entity -> control : Danh sách nhật ký
+control -> view : Hiển thị danh sách nhật ký
+view -> actor : Hiển thị bảng nhật ký (chỉ xem)
+actor -> view : Nhập điều kiện lọc (thời gian, tài khoản, vai trò, loại thao tác, mã BN)
+view -> control : Gửi điều kiện tìm kiếm, lọc
+control -> control : Kiểm tra tính hợp lệ của khoảng thời gian
+
+alt Điều kiện lọc hợp lệ
+    control -> entity : Tra cứu nhật ký theo điều kiện
+    entity -> db : Truy vấn NhatKyHoatDong theo bộ lọc
+    db -> entity : Danh sách bản ghi phù hợp
+    entity -> control : Kết quả tìm kiếm
+    control -> view : Hiển thị danh sách phù hợp
+    view -> actor : Hiển thị kết quả lọc
+    actor -> view : Chọn một bản ghi để xem chi tiết
+    view -> control : Yêu cầu chi tiết bản ghi
+    control -> entity : Lấy giá trị trước/sau, IP, chi tiết thao tác
+    entity -> db : Truy vấn chi tiết bản ghi
+    db -> entity : Thông tin chi tiết
+    entity -> control : Chi tiết bản ghi
+    control -> entity : Ghi nhận thao tác xem nhật ký
+    entity -> db : Lưu NhatKyHoatDong
+    control -> view : Trả về chi tiết bản ghi
+    view -> actor : Hiển thị chi tiết nhật ký
+else Khoảng thời gian không hợp lệ
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo lỗi và yêu cầu nhập lại
+end
+
+@enduml

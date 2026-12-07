@@ -1,0 +1,35 @@
+@startuml xem_phieu_xuat_vien
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Bác sĩ|
+start
+:Chọn chức năng "Quản lý phiếu xuất viện";
+|Hệ thống|
+:Hiển thị danh sách phiếu
+và thanh tìm kiếm;
+|Bác sĩ|
+:Nhập điều kiện lọc (mã phiếu,
+mã BN, họ tên, ngày xuất viện);
+|Hệ thống|
+if (Khoảng thời gian lọc hợp lệ?) then (Có)
+  :Truy vấn danh sách phiếu phù hợp;
+  if (Có phiếu phù hợp?) then (Có)
+    :Hiển thị danh sách phiếu;
+    |Bác sĩ|
+    :Chọn phiếu và nhấn "Xem chi tiết";
+    |Hệ thống|
+    :Hiển thị chi tiết phiếu xuất viện
+(cho phép in / xuất file);
+    stop
+  else (Không)
+    :Thông báo không tìm thấy phiếu
+và hiển thị danh sách trống;
+    stop
+  endif
+else (Không)
+  :Thông báo khoảng thời gian
+không hợp lệ;
+  stop
+endif
+@enduml

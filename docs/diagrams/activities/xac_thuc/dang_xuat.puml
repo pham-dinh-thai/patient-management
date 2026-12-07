@@ -1,0 +1,35 @@
+@startuml dang_xuat
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Người dùng|
+start
+:Chọn chức năng "Đăng xuất";
+|Hệ thống|
+if (Phiên đăng nhập còn hợp lệ?) then (Có)
+  :Kiểm tra dữ liệu chưa lưu;
+  if (Còn dữ liệu chưa lưu?) then (Có)
+    :Thông báo có dữ liệu chưa lưu,
+hỏi lưu hay tiếp tục đăng xuất;
+    |Người dùng|
+    if (Chọn tiếp tục đăng xuất?) then (Có)
+    else (Huỷ / Lưu lại)
+      stop
+    endif
+  else (Không)
+  endif
+  |Hệ thống|
+  :Hiển thị hộp thoại xác nhận đăng xuất;
+  |Người dùng|
+  :Chọn "Xác nhận";
+  |Hệ thống|
+  :Kết thúc và vô hiệu hoá phiên hiện tại;
+  :Xoá thông tin phiên trên thiết bị;
+  :Chuyển về giao diện đăng nhập;
+  stop
+else (Hết hạn)
+  :Chuyển về giao diện đăng nhập
+và yêu cầu đăng nhập lại;
+  stop
+endif
+@enduml

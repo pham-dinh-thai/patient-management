@@ -1,0 +1,39 @@
+@startuml lap_bao_cao_thong_ke
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Ban quản lý|
+start
+:Chọn chức năng "Lập báo cáo thống kê";
+|Hệ thống|
+:Hiển thị giao diện chọn loại
+báo cáo và kỳ báo cáo;
+|Ban quản lý|
+:Chọn loại báo cáo (nhập/xuất viện,
+thu viện phí...) và kỳ (ngày/tháng/năm);
+|Hệ thống|
+:Kiểm tra quyền, loại báo cáo
+và khoảng thời gian đã chọn;
+if (Kỳ hợp lệ & có quyền xem?) then (Có)
+  :Tổng hợp dữ liệu từ phiếu nhập/xuất,
+bảng kê và thanh toán;
+  if (Có dữ liệu trong kỳ?) then (Có)
+    :Hiển thị báo cáo dạng bảng,
+biểu đồ và chỉ tiêu tổng hợp;
+    |Ban quản lý|
+    :Xem, in hoặc chọn xuất PDF/Excel;
+    |Hệ thống|
+    :Kết xuất báo cáo theo định dạng
+và ghi nhật ký hoạt động;
+    stop
+  else (Không)
+    :Thông báo không có dữ liệu
+và hiển thị báo cáo trống;
+    stop
+  endif
+else (Không)
+  :Thông báo kỳ không hợp lệ
+hoặc không có quyền truy cập;
+  stop
+endif
+@enduml

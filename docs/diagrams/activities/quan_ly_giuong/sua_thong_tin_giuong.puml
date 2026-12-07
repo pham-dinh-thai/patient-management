@@ -1,0 +1,30 @@
+@startuml sua_thong_tin_giuong
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Quản trị viên|
+start
+:Chọn chức năng "Quản lý giường";
+|Hệ thống|
+:Hiển thị danh sách giường;
+|Quản trị viên|
+:Tìm và chọn giường cần sửa;
+|Hệ thống|
+:Hiển thị thông tin giường và nút "Sửa";
+|Quản trị viên|
+:Chọn "Sửa", chỉnh sửa thông tin
+và nhấn "Lưu";
+|Hệ thống|
+:Kiểm tra dữ liệu, trùng mã
+và ràng buộc sức chứa/trạng thái;
+if (Hợp lệ & không đổi trạng thái giường đang nằm?) then (Có)
+  :Cập nhật giường trong CSDL;
+  :Ghi nhật ký hoạt động;
+  :Thông báo cập nhật thành công;
+  stop
+else (Không)
+  :Thông báo lỗi (thiếu trường,
+trùng mã hoặc đang có bệnh nhân);
+  stop
+endif
+@enduml

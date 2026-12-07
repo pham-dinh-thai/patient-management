@@ -1,0 +1,33 @@
+@startuml sua_thong_tin_benh_nhan
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Nhân viên tiếp nhận|
+start
+:Chọn chức năng "Quản lý bệnh nhân";
+|Hệ thống|
+:Hiển thị danh sách bệnh nhân;
+|Nhân viên tiếp nhận|
+:Tìm và chọn bệnh nhân cần sửa;
+|Hệ thống|
+:Truy vấn CSDL, hiển thị thông tin
+hiện tại và nút "Sửa";
+|Nhân viên tiếp nhận|
+:Chọn "Sửa" và chỉnh sửa thông tin;
+:Nhấn "Lưu";
+|Hệ thống|
+:Kiểm tra trường bắt buộc, định dạng
+và tính duy nhất CCCD/BHYT;
+if (Dữ liệu hợp lệ và không trùng?) then (Có)
+  :Cập nhật thông tin bệnh nhân
+trong CSDL;
+  :Ghi nhật ký hoạt động;
+  :Thông báo cập nhật thành công
+và hiển thị dữ liệu mới;
+  stop
+else (Không)
+  :Thông báo lỗi dữ liệu hoặc
+trùng CCCD/BHYT;
+  stop
+endif
+@enduml

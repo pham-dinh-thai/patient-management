@@ -1,0 +1,31 @@
+@startuml them_khoa
+
+actor "Quản trị viên" as actor
+boundary "View Thêm khoa" as view
+control "Control Khoa" as control
+entity "Khoa" as entity
+database "CSDL" as db
+
+actor -> view : Chọn chức năng thêm khoa
+view -> actor : Hiển thị biểu mẫu thêm khoa
+actor -> view : Nhập mã khoa, tên khoa, trưởng khoa, số điện thoại và Lưu
+view -> control : Gửi dữ liệu khoa mới
+control -> control : Kiểm tra trường bắt buộc và định dạng SĐT
+control -> entity : Kiểm tra trùng mã khoa / tên khoa
+entity -> db : Truy vấn Khoa
+db -> entity : Kết quả kiểm tra
+entity -> control : Trạng thái hợp lệ
+
+alt Dữ liệu hợp lệ và chưa tồn tại
+    control -> entity : Lưu khoa mới
+    entity -> db : Lưu Khoa vào CSDL
+    db -> entity : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo thêm khoa thành công
+else Thiếu thông tin hoặc trùng mã/tên khoa
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo lỗi và yêu cầu nhập lại
+end
+
+@enduml

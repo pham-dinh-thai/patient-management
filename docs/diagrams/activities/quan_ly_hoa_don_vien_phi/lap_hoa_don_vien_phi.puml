@@ -1,0 +1,41 @@
+@startuml lap_hoa_don_vien_phi
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Thu ngân|
+start
+:Chọn chức năng "Quản lý hoá đơn viện phí";
+|Hệ thống|
+:Hiển thị danh sách hoá đơn
+và nút "Lập hoá đơn";
+|Thu ngân|
+:Chọn đợt điều trị cần lập hoá đơn;
+|Hệ thống|
+if (Đã có phiếu xuất & bảng kê đã chốt?) then (Có)
+  :Hiển thị bảng kê đã chốt,
+tạm ứng đã thu và số tiền còn phải trả;
+  |Thu ngân|
+  :Kiểm tra đối tượng thanh toán / tỷ lệ BHYT;
+  |Hệ thống|
+  :Tính tiền BHYT chi trả, tiền BN trả
+và số tiền còn thiếu;
+  |Thu ngân|
+  :Nhập số tiền thu và phương thức thanh toán;
+  |Hệ thống|
+  :Kiểm tra số tiền thu và đối trừ tạm ứng;
+  if (Thu đủ số còn phải trả?) then (Có)
+    :Lưu hoá đơn, cập nhật thanh toán
+và ghi nhật ký;
+    :Hiển thị hoá đơn và cho phép in/xuất;
+    stop
+  else (Thiếu)
+    :Thông báo còn thiếu tiền
+và yêu cầu thu đủ;
+    stop
+  endif
+else (Chưa đủ)
+  :Thông báo chưa đủ điều kiện
+hoặc đã có hoá đơn;
+  stop
+endif
+@enduml

@@ -1,4 +1,4 @@
-# 5. Quản trị hệ thống và phân quyền người dùng
+# 5. Quản trị người dùng, phân quyền người dùng và nhật ký hoạt động
 
 ## 5.1. Quản trị người dùng
 
@@ -9,7 +9,7 @@
 
 ## 5.2. Phân quyền người dùng
 
-- Quản trị viên định nghĩa các **vai trò**, ví dụ: nhân viên tiếp nhận, bác sĩ, điều dưỡng, thu ngân, quản trị, ban quản lý.
+- Quản trị viên định nghĩa các **vai trò**, ví dụ: nhân viên tiếp nhận, bác sĩ, thu ngân, quản trị, ban quản lý.
 - Mỗi vai trò được gán một tập **quyền** theo chức năng (**xem, thêm, sửa, xóa, duyệt, in**).
 - Gán vai trò cho từng tài khoản người dùng.
 - Khi đăng nhập, hệ thống kiểm tra quyền và chỉ hiển thị chức năng được phép dùng.

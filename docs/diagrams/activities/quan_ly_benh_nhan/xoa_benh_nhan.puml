@@ -1,0 +1,40 @@
+@startuml xoa_benh_nhan
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Nhân viên tiếp nhận|
+start
+:Chọn chức năng "Quản lý bệnh nhân";
+|Hệ thống|
+:Hiển thị danh sách bệnh nhân;
+|Nhân viên tiếp nhận|
+:Tìm và chọn bệnh nhân cần xoá;
+|Hệ thống|
+:Hiển thị chi tiết bệnh nhân
+và nút "Xoá";
+|Nhân viên tiếp nhận|
+:Chọn "Xoá";
+|Hệ thống|
+:Kiểm tra điều kiện xoá
+(hồ sơ nhập viện, điều trị, thanh toán);
+if (Đủ điều kiện xoá?) then (Có)
+  :Hiển thị hộp thoại xác nhận xoá;
+  |Nhân viên tiếp nhận|
+  if (Xác nhận xoá?) then (Có)
+    |Hệ thống|
+    :Xoá hồ sơ bệnh nhân khỏi CSDL;
+    :Ghi nhật ký hoạt động;
+    :Thông báo xoá thành công
+và cập nhật danh sách;
+    stop
+  else (Huỷ)
+    |Hệ thống|
+    :Đóng hộp thoại và giữ nguyên hồ sơ;
+    stop
+  endif
+else (Không)
+  :Thông báo không thể xoá
+(còn hồ sơ nhập viện/điều trị);
+  stop
+endif
+@enduml

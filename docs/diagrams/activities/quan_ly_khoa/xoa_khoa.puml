@@ -1,0 +1,34 @@
+@startuml xoa_khoa
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Quản trị viên|
+start
+:Tìm khoa cần xoá và chọn
+chức năng "Xóa khoa";
+|Hệ thống|
+:Hiển thị hộp thoại xác nhận xoá khoa;
+|Quản trị viên|
+if (Nhấn chọn "Xác nhận" xoá?) then (Có)
+  |Hệ thống|
+  :Kiểm tra ràng buộc dữ liệu
+(phòng bệnh, nhân sự, bệnh nhân);
+  if (Không còn dữ liệu ràng buộc?) then (Có)
+    :Xoá khoa (hoặc chuyển ngừng hoạt động)
+trong CSDL;
+    :Ghi nhật ký hoạt động;
+    :Thông báo "Xóa khoa thành công"
+và cập nhật danh sách;
+    stop
+  else (Còn ràng buộc)
+    :Thông báo "Không thể xóa khoa vì đang có
+phòng, nhân sự hoặc bệnh nhân trực thuộc";
+    stop
+  endif
+else (Nhấn "Hủy")
+  |Hệ thống|
+  :Đóng hộp thoại, huỷ thao tác
+và giữ nguyên dữ liệu;
+  stop
+endif
+@enduml

@@ -1,0 +1,41 @@
+@startuml them_benh_nhan
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Nhân viên tiếp nhận|
+start
+:Chọn chức năng "Quản lý bệnh nhân";
+|Hệ thống|
+:Hiển thị danh sách bệnh nhân
+và nút "Thêm bệnh nhân";
+|Nhân viên tiếp nhận|
+:Chọn "Thêm bệnh nhân";
+|Hệ thống|
+:Hiển thị biểu mẫu nhập
+thông tin bệnh nhân;
+|Nhân viên tiếp nhận|
+:Nhập họ tên, ngày sinh, giới tính,
+số CCCD, BHYT, địa chỉ, SĐT...;
+:Nhấn "Lưu";
+|Hệ thống|
+:Kiểm tra trường bắt buộc,
+định dạng và trùng CCCD/BHYT;
+if (Dữ liệu hợp lệ?) then (Có)
+  if (Hồ sơ đã tồn tại?) then (Chưa)
+    :Tạo mã bệnh nhân mới và
+lưu hồ sơ vào CSDL;
+    :Ghi nhật ký hoạt động;
+    :Thông báo thêm thành công
+và cập nhật danh sách;
+    stop
+  else (Đã tồn tại)
+    :Thông báo hồ sơ bệnh nhân đã tồn tại,
+không thể thêm trùng;
+    stop
+  endif
+else (Không)
+  :Thông báo lỗi dữ liệu / thiếu trường
+và yêu cầu nhập lại;
+  stop
+endif
+@enduml

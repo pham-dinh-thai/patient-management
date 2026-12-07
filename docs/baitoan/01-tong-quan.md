@@ -14,5 +14,5 @@ Phần mềm thực hiện theo tiến trình nghiệp vụ và các yêu cầu 
 - Tiếp nhận và lập hồ sơ nhập viện
 - Quản lý quá trình nằm viện và bảng kê chi phí
 - Lập thủ tục xuất viện và tính tiền viện phí
-- Quản trị hệ thống, phân quyền người dùng
+- Quản trị người dùng, phân quyền người dùng và nhật ký hoạt động
 - Báo cáo thống kê

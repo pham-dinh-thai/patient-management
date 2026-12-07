@@ -1,0 +1,34 @@
+@startuml sua_thong_tin_benh_nhan
+
+actor "Nhân viên tiếp nhận" as actor
+boundary "View Sửa thông tin bệnh nhân" as view
+control "Control BenhNhan" as control
+entity "BenhNhan" as entity
+database "CSDL" as db
+
+actor -> view : Chọn bệnh nhân cần sửa
+view -> control : Yêu cầu thông tin bệnh nhân
+control -> entity : Lấy thông tin bệnh nhân
+entity -> db : Truy vấn CSDL
+db -> entity : Dữ liệu bệnh nhân
+entity -> control : Thông tin bệnh nhân
+control -> view : Hiển thị biểu mẫu sửa
+view -> actor : Hiển thị thông tin hiện tại
+
+actor -> view : Chỉnh sửa thông tin và lưu
+view -> control : Dữ liệu cập nhật
+control -> control : Kiểm tra điều kiện
+
+alt Kiểm tra hợp lệ
+    control -> entity : Cập nhật thông tin bệnh nhân
+    entity -> db : Cập nhật vào CSDL
+    db -> entity : Trả về kết quả
+    entity -> control : Trả về kết quả
+    control -> view : Trả về kết quả
+    view -> actor : Thông báo cập nhật thành công
+else Thất bại
+    control -> view : Trả về lỗi
+    view -> actor : Thông báo lỗi không thể sửa thông tin
+end
+
+@enduml

@@ -1,0 +1,34 @@
+@startuml lap_bang_ke
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Thu ngân|
+start
+:Chọn chức năng "Quản lý bảng kê chi phí";
+|Hệ thống|
+:Hiển thị danh sách đợt điều trị;
+|Thu ngân|
+:Chọn đợt điều trị cần lập bảng kê;
+|Hệ thống|
+if (Đợt có chi phí & chưa chốt?) then (Có)
+  :Hiển thị chi phí theo ngày,
+nhóm dịch vụ và trạng thái;
+  |Thu ngân|
+  :Kiểm tra chi phí trong/ngoài phạm vi BHYT;
+  |Hệ thống|
+  :Tổng hợp tổng chi phí, BHYT chi trả
+và phần bệnh nhân phải trả;
+  |Thu ngân|
+  :Xác nhận chốt bảng kê;
+  |Hệ thống|
+  :Cập nhật trạng thái bảng kê
+thành "Đã chốt";
+  :Ghi nhật ký và thông báo chốt thành công
+(cho phép in/xuất);
+  stop
+else (Không)
+  :Thông báo bảng kê trống hoặc
+đã khoá (chỉ cho phép xem);
+  stop
+endif
+@enduml

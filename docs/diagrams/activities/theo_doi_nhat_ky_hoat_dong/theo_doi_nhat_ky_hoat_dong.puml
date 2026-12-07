@@ -1,0 +1,33 @@
+@startuml theo_doi_nhat_ky_hoat_dong
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Quản trị viên|
+start
+:Chọn chức năng "Nhật ký hoạt động"
+từ menu quản trị;
+|Hệ thống|
+:Kiểm tra quyền truy cập;
+:Hiển thị danh sách nhật ký
+(mới nhất trước, có phân trang);
+|Quản trị viên|
+:Nhập điều kiện lọc (thời gian, tài khoản,
+vai trò, loại thao tác, mã BN) và "Tìm kiếm";
+|Hệ thống|
+:Kiểm tra tính hợp lệ của khoảng thời gian;
+if (Khoảng thời gian hợp lệ?) then (Có)
+  :Truy vấn và hiển thị danh sách
+nhật ký phù hợp;
+  |Quản trị viên|
+  :Chọn một bản ghi để xem chi tiết;
+  |Hệ thống|
+  :Hiển thị chi tiết (người thực hiện,
+thời điểm, trước/sau sửa, IP, kết quả);
+  :Ghi thao tác xem nhật ký vào nhật ký hệ thống;
+  stop
+else (Không)
+  :Hiển thị thông báo lỗi khoảng thời gian
+và yêu cầu nhập lại;
+  stop
+endif
+@enduml

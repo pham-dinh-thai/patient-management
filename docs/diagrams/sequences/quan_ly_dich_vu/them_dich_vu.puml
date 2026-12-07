@@ -1,0 +1,31 @@
+@startuml them_dich_vu
+
+actor "Quản trị viên" as actor
+boundary "View Thêm dịch vụ" as view
+control "Control DichVu" as control
+entity "DichVu" as entity
+database "CSDL" as db
+
+actor -> view : Chọn chức năng thêm dịch vụ
+view -> actor : Hiển thị giao diện thêm dịch vụ
+actor -> view : Nhập mã, tên dịch vụ, nhóm, đơn vị tính, đơn giá, phạm vi BHYT
+view -> control : Gửi dữ liệu dịch vụ mới
+control -> control : Kiểm tra trường bắt buộc và đơn giá hợp lệ
+control -> entity : Kiểm tra trùng mã/tên dịch vụ
+entity -> db : Truy vấn DichVu
+db -> entity : Kết quả kiểm tra
+entity -> control : Trạng thái hợp lệ
+
+alt Dữ liệu hợp lệ và chưa tồn tại
+    control -> entity : Lưu dịch vụ mới
+    entity -> db : Lưu DichVu vào CSDL
+    db -> entity : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo thêm dịch vụ thành công
+else Thiếu thông tin hoặc trùng mã/tên dịch vụ
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo lỗi và yêu cầu nhập lại
+end
+
+@enduml

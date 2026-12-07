@@ -1,0 +1,34 @@
+@startuml phan_quyen_nguoi_dung
+
+actor "Quản trị viên" as actor
+boundary "View Phân quyền người dùng" as view
+control "Control PhanQuyen" as control
+entity "VaiTro" as vaitro
+entity "Quyen" as quyen
+database "CSDL" as db
+
+actor -> view : Chọn chức năng phân quyền người dùng
+view -> control : Yêu cầu danh sách tài khoản và vai trò
+control -> vaitro : Lấy danh sách vai trò và quyền
+vaitro -> db : Truy vấn NguoiDung, VaiTro, Quyen
+db -> vaitro : Dữ liệu phân quyền
+vaitro -> control : Danh sách vai trò và tập quyền
+control -> view : Hiển thị danh sách tài khoản và vai trò
+view -> actor : Hiển thị giao diện phân quyền
+actor -> view : Chọn tài khoản, gán/bỏ vai trò, quyền và nhấn Lưu
+view -> control : Gửi thay đổi phân quyền
+control -> control : Kiểm tra có ít nhất 1 vai trò và không tự bỏ quyền quản trị
+
+alt Phân quyền hợp lệ
+    control -> quyen : Cập nhật vai trò và quyền của tài khoản
+    quyen -> db : Cập nhật NguoiDungVaiTro, VaiTroQuyen
+    db -> quyen : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo cập nhật phân quyền thành công
+else Chưa chọn vai trò hoặc tự bỏ quyền quản trị
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo lỗi phân quyền
+end
+
+@enduml

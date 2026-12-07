@@ -1,0 +1,34 @@
+@startuml xoa_loai_doi_tuong_thanh_toan
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Quản trị viên|
+start
+:Tìm loại đối tượng cần xoá
+và chọn "Xóa loại đối tượng thanh toán";
+|Hệ thống|
+:Hiển thị hộp thoại xác nhận xoá;
+|Quản trị viên|
+if (Nhấn chọn "Xác nhận" xoá?) then (Có)
+  |Hệ thống|
+  :Kiểm tra ràng buộc dữ liệu
+(hồ sơ bệnh nhân, hoá đơn liên kết);
+  if (Không còn dữ liệu sử dụng?) then (Có)
+    :Xoá hoặc ngừng áp dụng
+trong CSDL;
+    :Ghi nhật ký hoạt động;
+    :Thông báo xoá thành công
+và cập nhật danh sách;
+    stop
+  else (Đang sử dụng)
+    :Thông báo "Không thể xóa vì đang có
+hồ sơ bệnh nhân hoặc giao dịch sử dụng";
+    stop
+  endif
+else (Nhấn "Hủy")
+  |Hệ thống|
+  :Đóng hộp thoại, huỷ thao tác
+và giữ nguyên dữ liệu;
+  stop
+endif
+@enduml

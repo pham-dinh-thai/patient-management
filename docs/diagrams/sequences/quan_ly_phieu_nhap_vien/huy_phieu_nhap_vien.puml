@@ -1,0 +1,36 @@
+@startuml huy_phieu_nhap_vien
+
+actor "Nhân viên tiếp nhận" as actor
+boundary "View Huỷ phiếu nhập viện" as view
+control "Control PhieuNhapVien" as control
+entity "PhieuNhapVien" as entity
+entity "Giuong" as giuong
+database "CSDL" as db
+
+actor -> view : Chọn phiếu nhập viện cần huỷ
+view -> control : Yêu cầu kiểm tra điều kiện huỷ
+control -> entity : Kiểm tra trạng thái phiếu và phát sinh chi phí
+entity -> db : Truy vấn PhieuNhapVien, BangKeChiPhi, PhieuThuTamUng
+db -> entity : Trả về dữ liệu ràng buộc
+entity -> control : Kết quả kiểm tra
+
+alt Đủ điều kiện huỷ
+    control -> view : Yêu cầu nhập lý do và xác nhận huỷ
+    view -> actor : Hiển thị hộp thoại xác nhận huỷ phiếu
+    actor -> view : Nhập lý do và xác nhận huỷ
+    view -> control : Gửi xác nhận và lý do huỷ
+    control -> entity : Cập nhật trạng thái phiếu thành Đã huỷ
+    entity -> db : Cập nhật PhieuNhapVien và đóng DotDieuTri
+    db -> entity : Trả về kết quả
+    control -> giuong : Giải phóng giường đang phân
+    giuong -> db : Cập nhật trạng thái giường Trống
+    db -> giuong : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo huỷ phiếu nhập viện thành công
+else Đã phát sinh dịch vụ/thanh toán hoặc thiếu lý do
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo không thể huỷ phiếu nhập viện
+end
+
+@enduml

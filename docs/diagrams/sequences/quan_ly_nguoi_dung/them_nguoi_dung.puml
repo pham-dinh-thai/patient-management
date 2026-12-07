@@ -1,0 +1,36 @@
+@startuml them_nguoi_dung
+
+actor "Quản trị viên" as actor
+boundary "View Thêm người dùng" as view
+control "Control NguoiDung" as control
+entity "NguoiDung" as nguoidung
+entity "TaiKhoan" as taikhoan
+database "CSDL" as db
+
+actor -> view : Chọn chức năng thêm người dùng
+view -> actor : Hiển thị biểu mẫu thông tin người dùng
+actor -> view : Nhập họ tên, tên đăng nhập, mật khẩu, vai trò và nhấn Lưu
+view -> control : Gửi dữ liệu người dùng mới
+control -> control : Kiểm tra trường bắt buộc, độ mạnh mật khẩu và vai trò
+control -> taikhoan : Kiểm tra tính duy nhất của tên đăng nhập
+taikhoan -> db : Truy vấn TaiKhoan theo TenDangNhap
+db -> taikhoan : Kết quả kiểm tra
+taikhoan -> control : Trạng thái tên đăng nhập
+
+alt Dữ liệu hợp lệ và tên đăng nhập chưa tồn tại
+    control -> control : Băm mật khẩu (MatKhauHash + Salt)
+    control -> nguoidung : Lưu thông tin người dùng
+    nguoidung -> db : Lưu NguoiDung
+    db -> nguoidung : Trả về kết quả
+    control -> taikhoan : Lưu tài khoản và gán vai trò
+    taikhoan -> db : Lưu TaiKhoan và NguoiDungVaiTro
+    db -> taikhoan : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo thêm người dùng thành công
+else Thiếu thông tin, mật khẩu yếu hoặc trùng tên đăng nhập
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo lỗi không thể thêm người dùng
+end
+
+@enduml

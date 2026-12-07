@@ -1,0 +1,33 @@
+@startuml sua_thong_tin_khoa
+
+actor "Quản trị viên" as actor
+boundary "View Sửa thông tin khoa" as view
+control "Control Khoa" as control
+entity "Khoa" as entity
+database "CSDL" as db
+
+actor -> view : Chọn khoa cần sửa
+view -> control : Yêu cầu thông tin khoa
+control -> entity : Lấy thông tin khoa
+entity -> db : Truy vấn Khoa
+db -> entity : Dữ liệu khoa
+entity -> control : Thông tin khoa
+control -> view : Hiển thị biểu mẫu sửa
+view -> actor : Hiển thị thông tin hiện tại của khoa
+actor -> view : Chỉnh sửa thông tin khoa và nhấn Lưu
+view -> control : Gửi dữ liệu cập nhật
+control -> control : Kiểm tra dữ liệu hợp lệ và trùng lặp
+
+alt Dữ liệu hợp lệ
+    control -> entity : Cập nhật thông tin khoa
+    entity -> db : Cập nhật Khoa trong CSDL
+    db -> entity : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo cập nhật khoa thành công
+else Dữ liệu không hợp lệ hoặc trùng mã/tên khoa
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo lỗi không thể cập nhật
+end
+
+@enduml

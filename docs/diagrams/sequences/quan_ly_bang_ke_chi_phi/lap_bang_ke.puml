@@ -1,0 +1,35 @@
+@startuml lap_bang_ke
+
+actor "Thu ngân" as actor
+boundary "View Lập bảng kê chi phí" as view
+control "Control BangKeChiPhi" as control
+entity "BangKeChiPhi" as bangke
+entity "ChiTietBangKe" as chitiet
+database "CSDL" as db
+
+actor -> view : Chọn đợt điều trị cần lập bảng kê
+view -> control : Yêu cầu tổng hợp chi phí đợt điều trị
+control -> chitiet : Lấy chi tiết chi phí dịch vụ theo ngày và nhóm
+chitiet -> db : Truy vấn ChiTietBangKe, DichVu
+db -> chitiet : Danh sách chi phí phát sinh
+chitiet -> control : Dữ liệu chi phí
+control -> bangke : Tính tổng chi phí, phần BHYT và phần bệnh nhân
+bangke -> control : Kết quả tổng hợp
+control -> view : Hiển thị bảng kê chi phí
+view -> actor : Hiển thị chi tiết và nút chốt bảng kê
+actor -> view : Kiểm tra và xác nhận chốt bảng kê
+view -> control : Yêu cầu chốt bảng kê
+
+alt Có chi phí phát sinh và bảng kê chưa chốt
+    control -> bangke : Cập nhật trạng thái Đã chốt
+    bangke -> db : Lưu và khoá BangKeChiPhi
+    db -> bangke : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về bảng kê đã chốt
+    view -> actor : Thông báo chốt bảng kê thành công (cho phép in/xuất)
+else Bảng kê trống hoặc đã chốt trước đó
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo không thể chốt bảng kê
+end
+
+@enduml

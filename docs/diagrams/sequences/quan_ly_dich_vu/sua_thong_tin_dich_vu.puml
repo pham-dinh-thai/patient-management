@@ -1,0 +1,33 @@
+@startuml sua_thong_tin_dich_vu
+
+actor "Quản trị viên" as actor
+boundary "View Sửa thông tin dịch vụ" as view
+control "Control DichVu" as control
+entity "DichVu" as entity
+database "CSDL" as db
+
+actor -> view : Chọn dịch vụ cần sửa
+view -> control : Yêu cầu thông tin dịch vụ
+control -> entity : Lấy thông tin dịch vụ
+entity -> db : Truy vấn DichVu
+db -> entity : Dữ liệu dịch vụ
+entity -> control : Thông tin dịch vụ
+control -> view : Hiển thị thông tin hiện tại
+view -> actor : Hiển thị biểu mẫu chỉnh sửa
+actor -> view : Chỉnh sửa thông tin/đơn giá và nhấn Lưu
+view -> control : Gửi dữ liệu cập nhật
+control -> control : Kiểm tra dữ liệu hợp lệ và đơn giá
+
+alt Dữ liệu hợp lệ
+    control -> entity : Cập nhật thông tin dịch vụ
+    entity -> db : Cập nhật DichVu trong CSDL
+    db -> entity : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động (lưu vết giá cũ/mới)
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo cập nhật dịch vụ thành công
+else Dữ liệu không hợp lệ hoặc bỏ trống trường bắt buộc
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo lỗi và yêu cầu nhập lại
+end
+
+@enduml

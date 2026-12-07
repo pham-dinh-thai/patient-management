@@ -1,0 +1,31 @@
+@startuml them_phong
+
+actor "Quản trị viên" as actor
+boundary "View Thêm phòng" as view
+control "Control Phong" as control
+entity "Phong" as entity
+database "CSDL" as db
+
+actor -> view : Chọn chức năng thêm phòng
+view -> actor : Hiển thị biểu mẫu thêm phòng
+actor -> view : Nhập mã phòng, tên phòng, chọn khoa, loại phòng, số giường và Lưu
+view -> control : Gửi dữ liệu phòng mới
+control -> control : Kiểm tra trường bắt buộc
+control -> entity : Kiểm tra trùng mã/tên phòng trong khoa
+entity -> db : Truy vấn Phong
+db -> entity : Kết quả kiểm tra
+entity -> control : Trạng thái hợp lệ
+
+alt Dữ liệu hợp lệ và chưa tồn tại
+    control -> entity : Lưu phòng mới
+    entity -> db : Lưu Phong vào CSDL
+    db -> entity : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo thêm phòng thành công
+else Thiếu thông tin hoặc trùng mã/tên phòng
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo lỗi và yêu cầu nhập lại
+end
+
+@enduml
