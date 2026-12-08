@@ -21,6 +21,16 @@ internal static class Program
         }
         catch (Exception ex)
         {
+            try
+            {
+                File.WriteAllText(Path.Combine(AppContext.BaseDirectory, "connection-error.log"),
+                    "ConnectionString: " + Db.ConnectionString + Environment.NewLine + ex);
+            }
+            catch
+            {
+                // bỏ qua lỗi ghi log
+            }
+
             MessageBox.Show(
                 "Không kết nối được SQL Server.\n\n" +
                 "Kiểm tra chuỗi kết nối trong appsettings.json và chạy 2 script trong src/Database.\n\n" +

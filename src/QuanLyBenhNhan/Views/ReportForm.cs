@@ -309,7 +309,7 @@ public sealed class ReportForm : Form
         var index = 0;
         doc.PrintPage += (_, e) =>
         {
-            var font = new Font("Segoe UI", 8.5F);
+            var font = new Font(AppTheme.UiFontFamily, 8.5F);
             var y = e.MarginBounds.Top;
             while (index < lines.Count && y < e.MarginBounds.Bottom - 16)
             {

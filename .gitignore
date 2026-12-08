@@ -1,0 +1,16 @@
+# .NET build output
+bin/
+obj/
+publish/
+
+# IDE
+.vs/
+.idea/
+*.user
+
+# SQL Server local data
+*.mdf
+*.ldf
+
+# OS
+.DS_Store

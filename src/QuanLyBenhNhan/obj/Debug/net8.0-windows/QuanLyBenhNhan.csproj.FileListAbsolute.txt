@@ -41,3 +41,5 @@
 /home/th41/Projects/patient-management/src/QuanLyBenhNhan/obj/Debug/net8.0-windows/QuanLyBenhNhan.pdb
 /home/th41/Projects/patient-management/src/QuanLyBenhNhan/obj/Debug/net8.0-windows/QuanLyBenhNhan.genruntimeconfig.cache
 /home/th41/Projects/patient-management/src/QuanLyBenhNhan/obj/Debug/net8.0-windows/ref/QuanLyBenhNhan.dll
+/home/th41/Projects/patient-management/src/QuanLyBenhNhan/bin/Debug/net8.0-windows/Assets/DejaVuSans-Bold.ttf
+/home/th41/Projects/patient-management/src/QuanLyBenhNhan/bin/Debug/net8.0-windows/Assets/DejaVuSans.ttf

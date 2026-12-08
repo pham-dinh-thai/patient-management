@@ -5,7 +5,7 @@ namespace QuanLyBenhNhan.Data;
 public static class ConnectionSettings
 {
     public const string DefaultConnection =
-        "Server=localhost;Database=QuanLyBenhNhan;Integrated Security=True;TrustServerCertificate=True;Encrypt=False;";
+        "Server=localhost;Database=QuanLyVienPhi;Integrated Security=True;TrustServerCertificate=True;Encrypt=False;";
 
     public static void Load()
     {
@@ -19,10 +19,11 @@ public static class ConnectionSettings
         try
         {
             using var doc = JsonDocument.Parse(File.ReadAllText(path));
-            Db.ConnectionString = doc.RootElement
-                .GetProperty("ConnectionStrings")
-                .GetProperty("QuanLyBenhNhan")
-                .GetString() ?? DefaultConnection;
+            var root = doc.RootElement.GetProperty("ConnectionStrings");
+            Db.ConnectionString =
+                (root.TryGetProperty("QuanLyBenhNhan", out var value) ? value.GetString() : null)
+                ?? (root.TryGetProperty("QuanLyVienPhi", out var legacy) ? legacy.GetString() : null)
+                ?? DefaultConnection;
         }
         catch
         {

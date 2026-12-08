@@ -1,4 +1,6 @@
 using System.Drawing.Drawing2D;
+using System.Drawing.Text;
+using Microsoft.Win32;
 
 namespace QuanLyBenhNhan.Common;
 
@@ -18,11 +20,122 @@ public static class AppTheme
     public static readonly Color GridHeader = Color.FromArgb(31, 111, 178);
     public static readonly Color GridAlt = Color.FromArgb(247, 250, 252);
 
-    public static Font FontRegular { get; } = new("Segoe UI", 10F, FontStyle.Regular);
-    public static Font FontBold { get; } = new("Segoe UI", 10F, FontStyle.Bold);
-    public static Font FontTitle { get; } = new("Segoe UI", 15F, FontStyle.Bold);
-    public static Font FontSubtitle { get; } = new("Segoe UI", 12F, FontStyle.Bold);
-    public static Font FontSmall { get; } = new("Segoe UI", 8.5F, FontStyle.Regular);
+    private static PrivateFontCollection? _privateFonts;
+
+    public static FontFamily UiFontFamily { get; }
+    public static string UiFontFamilyName { get; }
+    public static Font FontRegular { get; }
+    public static Font FontBold { get; }
+    public static Font FontTitle { get; }
+    public static Font FontSubtitle { get; }
+    public static Font FontSmall { get; }
+    public static Font FontBanner { get; }
+    public static Font FontHero { get; }
+
+    static AppTheme()
+    {
+        UiFontFamily = ResolveFontFamily(out var name);
+        UiFontFamilyName = name;
+        FontRegular = new Font(UiFontFamily, 10F, FontStyle.Regular);
+        FontBold = new Font(UiFontFamily, 10F, FontStyle.Bold);
+        FontTitle = new Font(UiFontFamily, 15F, FontStyle.Bold);
+        FontSubtitle = new Font(UiFontFamily, 12F, FontStyle.Bold);
+        FontSmall = new Font(UiFontFamily, 8.5F, FontStyle.Regular);
+        FontBanner = new Font(UiFontFamily, 13F, FontStyle.Bold);
+        FontHero = new Font(UiFontFamily, 16F, FontStyle.Bold);
+
+        var logPath = Environment.GetEnvironmentVariable("QLBN_FONT_LOG");
+        if (!string.IsNullOrWhiteSpace(logPath))
+        {
+            try
+            {
+                File.WriteAllText(logPath,
+                    $"Wine={IsWine()}{Environment.NewLine}Family={name}{Environment.NewLine}");
+            }
+            catch
+            {
+                // chỉ là log chẩn đoán
+            }
+        }
+    }
+
+    /// <summary>
+    /// Windows dùng Segoe UI. Khi chạy bằng Wine (máy Linux) thì nạp DejaVu Sans
+    /// đi kèm để hiển thị đủ dấu tiếng Việt, tránh lỗi font.
+    /// </summary>
+    private static FontFamily ResolveFontFamily(out string name)
+    {
+        if (IsWine())
+        {
+            var assets = Path.Combine(AppContext.BaseDirectory, "Assets");
+            var regular = Path.Combine(assets, "DejaVuSans.ttf");
+            var bold = Path.Combine(assets, "DejaVuSans-Bold.ttf");
+            if (File.Exists(regular))
+            {
+                try
+                {
+                    _privateFonts = new PrivateFontCollection();
+                    _privateFonts.AddFontFile(regular);
+                    if (File.Exists(bold))
+                        _privateFonts.AddFontFile(bold);
+                    var family = _privateFonts.Families.FirstOrDefault(f =>
+                                     f.Name.Contains("DejaVu Sans", StringComparison.OrdinalIgnoreCase))
+                                 ?? _privateFonts.Families[0];
+                    name = family.Name;
+                    return family;
+                }
+                catch
+                {
+                    // thử các font cài sẵn bên dưới
+                }
+            }
+
+            foreach (var candidate in new[] { "DejaVu Sans", "Noto Sans", "Liberation Sans", "Arial" })
+            {
+                var family = FontFamily.Families.FirstOrDefault(f =>
+                    f.Name.Equals(candidate, StringComparison.OrdinalIgnoreCase));
+                if (family is not null)
+                {
+                    name = family.Name;
+                    return family;
+                }
+            }
+        }
+
+        var segoe = FontFamily.Families.FirstOrDefault(f =>
+            f.Name.Equals("Segoe UI", StringComparison.OrdinalIgnoreCase));
+        if (segoe is not null)
+        {
+            name = segoe.Name;
+            return segoe;
+        }
+
+        var messageFont = SystemFonts.MessageBoxFont?.FontFamily;
+        if (messageFont is not null)
+        {
+            name = messageFont.Name;
+            return messageFont;
+        }
+
+        name = FontFamily.GenericSansSerif.Name;
+        return FontFamily.GenericSansSerif;
+    }
+
+    private static bool IsWine()
+    {
+        try
+        {
+            using var key = Registry.CurrentUser.OpenSubKey(@"Software\Wine");
+            if (key is not null)
+                return true;
+        }
+        catch
+        {
+            // không đọc được registry thì bỏ qua
+        }
+
+        return !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("WINEPREFIX"));
+    }
 
     public static void Apply(Form form)
     {

@@ -105,7 +105,7 @@ public sealed class MainForm : Form
             Dock = DockStyle.Top,
             Height = 38,
             TextAlign = ContentAlignment.MiddleLeft,
-            Font = new Font("Segoe UI", 16F, FontStyle.Bold),
+            Font = AppTheme.FontHero,
             ForeColor = AppTheme.PrimaryDark
         };
         hero.Controls.Add(heroTitle);
@@ -218,7 +218,7 @@ public sealed class MainForm : Form
         Text = text,
         AutoSize = true,
         ForeColor = Color.White,
-        Font = new Font("Segoe UI", bold ? 12F : 10F, bold ? FontStyle.Bold : FontStyle.Regular),
+        Font = bold ? AppTheme.FontSubtitle : AppTheme.FontRegular,
         Margin = new Padding(4, 8, 22, 0)
     };
 
