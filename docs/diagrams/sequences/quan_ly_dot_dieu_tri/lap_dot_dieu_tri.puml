@@ -1,0 +1,32 @@
+@startuml lap_dot_dieu_tri
+
+actor "Nhân viên tiếp nhận" as actor
+boundary "View Lập đợt điều trị" as view
+control "Control DotDieuTri" as control
+entity "DotDieuTri" as entity
+entity "PhieuNhapVien" as phieunhap
+database "CSDL" as db
+
+actor -> view : Chọn chức năng lập đợt điều trị
+view -> actor : Hiển thị giao diện lập đợt điều trị
+actor -> view : Chọn bệnh nhân, phiếu nhập viện, nhập ngày vào
+view -> control : Gửi dữ liệu đợt điều trị
+control -> control : Kiểm tra thông tin bắt buộc
+control -> phieunhap : Kiểm tra phiếu nhập viện và đợt điều trị đã tồn tại
+phieunhap -> db : Truy vấn phiếu nhập viện và đợt điều trị liên quan
+db -> phieunhap : Kết quả kiểm tra
+phieunhap -> control : Trạng thái hợp lệ / không hợp lệ
+
+alt Đủ điều kiện lập đợt điều trị
+    control -> entity : Tạo đợt điều trị mới
+    entity -> db : Lưu DotDieuTri
+    db -> entity : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo lập đợt điều trị thành công
+else Không đủ điều kiện
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo lỗi và yêu cầu kiểm tra lại
+end
+
+@enduml

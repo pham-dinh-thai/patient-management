@@ -11,6 +11,9 @@
 
 - Quản trị viên định nghĩa các **vai trò**, ví dụ: nhân viên tiếp nhận, bác sĩ, thu ngân, quản trị, ban quản lý.
 - Mỗi vai trò được gán một tập **quyền** theo chức năng (**xem, thêm, sửa, xóa, duyệt, in**).
+- Quyền được khai báo theo từng nhóm chức năng, gồm cả **Quản lý đợt điều trị**
+  (xem, lập, cập nhật, kết thúc, in); quyền **kết thúc đợt điều trị** chỉ gán cho
+  nhân viên tiếp nhận để bảo đảm một điểm đóng đợt duy nhất.
 - Gán vai trò cho từng tài khoản người dùng.
 - Khi đăng nhập, hệ thống kiểm tra quyền và chỉ hiển thị chức năng được phép dùng.
 
@@ -22,6 +25,7 @@
   - Đổi đối tượng thanh toán
   - Sửa giá
   - Hủy phiếu thu
+  - Kết thúc đợt điều trị
   - Khóa/mở khóa hồ sơ
   - Thay đổi phân quyền
 - Mỗi dòng nhật ký gồm: **người thực hiện**, **thời điểm**, **loại thao tác**, **đối tượng bị tác động**, **giá trị trước** và **sau** khi sửa.

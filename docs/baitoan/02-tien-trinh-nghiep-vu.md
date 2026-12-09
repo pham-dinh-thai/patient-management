@@ -27,7 +27,8 @@
 
 ### 2.1.5. Lập hồ sơ bệnh án
 
-- Tạo **mã đợt điều trị nội trú** (số vào viện, mã bệnh án).
+- Tạo **mã đợt điều trị nội trú** (số vào viện, mã bệnh án). Đợt điều trị được hệ thống
+  **sinh tự động khi lưu phiếu nhập viện**, ở trạng thái **Đang điều trị**.
 - Ghi các mục đầu bệnh án: lý do vào viện, ngày giờ vào viện, chẩn đoán lúc vào, tiền sử.
 - In hoặc tạo giấy tờ: bìa bệnh án, giấy cam đoan/đồng ý điều trị, phiếu chăm sóc, thẻ bệnh nhân/vòng tay.
 
@@ -55,6 +56,15 @@
 
 ## 2.3. Lập thủ tục xuất viện và tính tiền viện phí
 
+> **Trạng thái đợt điều trị:** `Đang điều trị` → `Đã ra viện` (kết thúc điều trị) hoặc
+> `Đã đóng` (huỷ phiếu nhập viện, không phát sinh điều trị).
+>
+> **Thứ tự xử lý chuẩn:** lập phiếu nhập viện → thu tạm ứng/phát sinh dịch vụ → lập phiếu
+> xuất viện → chốt bảng kê, lập hoá đơn/đối trừ → **kết thúc đợt điều trị** (ghi ngày ra,
+> giải phóng giường, khoá hồ sơ). Đợt không phát sinh chi phí thì bỏ qua bước bảng kê,
+> hoá đơn. Kết thúc đợt điều trị là **bước đóng đợt duy nhất**; lập phiếu xuất viện không
+> tự đóng đợt.
+
 ### 2.3.1. Quyết định xuất viện
 
 - Bác sĩ điều trị xác định bệnh nhân đủ điều kiện ra viện, ghi: chẩn đoán ra viện, tình trạng khi ra, hình thức ra viện (**ra viện**, **chuyển viện**, **xin về**, **tử vong**).
@@ -77,7 +87,8 @@ Công thức (theo tài liệu):
 
 ### 2.3.4. Hoàn tất xuất viện
 
-- Ghi ngày giờ ra viện, giải phóng giường, đóng đợt điều trị và khóa hồ sơ.
+- **Kết thúc đợt điều trị**: ghi ngày giờ ra viện, chuyển trạng thái đợt sang **Đã ra viện**,
+  giải phóng giường và khóa hồ sơ.
 - Bệnh nhân nhận **phiếu xuất viện**.
 - **Hóa đơn viện phí** lưu số tiền BHYT chi trả để làm căn cứ đề nghị quỹ BHYT thanh toán.
 

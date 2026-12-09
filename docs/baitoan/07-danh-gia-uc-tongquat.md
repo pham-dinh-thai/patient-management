@@ -27,32 +27,32 @@
 - Quản lý bệnh nhân
 - Quản lý loại đối tượng thanh toán
 - Quản lý phiếu nhập viện
+- **Quản lý đợt điều trị** (bổ sung mới, nối với Nhân viên tiếp nhận; gồm 4 UC con:
+  Lập, Cập nhật, Kết thúc và Tra cứu đợt điều trị)
 - Quản lý phiếu thu tạm ứng
 - Quản lý giường
-- Phân giường cho bệnh nhân
 - Quản lý khoa
 - Quản lý phòng
-- Quản lý dịch vụ và bảng giá
+- Quản lý dịch vụ
 - Quản lý bảng kê chi phí
 - Quản lý phiếu xuất viện
-- Tính viện phí
+- Quản lý hoá đơn viện phí
 - Quản lý người dùng
-- Quản lý vai trò
-- Quản lý quyền
+- Phân quyền người dùng
 - Theo dõi lịch sử nhật ký hoạt động
 - Lập báo cáo thống kê
 
-→ **19/20 chức năng** có mặt trong sơ đồ.
+→ **18/19 chức năng** có mặt trong sơ đồ.
 
 ### 7.3.2. Thiếu so với 1.2.2
 
-- **Phân quyền người dùng** — chưa có UC riêng trong sơ đồ. Sơ đồ có **Quản lý vai trò** và **Quản lý quyền**, nhưng chưa thể hiện nghiệp vụ **gán vai trò/quyền cho tài khoản**. Nên bổ sung UC dưới Quản trị viên, hoặc ghi chú rõ nó nằm trong "Quản lý người dùng".
+- **Phân giường cho bệnh nhân** — chưa có UC riêng trong sơ đồ. Nghiệp vụ này hiện nằm trong **Quản lý phiếu nhập viện** (chọn giường khi lập phiếu); nên bổ sung UC riêng dưới Nhân viên tiếp nhận hoặc ghi chú rõ trong báo cáo.
 
 ### 7.3.3. Các điểm đã được xử lý ở bản rút gọn
 
 - **Điều dưỡng**: đã bỏ khỏi 1.2.1 và sơ đồ → không còn là thiếu sót.
 - **Quản lý Chỉ định điều trị / Chỉ định điều trị**: đã bỏ khỏi 1.2.2 và 1.2.3; sơ đồ cũng không còn "Quyết định chỉ định điều trị"/"Tiếp nhận chỉ định điều trị" → không còn lệch tên.
-- **Phân giường**: sơ đồ có UC "Phân giường cho bệnh nhân"; tiến trình 2.1.6 đã rút gọn còn thao tác của Nhân viên tiếp nhận.
+- **Phân giường**: nghiệp vụ chọn giường nằm trong "Quản lý phiếu nhập viện" (tiến trình 2.1.6 đã rút gọn còn thao tác của Nhân viên tiếp nhận); sơ đồ chưa có UC riêng.
 
 ### 7.3.4. Điểm cần lưu ý
 
@@ -70,9 +70,9 @@ Sơ đồ Use Case không cần vẽ entity. Bản rút gọn 1.2.3 hiện có 1
 
 ## 7.5. Kết luận ngắn gọn
 
-- **Đã khớp:** 5/5 tác nhân; 19/20 chức năng; bố cục có khung hệ thống "Hệ thống quản lý bệnh nhân"; các UC chính đều có tác nhân.
+- **Đã khớp:** 5/5 tác nhân; 18/19 chức năng; bố cục có khung hệ thống "Hệ thống quản lý bệnh nhân"; các UC chính đều có tác nhân.
 - **Còn lại:**
-  1. Bổ sung **"Phân quyền người dùng"** (hoặc ghi chú mapping).
+  1. Bổ sung **"Phân giường cho bệnh nhân"** (hoặc ghi chú rõ nghiệp vụ nằm trong "Quản lý phiếu nhập viện").
   2. Sửa **"Đăng xuất"**: thêm tác nhân, bỏ include sang "Đăng nhập".
   3. (Tùy chọn) Thêm **Thu ngân** vào "Lập báo cáo thống kê"; ghi chú "Xác định đối tượng thanh toán" và "Hóa đơn viện phí".
 

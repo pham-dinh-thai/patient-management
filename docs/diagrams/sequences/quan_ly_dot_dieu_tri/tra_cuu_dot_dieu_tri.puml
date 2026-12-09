@@ -1,0 +1,35 @@
+@startuml tra_cuu_dot_dieu_tri
+
+actor "Nhân viên tiếp nhận" as actor
+boundary "View Tra cứu đợt điều trị" as view
+control "Control DotDieuTri" as control
+entity "DotDieuTri" as entity
+database "CSDL" as db
+
+actor -> view : Chọn chức năng tra cứu đợt điều trị
+view -> actor : Hiển thị thanh tìm kiếm và bộ lọc
+actor -> view : Nhập tiêu chí tìm kiếm
+view -> control : Gửi tiêu chí tìm kiếm
+control -> control : Kiểm tra tính hợp lệ của tiêu chí
+
+alt Tiêu chí hợp lệ
+    control -> entity : Truy vấn đợt điều trị
+    entity -> db : Tìm DotDieuTri theo mã, bệnh nhân, ngày, trạng thái
+    db -> entity : Danh sách kết quả
+    entity -> control : Danh sách đợt điều trị
+    control -> view : Trả về kết quả tìm kiếm
+    view -> actor : Hiển thị danh sách đợt điều trị phù hợp
+    actor -> view : Chọn một đợt điều trị để xem chi tiết
+    view -> control : Yêu cầu chi tiết đợt điều trị
+    control -> entity : Truy vấn chi tiết và chứng từ liên quan
+    entity -> db : Đọc dữ liệu chi tiết
+    db -> entity : Trả về dữ liệu
+    entity -> control : Chi tiết đợt điều trị
+    control -> view : Hiển thị chi tiết
+    view -> actor : Hiển thị thông tin đợt điều trị
+else Tiêu chí không hợp lệ
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo yêu cầu nhập lại tiêu chí
+end
+
+@enduml

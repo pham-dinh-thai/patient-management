@@ -23,9 +23,11 @@ bản `.uxf` của biểu đồ phân tích là bản nháp ban đầu, còn b�
 - Chỉ giữ **thuộc tính khái niệm** và **phương thức nghiệp vụ**, chưa gắn kiểu dữ liệu
   và chưa ghi tham số/kiểu trả về chi tiết.
 - Thể hiện bội số (multiplicity) và tên quan hệ giữa các lớp.
-- Bổ sung ba lớp phụ trợ cần cho nghiệp vụ:
-  - **Đợt điều trị**: gom một lần nằm viện (ngày vào, ngày ra) và liên kết phiếu nhập viện,
-    phiếu xuất viện, bảng kê chi phí, hóa đơn viện phí.
+- **Người thân** được thể hiện bằng hai thuộc tính `nguoiThanLienHe` và `soDienThoai`
+  trên lớp **Bệnh nhân** (không tách thành lớp riêng).
+- Ba lớp chi tiết hoá/liên kết cần cho nghiệp vụ:
+  - **Đợt điều trị** (đã có trong danh sách 1.2.3): gom một lần nằm viện (ngày vào, ngày ra)
+    và liên kết phiếu nhập viện, phiếu xuất viện, bảng kê chi phí, hóa đơn viện phí.
   - **Chi tiết bảng kê**: mỗi dòng dịch vụ trong bảng kê chi phí.
   - **Phân giường** (lớp liên kết): lưu lịch sử phân giường để phục vụ chuyển khoa/chuyển giường.
 
@@ -44,6 +46,16 @@ Các quan hệ chính:
 - `Người dùng 0..* — 0..* Vai trò` ; `Vai trò 0..* — 0..* Quyền`
 - `Người dùng 1 — 0..* Nhật ký hoạt động`
 
+**Trạng thái đợt điều trị (`TrangThaiDotDieuTri`):**
+
+- `DangDieuTri` — tạo tự động khi lưu phiếu nhập viện.
+- `DaRaVien` — chỉ do **Kết thúc đợt điều trị** chuyển, sau khi đã có phiếu xuất viện và
+  chứng từ tài chính (nếu có) đã hoàn tất.
+- `DaDong` — khi huỷ phiếu nhập viện (đợt không phát sinh điều trị).
+
+Chỉ `Kết thúc đợt điều trị` được đóng đợt; lập phiếu xuất viện chỉ ghi nhận thông tin xuất
+viện và giữ nguyên trạng thái `DangDieuTri`.
+
 ## 8.2. Biểu đồ lớp thiết kế
 
 ![Biểu đồ lớp thiết kế](../diagrams/classes/thiet_ke/lop-thiet-ke.png)
@@ -54,6 +66,8 @@ Bổ sung/hoàn thiện so với biểu đồ phân tích:
    - `MaDotDieuTri`, `MaBenhNhan`, `MaPhieuNhap`, `MaPhieuXuat`, `MaBangKe`,
      `NgayVao`, `NgayRa`, `TrangThai`.
    - Phương thức: `MoDotDieuTri()`, `DongDotDieuTri()`, `LayThongTinDotDieuTri()`.
+   - `TrangThai` dùng enum `TrangThaiDotDieuTri` (`DangDieuTri`, `DaRaVien`, `DaDong`);
+     chỉ `DongDotDieuTri()` chuyển `DangDieuTri` → `DaRaVien`.
    - Các phiếu/bảng kê/hóa đơn trỏ về đợt thay vì trỏ trực tiếp vào phiếu nhập viện.
 2. **Lớp `TaiKhoan` (Account)** — tách khỏi `NguoiDung`, quan hệ `1 — 1`:
    - `TenDangNhap`, `MatKhauHash`, `Salt`, `NgayTao`, `LanDangNhapCuoi`, `TrangThai`.

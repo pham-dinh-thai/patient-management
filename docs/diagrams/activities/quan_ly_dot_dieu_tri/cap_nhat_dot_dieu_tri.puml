@@ -1,0 +1,32 @@
+@startuml cap_nhat_dot_dieu_tri
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Nhân viên tiếp nhận|
+start
+:Chọn chức năng "Quản lý đợt điều trị";
+|Hệ thống|
+:Hiển thị danh sách đợt điều trị;
+|Nhân viên tiếp nhận|
+:Tìm và chọn đợt điều trị cần sửa;
+|Hệ thống|
+:Hiển thị chi tiết đợt điều trị
+và biểu mẫu cập nhật;
+|Nhân viên tiếp nhận|
+:Chỉnh sửa ngày vào, trạng thái
+hoặc thông tin liên kết;
+:Nhấn "Lưu";
+|Hệ thống|
+:Kiểm tra ràng buộc phiếu nhập viện,
+phiếu xuất viện, bảng kê và trạng thái;
+if (Dữ liệu hợp lệ & đợt chưa khoá?) then (Có)
+  :Cập nhật đợt điều trị trong CSDL;
+  :Ghi nhật ký hoạt động;
+  :Thông báo cập nhật thành công;
+  stop
+else (Không)
+  :Thông báo lỗi hoặc
+không thể cập nhật đợt điều trị;
+  stop
+endif
+@enduml

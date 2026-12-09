@@ -1,0 +1,32 @@
+@startuml ket_thuc_dot_dieu_tri
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Nhân viên tiếp nhận|
+start
+:Chọn chức năng "Quản lý đợt điều trị";
+|Hệ thống|
+:Hiển thị danh sách đợt điều trị đang mở;
+|Nhân viên tiếp nhận|
+:Chọn đợt điều trị cần kết thúc;
+|Hệ thống|
+:Hiển thị chi tiết đợt điều trị
+và nút "Kết thúc";
+|Nhân viên tiếp nhận|
+:Nhấn "Kết thúc", nhập ngày ra
+và lý do (nếu có);
+|Hệ thống|
+:Kiểm tra trạng thái đợt, bảng kê,
+tạm ứng và hoá đơn liên quan;
+if (Đủ điều kiện kết thúc?) then (Có)
+  :Cập nhật ngày ra, trạng thái
+"Đã kết thúc" và liên kết phiếu xuất viện;
+  :Ghi nhật ký hoạt động;
+  :Thông báo kết thúc thành công;
+  stop
+else (Không)
+  :Thông báo không thể kết thúc
+do còn chứng từ chưa chốt;
+  stop
+endif
+@enduml
