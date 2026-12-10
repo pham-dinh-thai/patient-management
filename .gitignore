@@ -16,3 +16,5 @@ publish/
 
 # OS
 .DS_Store
+# Local publish outputs
+/publish-tests/

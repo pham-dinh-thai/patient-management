@@ -85,31 +85,6 @@ public class NguoiDungRepository
         return nguoiDung;
     }
 
-    public NguoiDungModel? GetByTenDangNhap(string tenDangNhap)
-    {
-        using var conn = _databaseConnection.GetConnection();
-        conn.Open();
-
-        using var query = new SqlCommand(
-            """
-            SELECT MaNguoiDung, TenDangNhap, MatKhau, HoTen, MaVaiTro, TrangThai, NgayTao
-            FROM NguoiDung
-            WHERE TenDangNhap = @TenDangNhap
-            """,
-            conn
-        );
-
-        query.Parameters.Add("@TenDangNhap", System.Data.SqlDbType.NVarChar).Value = tenDangNhap;
-
-        using var reader = query.ExecuteReader();
-        if (!reader.Read())
-        {
-            return null;
-        }
-
-        return Map(reader);
-    }
-
     private NguoiDungModel Map(SqlDataReader reader)
     {
         var maVaiTroOrdinal = reader.GetOrdinal("MaVaiTro");

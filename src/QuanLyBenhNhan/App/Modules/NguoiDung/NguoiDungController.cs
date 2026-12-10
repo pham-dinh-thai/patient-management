@@ -20,9 +20,4 @@ public class NguoiDungController
     {
         _nguoiDungService.Create(dto);
     }
-
-    public NguoiDungModel DangNhap(string tenDangNhap, string matKhau)
-    {
-        return _nguoiDungService.DangNhap(tenDangNhap, matKhau);
-    }
 }

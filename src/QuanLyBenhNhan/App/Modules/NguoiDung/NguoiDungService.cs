@@ -30,22 +30,4 @@ public class NguoiDungService
             dto.MaVaiTro
         ));
     }
-
-    public NguoiDungModel DangNhap(string tenDangNhap, string matKhau)
-    {
-        if (string.IsNullOrWhiteSpace(tenDangNhap) || string.IsNullOrWhiteSpace(matKhau))
-            throw new Exception("Vui lòng nhập tên đăng nhập và mật khẩu.");
-
-        var nguoiDung = _nguoiDungRepository.GetByTenDangNhap(tenDangNhap.Trim());
-        if (nguoiDung is null)
-            throw new Exception("Tên đăng nhập hoặc mật khẩu không đúng.");
-
-        if (nguoiDung.TrangThai != "1")
-            throw new Exception("Tài khoản đã bị khóa.");
-
-        if (!PasswordHasher.Verify(matKhau, nguoiDung.MatKhau))
-            throw new Exception("Tên đăng nhập hoặc mật khẩu không đúng.");
-
-        return nguoiDung;
-    }
 }

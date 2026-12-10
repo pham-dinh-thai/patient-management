@@ -1,5 +1,5 @@
 using QuanLyBenhNhan.App.Database;
-using QuanLyBenhNhan.App.Modules.NguoiDung;
+using QuanLyBenhNhan.App.Modules.XacThucNguoiDung;
 
 namespace QuanLyBenhNhan.App.Modules.NguoiDung.Views;
 
@@ -11,8 +11,6 @@ public sealed class DangNhapView : Form
     private readonly Button _btnDangNhap = new();
     private readonly Button _btnThoat = new();
     private readonly Label _lblError = new();
-
-    public NguoiDungModel? NguoiDungDangNhap { get; private set; }
 
     public DangNhapView()
     {
@@ -170,13 +168,19 @@ public sealed class DangNhapView : Form
         try
         {
             var db = new DatabaseConnection();
-            var controller = new NguoiDungController(
-                new NguoiDungService(
-                    new NguoiDungRepository(db)
+            var controller = new XacThucNguoiDungController(
+                new XacThucNguoiDungService(
+                    new XacThucNguoiDungRepository(db)
                 )
             );
 
-            NguoiDungDangNhap = controller.DangNhap(_txtTenDangNhap.Text, _txtMatKhau.Text);
+            var ok = controller.Login(new LoginDto(_txtTenDangNhap.Text.Trim(), _txtMatKhau.Text));
+            if (!ok)
+            {
+                _lblError.Text = "Tên đăng nhập hoặc mật khẩu không đúng.";
+                return;
+            }
+
             DialogResult = DialogResult.OK;
             Close();
         }
