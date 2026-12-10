@@ -42,17 +42,20 @@
 - Theo dõi lịch sử nhật ký hoạt động
 - Lập báo cáo thống kê
 
-→ **18/19 chức năng** có mặt trong sơ đồ.
+→ **18 UC** bao phủ **19/19 chức năng**: "Phân giường cho bệnh nhân" được ghi chú
+trong UC **Lập phiếu nhập viện** (bước chọn khoa/phòng/giường).
 
-### 7.3.2. Thiếu so với 1.2.2
+### 7.3.2. Chênh lệch so với 1.2.2
 
-- **Phân giường cho bệnh nhân** — chưa có UC riêng trong sơ đồ. Nghiệp vụ này hiện nằm trong **Quản lý phiếu nhập viện** (chọn giường khi lập phiếu); nên bổ sung UC riêng dưới Nhân viên tiếp nhận hoặc ghi chú rõ trong báo cáo.
+- **Phân giường cho bệnh nhân** — không có UC riêng trong sơ đồ. Nghiệp vụ này nằm ngay
+  trong **Lập phiếu nhập viện** (chọn khoa, phòng, giường) và đã được ghi chú rõ trong
+  mục 2.3.4a của báo cáo; không cần tách UC riêng.
 
 ### 7.3.3. Các điểm đã được xử lý ở bản rút gọn
 
 - **Điều dưỡng**: đã bỏ khỏi 1.2.1 và sơ đồ → không còn là thiếu sót.
 - **Quản lý Chỉ định điều trị / Chỉ định điều trị**: đã bỏ khỏi 1.2.2 và 1.2.3; sơ đồ cũng không còn "Quyết định chỉ định điều trị"/"Tiếp nhận chỉ định điều trị" → không còn lệch tên.
-- **Phân giường**: nghiệp vụ chọn giường nằm trong "Quản lý phiếu nhập viện" (tiến trình 2.1.6 đã rút gọn còn thao tác của Nhân viên tiếp nhận); sơ đồ chưa có UC riêng.
+- **Phân giường**: nghiệp vụ chọn giường nằm trong "Lập phiếu nhập viện" (bước chọn khoa/phòng/giường, đã ghi chú ở 2.3.4a); sơ đồ không cần UC riêng.
 
 ### 7.3.4. Điểm cần lưu ý
 
@@ -70,10 +73,9 @@ Sơ đồ Use Case không cần vẽ entity. Bản rút gọn 1.2.3 hiện có 1
 
 ## 7.5. Kết luận ngắn gọn
 
-- **Đã khớp:** 5/5 tác nhân; 18/19 chức năng; bố cục có khung hệ thống "Hệ thống quản lý bệnh nhân"; các UC chính đều có tác nhân.
+- **Đã khớp:** 5/5 tác nhân; 18 UC bao phủ 19/19 chức năng (Phân giường nằm trong Lập phiếu nhập viện); bố cục có khung hệ thống "Hệ thống quản lý bệnh nhân"; các UC chính đều có tác nhân.
 - **Còn lại:**
-  1. Bổ sung **"Phân giường cho bệnh nhân"** (hoặc ghi chú rõ nghiệp vụ nằm trong "Quản lý phiếu nhập viện").
-  2. Sửa **"Đăng xuất"**: thêm tác nhân, bỏ include sang "Đăng nhập".
-  3. (Tùy chọn) Thêm **Thu ngân** vào "Lập báo cáo thống kê"; ghi chú "Xác định đối tượng thanh toán" và "Hóa đơn viện phí".
+  1. Sửa **"Đăng xuất"**: thêm tác nhân, bỏ include sang "Đăng nhập".
+  2. (Tùy chọn) Thêm **Thu ngân** vào "Lập báo cáo thống kê"; ghi chú "Xác định đối tượng thanh toán" và "Hóa đơn viện phí".
 
 Nếu bạn muốn, bước tiếp theo mình có thể sửa trực tiếp `uc_tongquat.uxf` theo các mục trên rồi export lại ảnh.
