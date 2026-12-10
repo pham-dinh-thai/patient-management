@@ -1,64 +1,50 @@
-using QuanLyBenhNhan.Common;
-using QuanLyBenhNhan.Controllers;
-using QuanLyBenhNhan.Data;
-using QuanLyBenhNhan.Views;
+using QuanLyBenhNhan.App.Modules.NguoiDung.Views;
 
 namespace QuanLyBenhNhan;
 
-internal static class Program
+public static class Program
 {
     [STAThread]
-    private static void Main()
+    public static void Main()
     {
+        LoadDotEnv();
+
         ApplicationConfiguration.Initialize();
-        Application.ThreadException += (_, e) => ShowFatal(e.Exception);
-        AppDomain.CurrentDomain.UnhandledException += (_, e) => ShowFatal(e.ExceptionObject as Exception);
-        ConnectionSettings.Load();
 
-        try
-        {
-            using var check = Db.Open();
-        }
-        catch (Exception ex)
-        {
-            try
-            {
-                File.WriteAllText(Path.Combine(AppContext.BaseDirectory, "connection-error.log"),
-                    "ConnectionString: " + Db.ConnectionString + Environment.NewLine + ex);
-            }
-            catch
-            {
-                // bỏ qua lỗi ghi log
-            }
-
-            MessageBox.Show(
-                "Không kết nối được SQL Server.\n\n" +
-                "Kiểm tra chuỗi kết nối trong appsettings.json và chạy 2 script trong src/Database.\n\n" +
-                ex.Message,
-                "Lỗi kết nối CSDL", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        using var login = new DangNhapView();
+        if (login.ShowDialog() != DialogResult.OK)
             return;
-        }
 
-        while (true)
-        {
-            Session.Clear();
-            using var login = new LoginForm();
-            _ = new LoginController(login);
-            if (login.ShowDialog() != DialogResult.OK)
-                break;
-
-            using var main = new MainForm();
-            _ = new MainController(main);
-            main.ShowDialog();
-
-            if (!main.LogoutRequested)
-                break;
-        }
+        var view = new NguoiDungManageView();
+        view.InitForm();
     }
 
-    private static void ShowFatal(Exception? ex)
+    private static void LoadDotEnv()
     {
-        MessageBox.Show(ex?.ToString() ?? "Lỗi không xác định.", "Lỗi hệ thống",
-            MessageBoxButtons.OK, MessageBoxIcon.Error);
+        // Tìm file .env ở thư mục chạy app, rồi đi ngược lên (tiện khi chạy từ source).
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        for (var i = 0; i < 8 && dir != null; i++, dir = dir.Parent)
+        {
+            var envPath = Path.Combine(dir.FullName, ".env");
+            if (!File.Exists(envPath)) continue;
+
+            foreach (var rawLine in File.ReadAllLines(envPath))
+            {
+                var line = rawLine.Trim();
+                if (line.Length == 0 || line.StartsWith('#')) continue;
+
+                var separatorIndex = line.IndexOf('=');
+                if (separatorIndex <= 0) continue;
+
+                var key = line[..separatorIndex].Trim();
+                var value = line[(separatorIndex + 1)..].Trim().Trim('"');
+
+                // Không ghi đè biến môi trường đã được set sẵn từ hệ thống.
+                if (Environment.GetEnvironmentVariable(key) == null)
+                    Environment.SetEnvironmentVariable(key, value);
+            }
+
+            return;
+        }
     }
 }
