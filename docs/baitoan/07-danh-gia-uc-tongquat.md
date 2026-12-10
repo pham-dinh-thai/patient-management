@@ -27,32 +27,35 @@
 - Quản lý bệnh nhân
 - Quản lý loại đối tượng thanh toán
 - Quản lý phiếu nhập viện
+- **Quản lý đợt điều trị** (bổ sung mới, nối với Nhân viên tiếp nhận; gồm 4 UC con:
+  Lập, Cập nhật, Kết thúc và Tra cứu đợt điều trị)
 - Quản lý phiếu thu tạm ứng
 - Quản lý giường
-- Phân giường cho bệnh nhân
 - Quản lý khoa
 - Quản lý phòng
-- Quản lý dịch vụ và bảng giá
+- Quản lý dịch vụ
 - Quản lý bảng kê chi phí
 - Quản lý phiếu xuất viện
-- Tính viện phí
+- Quản lý hoá đơn viện phí
 - Quản lý người dùng
-- Quản lý vai trò
-- Quản lý quyền
+- Phân quyền người dùng
 - Theo dõi lịch sử nhật ký hoạt động
 - Lập báo cáo thống kê
 
-→ **19/20 chức năng** có mặt trong sơ đồ.
+→ **18 UC** bao phủ **19/19 chức năng**: "Phân giường cho bệnh nhân" được ghi chú
+trong UC **Lập phiếu nhập viện** (bước chọn khoa/phòng/giường).
 
-### 7.3.2. Thiếu so với 1.2.2
+### 7.3.2. Chênh lệch so với 1.2.2
 
-- **Phân quyền người dùng** — chưa có UC riêng trong sơ đồ. Sơ đồ có **Quản lý vai trò** và **Quản lý quyền**, nhưng chưa thể hiện nghiệp vụ **gán vai trò/quyền cho tài khoản**. Nên bổ sung UC dưới Quản trị viên, hoặc ghi chú rõ nó nằm trong "Quản lý người dùng".
+- **Phân giường cho bệnh nhân** — không có UC riêng trong sơ đồ. Nghiệp vụ này nằm ngay
+  trong **Lập phiếu nhập viện** (chọn khoa, phòng, giường) và đã được ghi chú rõ trong
+  mục 2.3.4a của báo cáo; không cần tách UC riêng.
 
 ### 7.3.3. Các điểm đã được xử lý ở bản rút gọn
 
 - **Điều dưỡng**: đã bỏ khỏi 1.2.1 và sơ đồ → không còn là thiếu sót.
 - **Quản lý Chỉ định điều trị / Chỉ định điều trị**: đã bỏ khỏi 1.2.2 và 1.2.3; sơ đồ cũng không còn "Quyết định chỉ định điều trị"/"Tiếp nhận chỉ định điều trị" → không còn lệch tên.
-- **Phân giường**: sơ đồ có UC "Phân giường cho bệnh nhân"; tiến trình 2.1.6 đã rút gọn còn thao tác của Nhân viên tiếp nhận.
+- **Phân giường**: nghiệp vụ chọn giường nằm trong "Lập phiếu nhập viện" (bước chọn khoa/phòng/giường, đã ghi chú ở 2.3.4a); sơ đồ không cần UC riêng.
 
 ### 7.3.4. Điểm cần lưu ý
 
@@ -70,10 +73,9 @@ Sơ đồ Use Case không cần vẽ entity. Bản rút gọn 1.2.3 hiện có 1
 
 ## 7.5. Kết luận ngắn gọn
 
-- **Đã khớp:** 5/5 tác nhân; 19/20 chức năng; bố cục có khung hệ thống "Hệ thống quản lý bệnh nhân"; các UC chính đều có tác nhân.
+- **Đã khớp:** 5/5 tác nhân; 18 UC bao phủ 19/19 chức năng (Phân giường nằm trong Lập phiếu nhập viện); bố cục có khung hệ thống "Hệ thống quản lý bệnh nhân"; các UC chính đều có tác nhân.
 - **Còn lại:**
-  1. Bổ sung **"Phân quyền người dùng"** (hoặc ghi chú mapping).
-  2. Sửa **"Đăng xuất"**: thêm tác nhân, bỏ include sang "Đăng nhập".
-  3. (Tùy chọn) Thêm **Thu ngân** vào "Lập báo cáo thống kê"; ghi chú "Xác định đối tượng thanh toán" và "Hóa đơn viện phí".
+  1. Sửa **"Đăng xuất"**: thêm tác nhân, bỏ include sang "Đăng nhập".
+  2. (Tùy chọn) Thêm **Thu ngân** vào "Lập báo cáo thống kê"; ghi chú "Xác định đối tượng thanh toán" và "Hóa đơn viện phí".
 
 Nếu bạn muốn, bước tiếp theo mình có thể sửa trực tiếp `uc_tongquat.uxf` theo các mục trên rồi export lại ảnh.

@@ -1,0 +1,42 @@
+@startuml lap_dot_dieu_tri
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Nhân viên tiếp nhận|
+start
+:Chọn chức năng "Quản lý đợt điều trị";
+|Hệ thống|
+:Hiển thị danh sách đợt điều trị
+và nút "Lập đợt điều trị";
+|Nhân viên tiếp nhận|
+:Chọn "Lập đợt điều trị",
+tìm và chọn bệnh nhân, phiếu nhập viện;
+|Hệ thống|
+:Hiển thị thông tin bệnh nhân,
+phiếu nhập viện và biểu mẫu đợt điều trị;
+|Nhân viên tiếp nhận|
+:Nhập ngày vào, trạng thái
+và thông tin liên kết;
+:Nhấn "Lưu";
+|Hệ thống|
+:Kiểm tra bệnh nhân, phiếu nhập viện
+và tính duy nhất của đợt điều trị;
+if (Dữ liệu hợp lệ?) then (Có)
+  if (Phiếu nhập viện đã có đợt điều trị?) then (Chưa)
+    :Sinh mã đợt điều trị, lưu vào CSDL
+và gắn với phiếu nhập viện;
+    :Ghi nhật ký hoạt động;
+    :Thông báo lập thành công
+và cập nhật danh sách;
+    stop
+  else (Đã có)
+    :Thông báo phiếu nhập viện đã được
+gắn với đợt điều trị khác;
+    stop
+  endif
+else (Không)
+  :Thông báo lỗi dữ liệu / thiếu thông tin
+và yêu cầu nhập lại;
+  stop
+endif
+@enduml

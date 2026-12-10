@@ -1,0 +1,37 @@
+@startuml cap_nhat_dot_dieu_tri
+
+actor "Nhân viên tiếp nhận" as actor
+boundary "View Cập nhật đợt điều trị" as view
+control "Control DotDieuTri" as control
+entity "DotDieuTri" as entity
+entity "PhieuXuatVien" as phieuxuat
+database "CSDL" as db
+
+actor -> view : Chọn đợt điều trị cần cập nhật
+view -> control : Yêu cầu thông tin đợt điều trị
+control -> entity : Truy vấn đợt điều trị
+entity -> db : Đọc dữ liệu DotDieuTri
+db -> entity : Trả về dữ liệu
+entity -> control : Thông tin đợt điều trị
+control -> view : Hiển thị biểu mẫu cập nhật
+actor -> view : Chỉnh sửa ngày vào, trạng thái, thông tin liên kết
+view -> control : Gửi dữ liệu cập nhật
+control -> control : Kiểm tra ràng buộc dữ liệu
+control -> phieuxuat : Kiểm tra phiếu xuất viện và bảng kê liên quan
+phieuxuat -> db : Truy vấn chứng từ liên quan
+db -> phieuxuat : Kết quả kiểm tra
+phieuxuat -> control : Trạng thái hợp lệ / không hợp lệ
+
+alt Dữ liệu hợp lệ và đợt điều trị chưa khoá
+    control -> entity : Cập nhật đợt điều trị
+    entity -> db : Lưu thay đổi vào CSDL
+    db -> entity : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo cập nhật thành công
+else Dữ liệu không hợp lệ hoặc đợt đã kết thúc
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo không thể cập nhật đợt điều trị
+end
+
+@enduml

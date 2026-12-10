@@ -1,0 +1,34 @@
+@startuml ket_thuc_dot_dieu_tri
+
+actor "Nhân viên tiếp nhận" as actor
+boundary "View Kết thúc đợt điều trị" as view
+control "Control DotDieuTri" as control
+entity "DotDieuTri" as entity
+entity "PhieuXuatVien" as phieuxuat
+database "CSDL" as db
+
+actor -> view : Chọn đợt điều trị cần kết thúc
+view -> control : Yêu cầu kết thúc đợt điều trị
+control -> control : Kiểm tra trạng thái đợt điều trị
+control -> phieuxuat : Kiểm tra phiếu xuất viện, bảng kê và tạm ứng
+phieuxuat -> db : Truy vấn chứng từ liên quan
+db -> phieuxuat : Kết quả kiểm tra
+phieuxuat -> control : Đủ điều kiện / còn chứng từ chưa chốt
+
+alt Đủ điều kiện kết thúc
+    control -> view : Yêu cầu xác nhận kết thúc
+    view -> actor : Hiển thị hộp thoại xác nhận
+    actor -> view : Xác nhận kết thúc
+    view -> control : Gửi yêu cầu xác nhận
+    control -> entity : Cập nhật ngày ra và trạng thái đã kết thúc
+    entity -> db : Lưu DotDieuTri và liên kết phiếu xuất viện
+    db -> entity : Trả về kết quả
+    control -> control : Ghi nhật ký hoạt động
+    control -> view : Trả về kết quả thành công
+    view -> actor : Thông báo kết thúc đợt điều trị thành công
+else Không đủ điều kiện
+    control -> view : Trả về thông báo lỗi
+    view -> actor : Thông báo còn chứng từ chưa chốt hoặc không có quyền
+end
+
+@enduml

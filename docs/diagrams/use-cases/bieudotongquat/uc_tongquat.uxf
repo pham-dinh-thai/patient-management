@@ -222,6 +222,40 @@
     <additional_attributes/>
   </element>
   <element>
+    <id>UMLUseCase</id>
+    <coordinates>
+      <x>350</x>
+      <y>150</y>
+      <w>198</w>
+      <h>36</h>
+    </coordinates>
+    <panel_attributes>Quản lý đợt điều trị</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>289</x>
+      <y>150</y>
+      <w>61</w>
+      <h>18</h>
+    </coordinates>
+    <panel_attributes/>
+    <additional_attributes>0.0;0.0;61.0;18.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>548</x>
+      <y>175</y>
+      <w>109</w>
+      <h>187</h>
+    </coordinates>
+    <panel_attributes>lt=.&gt;
+&lt;&lt;include&gt;&gt;</panel_attributes>
+    <additional_attributes>0.0;0.0;109.0;187.0</additional_attributes>
+  </element>
+  <element>
     <id>Relation</id>
     <coordinates>
       <x>1008</x>

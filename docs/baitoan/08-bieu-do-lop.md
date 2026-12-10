@@ -1,21 +1,21 @@
 # 8. Biểu đồ lớp (Class Diagram)
 
-Hai biểu đồ dưới đây được vẽ bằng **PlantUML**, dựa trên danh sách đối tượng ở
-[mục 4](04-doi-tuong-du-lieu.md) và tiến trình nghiệp vụ ở
-[mục 2](02-tien-trinh-nghiep-vu.md). Bản vẽ tay/UMLet tương ứng nằm cạnh mã nguồn
-(`BieuDoLopPhanTich.uxf`, `BieuDoLopThietKe.uxf`). Bản `.uxf` của biểu đồ thiết kế là
-bản được chỉnh gần nhất và đã bổ sung **Đợt điều trị** cùng **Chi tiết bảng kê chi phí**;
-bản `.uxf` của biểu đồ phân tích là bản nháp ban đầu, còn bản PlantUML mới là bản đã
-đồng bộ theo cấu trúc đó.
+Hai biểu đồ dưới đây có **nguồn UMLet (`.uxf`)** là bản dùng để xuất ảnh chèn vào báo cáo,
+dựa trên danh sách đối tượng ở [mục 4](04-doi-tuong-du-lieu.md) và tiến trình nghiệp vụ ở
+[mục 2](02-tien-trinh-nghiep-vu.md). Cả hai bản `.uxf` đã được đồng bộ với mô hình cuối:
+biểu đồ phân tích có **Đợt điều trị**, **Phân giường**, **Chi tiết bảng kê**, **Vai trò/Quyền**
+và hai thuộc tính người thân trên **Bệnh nhân**; biểu đồ thiết kế (bản UMLet rút gọn) có thêm
+**Đợt điều trị** và **Chi tiết bảng kê chi phí**. Bản PlantUML bổ sung thêm lớp `TaiKhoan`
+và các enum; file `.puml` được giữ như bản xem nhanh/thay thế.
 
-| Biểu đồ | Mục đích | PlantUML | Ảnh | UMLet |
+| Biểu đồ | Mục đích | UMLet (nguồn) | Ảnh trong báo cáo | PlantUML (tham khảo) |
 |---|---|---|---|---|
-| Lớp phân tích | Mô hình khái niệm: thực thể + thuộc tính + phương thức nghiệp vụ, chưa gắn kiểu dữ liệu | [`phan_tich/lop-phan-tich.puml`](../diagrams/classes/phan_tich/lop-phan-tich.puml) | [`phan_tich/lop-phan-tich.png`](../diagrams/classes/phan_tich/lop-phan-tich.png) | [`phan_tich/BieuDoLopPhanTich.uxf`](../diagrams/classes/phan_tich/BieuDoLopPhanTich.uxf) |
-| Lớp thiết kế | Chi tiết hoá cho C#/SQL Server: kiểu dữ liệu, tham số/kiểu trả về, lớp `TaiKhoan`, enum | [`thiet_ke/lop-thiet-ke.puml`](../diagrams/classes/thiet_ke/lop-thiet-ke.puml) | [`thiet_ke/lop-thiet-ke.png`](../diagrams/classes/thiet_ke/lop-thiet-ke.png) | [`thiet_ke/BieuDoLopThietKe.uxf`](../diagrams/classes/thiet_ke/BieuDoLopThietKe.uxf) |
+| Lớp phân tích | Mô hình khái niệm: thực thể + thuộc tính + phương thức nghiệp vụ, chưa gắn kiểu dữ liệu | [`phan_tich/BieuDoLopPhanTich.uxf`](../diagrams/classes/phan_tich/BieuDoLopPhanTich.uxf) | [`phan_tich/BieuDoLopPhanTich.png`](../diagrams/classes/phan_tich/BieuDoLopPhanTich.png) | [`phan_tich/lop-phan-tich.puml`](../diagrams/classes/phan_tich/lop-phan-tich.puml) |
+| Lớp thiết kế | Chi tiết hoá cho C#/SQL Server: kiểu dữ liệu, tham số/kiểu trả về; bản PlantUML có thêm `TaiKhoan`, enum | [`thiet_ke/BieuDoLopThietKe.uxf`](../diagrams/classes/thiet_ke/BieuDoLopThietKe.uxf) | [`thiet_ke/BieuDoLopThietKe.png`](../diagrams/classes/thiet_ke/BieuDoLopThietKe.png) | [`thiet_ke/lop-thiet-ke.puml`](../diagrams/classes/thiet_ke/lop-thiet-ke.puml) |
 
 ## 8.1. Biểu đồ lớp phân tích
 
-![Biểu đồ lớp phân tích](../diagrams/classes/phan_tich/lop-phan-tich.png)
+![Biểu đồ lớp phân tích](../diagrams/classes/phan_tich/BieuDoLopPhanTich.png)
 
 Đặc điểm:
 
@@ -23,9 +23,11 @@ bản `.uxf` của biểu đồ phân tích là bản nháp ban đầu, còn b�
 - Chỉ giữ **thuộc tính khái niệm** và **phương thức nghiệp vụ**, chưa gắn kiểu dữ liệu
   và chưa ghi tham số/kiểu trả về chi tiết.
 - Thể hiện bội số (multiplicity) và tên quan hệ giữa các lớp.
-- Bổ sung ba lớp phụ trợ cần cho nghiệp vụ:
-  - **Đợt điều trị**: gom một lần nằm viện (ngày vào, ngày ra) và liên kết phiếu nhập viện,
-    phiếu xuất viện, bảng kê chi phí, hóa đơn viện phí.
+- **Người thân** được thể hiện bằng hai thuộc tính `nguoiThanLienHe` và `soDienThoai`
+  trên lớp **Bệnh nhân** (không tách thành lớp riêng).
+- Ba lớp chi tiết hoá/liên kết cần cho nghiệp vụ:
+  - **Đợt điều trị** (đã có trong danh sách 1.2.3): gom một lần nằm viện (ngày vào, ngày ra)
+    và liên kết phiếu nhập viện, phiếu xuất viện, bảng kê chi phí, hóa đơn viện phí.
   - **Chi tiết bảng kê**: mỗi dòng dịch vụ trong bảng kê chi phí.
   - **Phân giường** (lớp liên kết): lưu lịch sử phân giường để phục vụ chuyển khoa/chuyển giường.
 
@@ -44,9 +46,27 @@ Các quan hệ chính:
 - `Người dùng 0..* — 0..* Vai trò` ; `Vai trò 0..* — 0..* Quyền`
 - `Người dùng 1 — 0..* Nhật ký hoạt động`
 
+**Tiền giường:** tính theo từng đoạn `Phân giường`, đơn giá theo loại giường
+(`Giuong.LoaiGiuong`/`GiaGiuong`); hệ thống sinh dòng `Chi tiết bảng kê` tương ứng,
+đơn vị tính là ngày (hoặc tuần/tháng nếu viện bán gói). Công thức chi tiết ở
+[mục 2.2.1](02-tien-trinh-nghiep-vu.md).
+
+**Trạng thái đợt điều trị (`TrangThaiDotDieuTri`):**
+
+- `DangDieuTri` — tạo tự động khi lưu phiếu nhập viện.
+- `DaRaVien` — chỉ do **Kết thúc đợt điều trị** chuyển, sau khi đã có phiếu xuất viện và
+  chứng từ tài chính (nếu có) đã hoàn tất.
+- `DaDong` — khi huỷ phiếu nhập viện (đợt không phát sinh điều trị).
+
+Chỉ `Kết thúc đợt điều trị` được đóng đợt; lập phiếu xuất viện chỉ ghi nhận thông tin xuất
+viện và giữ nguyên trạng thái `DangDieuTri`.
+
 ## 8.2. Biểu đồ lớp thiết kế
 
-![Biểu đồ lớp thiết kế](../diagrams/classes/thiet_ke/lop-thiet-ke.png)
+![Biểu đồ lớp thiết kế](../diagrams/classes/thiet_ke/BieuDoLopThietKe.png)
+
+> Ảnh trên là bản UMLet dùng trong báo cáo (rút gọn). Các mục 1–7 dưới đây mô tả bản
+> PlantUML đầy đủ — nơi có thêm lớp `TaiKhoan`, enum và một số quan hệ chi tiết.
 
 Bổ sung/hoàn thiện so với biểu đồ phân tích:
 
@@ -54,6 +74,8 @@ Bổ sung/hoàn thiện so với biểu đồ phân tích:
    - `MaDotDieuTri`, `MaBenhNhan`, `MaPhieuNhap`, `MaPhieuXuat`, `MaBangKe`,
      `NgayVao`, `NgayRa`, `TrangThai`.
    - Phương thức: `MoDotDieuTri()`, `DongDotDieuTri()`, `LayThongTinDotDieuTri()`.
+   - `TrangThai` dùng enum `TrangThaiDotDieuTri` (`DangDieuTri`, `DaRaVien`, `DaDong`);
+     chỉ `DongDotDieuTri()` chuyển `DangDieuTri` → `DaRaVien`.
    - Các phiếu/bảng kê/hóa đơn trỏ về đợt thay vì trỏ trực tiếp vào phiếu nhập viện.
 2. **Lớp `TaiKhoan` (Account)** — tách khỏi `NguoiDung`, quan hệ `1 — 1`:
    - `TenDangNhap`, `MatKhauHash`, `Salt`, `NgayTao`, `LanDangNhapCuoi`, `TrangThai`.
@@ -80,9 +102,39 @@ TienBenhNhanTra   = TongChiPhi − TienBHYTTra
 TienConLai        = TienBenhNhanTra − TienTamUng
 ```
 
+**Phân biệt khoản BHYT (tránh nhầm chỗ lưu):**
+
+- `LoaiDoiTuongThanhToan` (danh mục) chỉ giữ **`TyLeHuong`** và **`LaBHYT`**;
+  không lưu số tiền.
+- `BangKeChiPhi.ChiPhiBHYT` = tiền gốc **thuộc phạm vi BHYT** (chưa nhân tỷ lệ).
+- `HoaDonVienPhi.TienBHYTTra` = `ChiPhiBHYT × TyLeHuong` — số tiền BHYT thực trả.
+- `ChiTietBangKe.TrongPhamViBHYT` chỉ là cờ; với dòng có giá trần (giường), phần BHYT
+  được tính `min(DonGia, GiaTran) × SoLuong` khi tổng hợp bảng kê.
+
+**Danh mục loại đối tượng thanh toán (đơn giản hoá, không xử lý tuyến):**
+
+| Mã | Tên loại | `TyLeHuong` | `LaBHYT` |
+|---|---|---|---|
+| BHYT_100 | BHYT mức 1 – hưởng 100% | 1.00 | true |
+| BHYT_95 | BHYT mức 2 – hưởng 95% | 0.95 | true |
+| BHYT_80 | BHYT mức 3 – hưởng 80% | 0.80 | true |
+| VIEN_PHI | Viện phí (không BHYT) | 0 | false |
+
+- Đúng tuyến/trái tuyến/chuyển tuyến/cấp cứu chỉ là căn cứ để chọn mức hưởng, không phải
+  thuộc tính hay nhánh xử lý riêng; cần thể hiện trái tuyến thì thêm một dòng với tỷ lệ thấp hơn.
+- `LaBHYT = false` ⇒ `TyLeHuong = 0`; công thức chung vẫn cho `TienBHYTTra = 0`, bệnh nhân trả toàn bộ.
+- Không thêm `TyLeMienGiam` vì đề chỉ có miễn tạm ứng ban đầu, chưa có miễn giảm viện phí.
+
 ## 8.3. Cách render lại
 
-Yêu cầu: Java + PlantUML + Graphviz (`dot`).
+**UMLet (bản dùng trong báo cáo):** cần Java + UMLet 15.x.
+
+```bash
+umlet -action=convert -format=png -filename=docs/diagrams/classes/phan_tich/BieuDoLopPhanTich.uxf
+umlet -action=convert -format=png -filename=docs/diagrams/classes/thiet_ke/BieuDoLopThietKe.uxf
+```
+
+**PlantUML (bản tham khảo):** cần Java + PlantUML + Graphviz (`dot`).
 
 ```bash
 # Ảnh PNG
@@ -100,7 +152,8 @@ java -jar plantuml.jar -charset UTF-8 -tsvg \
 
 - Có thể chèn biểu đồ phân tích vào mục **3.2.6** và biểu đồ thiết kế vào mục **3.3.1**
   của báo cáo (theo cấu trúc tham khảo).
-- Biểu đồ phân tích dùng tên lớp có dấu tiếng Việt để dễ đọc; khi sinh mã C# chỉ cần
-  bỏ dấu (ví dụ `Bệnh nhân` → `BenhNhan`), đúng như alias trong file `.puml`.
+- Ảnh trong báo cáo lấy từ **UMLet**, dùng tên lớp không dấu (`BenhNhan`, `DotDieuTri`,
+  `PhieuNhapVien`...); phần chữ trong báo cáo ghi kèm tên tiếng Việt khi cần
+  (ví dụ `DotDieuTri` — Đợt điều trị). File `.puml` dùng tên có dấu để đọc nhanh.
 - Biểu đồ thiết kế **chưa** đưa lớp giao diện (Form/WPF) và lớp truy cập dữ liệu
   (Repository/DAO) để tránh rối; nếu cần có thể vẽ thêm một biểu đồ kiến trúc riêng.

@@ -1,0 +1,36 @@
+@startuml tra_cuu_dot_dieu_tri
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+|Nhân viên tiếp nhận|
+start
+:Chọn chức năng "Quản lý đợt điều trị";
+|Hệ thống|
+:Hiển thị danh sách và thanh tìm kiếm;
+|Nhân viên tiếp nhận|
+:Nhập tiêu chí tìm kiếm
+(mã đợt, bệnh nhân, khoảng ngày, trạng thái);
+:Nhấn "Tìm kiếm";
+|Hệ thống|
+:Kiểm tra tính hợp lệ của tiêu chí;
+if (Tiêu chí hợp lệ?) then (Có)
+  :Truy vấn CSDL các đợt điều trị phù hợp;
+  :Tổng hợp và hiển thị danh sách kết quả;
+  if (Có kết quả?) then (Có)
+    |Nhân viên tiếp nhận|
+    :Chọn một đợt để xem chi tiết;
+    |Hệ thống|
+    :Hiển thị chi tiết đợt điều trị
+và các chứng từ liên quan;
+    stop
+  else (Không)
+    :Thông báo không tìm thấy
+và giữ nguyên bộ lọc;
+    stop
+  endif
+else (Không)
+  :Thông báo lỗi định dạng
+và yêu cầu nhập lại;
+  stop
+endif
+@enduml
